@@ -162,13 +162,13 @@ main{height:100%;overflow-y:auto;overflow-x:clip}
 <header class="top">
 <span class="brand"><span class="mark"></span>ClassNest</span>
 <div class="search"><svg class="i"><use href="#i-search"/></svg><input class="in" id="q" type="search" placeholder="ค้นหาวิชาหรืองาน" autocomplete="off" aria-label="ค้นหา"><div class="sres" id="sres" hidden></div></div>
-<div class="tr"><button class="ib tib" data-act="tutor" aria-label="AI Tutor เร็วๆ นี้"><svg class="i"><use href="#i-bot"/></svg></button><button class="ib" data-act="theme" aria-label="สลับโหมดสี"><svg class="i"><use href="#i-sun"/></svg></button><button class="ib" data-act="bell" aria-label="การแจ้งเตือน"><svg class="i"><use href="#i-bell"/></svg><span id="bdot"></span></button><button class="meb" data-act="menu" aria-label="บัญชีของฉัน"><span class="av" id="meIni">พ</span></button></div>
+<div class="tr"><button class="ib tib" data-act="tutor" aria-label="AI Tutor (ทดลอง)"><svg class="i"><use href="#i-bot"/></svg></button><button class="ib" data-act="theme" aria-label="สลับโหมดสี"><svg class="i"><use href="#i-sun"/></svg></button><button class="ib" data-act="bell" aria-label="การแจ้งเตือน"><svg class="i"><use href="#i-bell"/></svg><span id="bdot"></span></button><button class="meb" data-act="menu" aria-label="บัญชีของฉัน"><span class="av" id="meIni">พ</span></button></div>
 <div class="pop" id="pop" hidden></div>
 </header>
 <div id="view"></div>
 </main>
 <nav class="dock" id="nav" aria-label="เมนูหลัก"></nav>
-<button class="fab" data-act="tutor" aria-label="AI Tutor ฟีเจอร์ที่กำลังจะมา"><span class="fo"><svg class="i"><use href="#i-bot"/></svg></span><span class="fl">AI Tutor</span><em>เร็วๆ นี้</em></button>
+<button class="fab" data-act="tutor" aria-label="AI Tutor (ทดลอง)"><span class="fo"><svg class="i"><use href="#i-bot"/></svg></span><span class="fl">AI Tutor</span><em>(ทดลอง)</em></button>
 </div>
 
 <style>
@@ -698,7 +698,7 @@ const leaveModal=()=>modal(`<div class="mh"><h3>แจ้งลา</h3><button c
 <p class="mute sm" style="margin-top:12px">ครูประจำชั้นและครูทุกวิชาในวันนั้นจะได้รับแจ้งเตือน</p>
 <div class="macts"><button type="button" class="btn" data-act="close">ยกเลิก</button><button class="btn pri">ส่งใบลา</button></div></form>`);
 const tnBtn=()=>st.tutorNotify?`${ic('ok')}จะแจ้งเตือนเมื่อเปิดใช้`:`${ic('bell')}แจ้งฉันเมื่อเปิดใช้`;
-const tutorModal=()=>modal(`<div class="mh"><div class="tuh"><span class="fo">${ic('bot')}</span><div><h3>AI Tutor</h3><em>เร็วๆ นี้</em></div></div><button class="x" data-act="close" aria-label="ปิด">${ic('x')}</button></div>
+const tutorModal=()=>modal(`<div class="mh"><div class="tuh"><span class="fo">${ic('bot')}</span><div><h3>AI Tutor</h3><em>(ทดลอง)</em></div></div><button class="x" data-act="close" aria-label="ปิด">${ic('x')}</button></div>
 <p class="mute">${isT()?'ติวเตอร์ส่วนตัวให้นักเรียนแต่ละคน ตอบจากเนื้อหาที่ครูอัปโหลดในห้องเรียน และชวนคิดทีละขั้นแทนการบอกคำตอบ':'ติวเตอร์ส่วนตัวที่รู้เนื้อหาในห้องเรียนของเรา ถามได้ทุกเวลา และช่วยให้คิดเองได้ทีละขั้น'}</p>
 <div class="tchat"><div class="bub me" style="--k:0">ทำไมจุดยอดของ y = x² − 4x + 3 ถึงเป็น (2, −1) ครับ</div><div class="bub ai" style="--k:1">ลองเริ่มจากสูตร x = −b/2a ก่อนนะ ในสมการนี้ a = 1 และ b = −4 แทนค่าแล้วได้ x เท่าไร</div><div class="bub me" style="--k:2">x = 2 ครับ</div><div class="bub ai" style="--k:3">ถูกต้อง ต่อไปลองแทน x = 2 กลับเข้าไปในสมการ จะได้ค่า y เท่าไร</div><div class="bub ai typing" style="--k:4"><i></i><i></i><i></i></div></div>
 <ul class="tfeat">${[['book','ตอบจากเนื้อหาและไฟล์ที่ครูอัปโหลดในแต่ละวิชา'],['spark','ชวนคิดทีละขั้น ไม่เฉลยคำตอบตรงๆ'],['clip','ครูเห็นสรุปคำถามที่นักเรียนถามบ่อย เพื่อปรับการสอน'],['clock','ครูปิดได้ระหว่างสอบหรือเฉพาะบางงาน']].map(([i,t])=>`<li>${ic(i)}<span>${t}</span></li>`).join('')}</ul>

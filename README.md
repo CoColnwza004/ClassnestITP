@@ -1,13 +1,16 @@
 # ClassNest ห้องเรียนออนไลน์
 
-เว็บ: https://classnest-7sa.pages.dev
+เว็บ: https://classnestitp.pkkhossupply.workers.dev
+
+Cloudflare Workers Builds ต่อกับ repo นี้ไว้แล้ว push ขึ้น `main` เมื่อไหร่ เว็บจะ deploy ใหม่เอง
 
 ## โครงสร้าง
 
 - `public/index.html` หน้าเว็บทั้งหมด (ไฟล์เดียว)
-- `functions/api/[[path]].js` API บน Cloudflare Pages Functions: สมัครสมาชิก เข้าสู่ระบบ ไฟล์ประจำคาบ และการลงชื่อสอนแทน
+- `src/worker.js` Worker หลัก: ส่ง `/api/*` ไปที่ API ที่เหลือเสิร์ฟไฟล์จาก `public/`
+- `src/api.js` API: สมัครสมาชิก เข้าสู่ระบบ ไฟล์ประจำคาบ และการลงชื่อสอนแทน
 - `schema.sql` ตารางในฐานข้อมูล Cloudflare D1
-- `wrangler.toml` การตั้งค่า Cloudflare (ฐานข้อมูล D1 `DB` และที่เก็บไฟล์ KV `FILES`)
+- `wrangler.toml` การตั้งค่า Worker `classnestitp` (ฐานข้อมูล D1 `DB` และที่เก็บไฟล์ KV `FILES`)
 
 ## สิ่งที่ใช้งานได้จริง
 
@@ -25,13 +28,15 @@
 npm i -g wrangler
 echo 'TEACHER_CODE=TEST-CODE' > .dev.vars
 wrangler d1 execute classnest-db --local --file schema.sql
-wrangler pages dev
+wrangler dev
 ```
 
 ## Deploy
 
+ปกติแค่ push ขึ้น `main` ถ้าจะ deploy เอง:
+
 ```bash
-wrangler pages deploy --project-name classnest --branch main
+wrangler deploy
 ```
 
-เปลี่ยนรหัสลงทะเบียนครู: `wrangler pages secret put TEACHER_CODE --project-name classnest`
+เปลี่ยนรหัสลงทะเบียนครู: `wrangler secret put TEACHER_CODE`

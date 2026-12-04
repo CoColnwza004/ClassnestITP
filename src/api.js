@@ -1,5 +1,5 @@
 // ClassNest API: accounts (email + password), period files (teaching log) and substitute sign-ups.
-// Runs as a Cloudflare Pages Function. Bindings: DB (D1), FILES (KV). Secret: TEACHER_CODE.
+// Runs in the classnestitp Worker for /api/* (see src/worker.js). Bindings: DB (D1), FILES (KV). Secret: TEACHER_CODE.
 
 const SESSION_DAYS = 30;
 const MAX_FILE = 20 * 1024 * 1024; // KV values are capped at 25 MiB

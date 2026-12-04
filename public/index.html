@@ -37,7 +37,7 @@ button,input,select,textarea{font:inherit;color:inherit}:focus-visible{outline:2
 <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
 <symbol id="i-out" viewBox="0 0 24 24"><path d="M15 4h4a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-4M10 8l-4 4 4 4M6 12h10"/></symbol>
 <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
-<symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></symbol><symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14h2M14 14h2M8 17.5h2"/></symbol><symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5M16 4.8a3.3 3.3 0 0 1 0 6.4M18 14.8c2 .7 3.2 2.4 3.5 5.2"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7.5 3v5.5c0 4.6-3.1 8.2-7.5 9.5-4.4-1.3-7.5-4.9-7.5-9.5V6z"/><path d="M9 12l2.2 2.2L15.5 10"/></symbol><symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4.5"/><path d="M11.2 11.8L20 3M16.5 6.5l2.5 2.5M14 9l2 2"/></symbol>
 <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 15V4M7 9l5-5 5 5M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></symbol>
 <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3h8l5 5v12a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM14 3v5h5M8.5 13h7M8.5 16.5h5"/></symbol>
 <symbol id="i-play" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z"/></symbol>
@@ -114,22 +114,19 @@ textarea.in{resize:vertical;line-height:1.5}
 <div class="lwrap">
 <header class="lhead"><span class="brand"><span class="mark"></span>ClassNest</span><button class="ib" data-act="theme" aria-label="สลับโหมดสี"><svg class="i"><use href="#i-sun"/></svg></button></header>
 <div class="lcenter">
-<h1>ห้องเรียนทั้งห้อง อยู่ในที่เดียว</h1>
-<p>งาน การเช็คชื่อ และผู้ช่วยตรวจงาน ออกแบบให้ใช้บน iPad และแล็ปท็อปได้สบายตา</p>
+<h1>ห้องเรียน ITP ทั้งหมด อยู่ในที่เดียว</h1>
+<p>สำหรับนักเรียนและคุณครูโครงการพิเศษ ITP ม.4–6 · ตารางเรียน แจ้งลา งาน และแจ้งข่าวถึงผู้ปกครอง</p>
 <div class="glass">
-<div class="roles" id="amode"><button class="on" data-act="amode" data-m="in" type="button">เข้าสู่ระบบ</button><button data-act="amode" data-m="up" type="button">สมัครสมาชิก</button></div>
+<div id="setupNote" class="setupn" hidden><b>ตั้งค่าระบบครั้งแรก</b><span class="mute">สร้างบัญชีผู้ดูแลระบบคนแรก ด้วยรหัสตั้งค่าระบบที่ได้รับ หลังจากนี้ผู้ดูแลระบบเป็นคนลงทะเบียนครูและนักเรียน</span></div>
 <form data-form="login" novalidate>
-<div id="upOnly" hidden>
-<span class="lb" style="margin-top:0">ฉันเป็น</span>
-<div class="roles rsm" id="roles"><button class="on" data-act="role" data-r="t" type="button">คุณครู</button><button data-act="role" data-r="s" type="button">นักเรียน</button></div>
-<label class="lb" for="nm">ชื่อ-นามสกุล</label><input class="in" id="nm" autocomplete="name" placeholder="เช่น สมใจ ใจดี" maxlength="80">
-</div>
+<div id="upOnly" hidden><label class="lb" for="nm" style="margin-top:0">ชื่อ-นามสกุล</label><input class="in" id="nm" autocomplete="name" placeholder="เช่น ครูสมใจ ใจดี" maxlength="80"></div>
 <label class="lb" for="em">อีเมล</label><input class="in" id="em" type="email" autocomplete="username" placeholder="name@school.ac.th">
 <div class="lbrow"><label class="lb" for="pw">รหัสผ่าน</label><button type="button" class="lnk" data-act="forgot" id="fgt">ลืมรหัสผ่าน</button></div>
 <input class="in" id="pw" type="password" autocomplete="current-password">
-<div id="tcode" hidden><label class="lb" for="tc">รหัสลงทะเบียนครู</label><input class="in" id="tc" autocomplete="off" placeholder="ขอรหัสจากผู้ดูแลระบบของโรงเรียน"></div>
+<div id="tcode" hidden><label class="lb" for="tc">รหัสตั้งค่าระบบ</label><input class="in" id="tc" autocomplete="off" placeholder="รหัสที่ได้ตอนติดตั้งระบบ"></div>
 <p class="err" id="lerr" style="margin-top:8px"></p>
 <button class="btn pri wide" id="lbtn" style="margin-top:16px">เข้าสู่ระบบ</button>
+<p class="mute sm lnote" id="lnote">บัญชีผู้ใช้สร้างโดยผู้ดูแลระบบของโครงการ ITP</p>
 </form>
 </div>
 </div>
@@ -474,6 +471,132 @@ button.tcard{cursor:pointer}button.tcard:hover{transform:translateX(4px);backgro
 <div id="modal"><div class="mbox" id="mbox" role="dialog" aria-modal="true"></div></div>
 <div id="toast" role="status" aria-live="polite"></div>
 
+<style>
+/* ClassNest ITP: week timetable, leave, substitutes, students & email, admin */
+.wkgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:18px}
+.wkd{background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:12px;min-width:0}
+.wkd.td{border-color:var(--ink);box-shadow:var(--shadow)}
+.wkd header{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:4px 6px 12px}
+.wkd header .chip{margin-left:auto}
+.wkd ol{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.wkd .none{padding:6px}
+.wkc{display:grid;gap:2px;width:100%;text-align:left;border:0;border-left:4px solid var(--a);border-radius:16px;padding:10px 12px;background:var(--cb);color:var(--ink);cursor:pointer;position:relative;font:inherit;transition:transform .15s,filter .15s}
+.wkc b{font-size:15px;line-height:1.3}
+.wkc .wkt{font:600 12px var(--num);color:var(--c);letter-spacing:.02em}
+.wkc small{font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wkc .tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
+.wkc .tags .chip{font-size:11.5px;padding:1px 8px}
+.wkc.past{opacity:.5}
+.wkc[aria-disabled]{cursor:default}
+button.wkc:not([aria-disabled]):hover{filter:brightness(.97);transform:translateY(-1px)}
+button.wkc:not([aria-disabled]):active{transform:scale(.97)}
+.wkb{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;color:var(--mute);padding:5px 10px;border:1px dashed var(--line);border-radius:12px}
+.slx{position:absolute;top:6px;right:6px;width:32px;height:32px}
+.wkg2{margin-top:22px}
+@media(max-width:1000px){.wkgrid{grid-template-columns:1fr}.wkd ol{grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}}
+.lvbars{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.lvbars li{display:grid;grid-template-columns:minmax(80px,9em) minmax(0,1fr) 3.4em;gap:12px;align-items:center;font-size:15px}
+.lvbars b,.sumr li>b{text-align:right;font-family:var(--num);font-variant-numeric:tabular-nums}
+.lvbars .bar,.sumr .bar{display:block;height:10px;border-radius:6px;background:var(--panel2);overflow:hidden}
+.lvbars .bar i,.sumr .bar i{display:block;height:100%;border-radius:inherit;background:var(--a,var(--pink));animation:none}
+.lvl{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.lvl>li{border:1px solid var(--line);border-radius:20px;padding:14px 16px;display:grid;gap:6px}
+.lvl>li p{margin:0}
+.lvl.rq{margin-top:12px}
+.lvl.rq>li{border-radius:var(--r);padding:20px;gap:8px}
+.lvl>li.none{border:0;padding:0}
+.lvh{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.lvh small{display:block}
+.lvp{list-style:none;margin:2px 0 0;padding:0;display:grid;gap:6px}
+.lvp li{display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:14.5px;background:var(--panel2);border-radius:12px;padding:6px 6px 6px 12px}
+.lvl .macts{margin-top:4px}
+.lvos{display:grid;gap:8px;margin-top:14px}
+.lvo{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;gap:12px;align-items:center;border:1px solid var(--line);border-radius:18px;padding:10px 14px;cursor:pointer;transition:background .15s,border-color .15s}
+.lvo.on{background:var(--cb);border-color:var(--a)}
+.lvo.dis{opacity:.6;cursor:default}
+.lvo input,.mlr input{width:20px;height:20px;accent-color:var(--pink-d);flex:none}
+.lvo .tx{display:grid;min-width:0}
+.lvo .ft{width:40px;height:40px;border-radius:13px}
+#lvDyn .tabs{margin-top:2px}
+#lvSum{margin:10px 0 0}
+.abx{display:flex;gap:12px;align-items:center;border-radius:18px;padding:12px 14px;margin:14px 0}
+.abx>span{display:grid;place-items:center}
+.abx>div{display:grid;flex:1;gap:2px}
+.abx small{opacity:.9}
+.abf{margin-top:6px}
+.abf summary{list-style:none;cursor:pointer;width:max-content}
+.abf summary::-webkit-details-marker{display:none}
+.abf[open] summary{margin-bottom:6px;background:var(--panel2)}
+.asg2{display:flex;gap:8px;margin:0 0 12px}
+.asg2 .in{flex:1;min-width:0}
+.mlg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:22px;align-items:start;margin-top:4px}
+@media(max-width:1000px){.mlg{grid-template-columns:minmax(0,1fr)}}
+.mll{max-height:480px;overflow:auto;margin-top:10px;display:grid;gap:2px;align-content:start}
+.mlr{display:flex;gap:12px;align-items:center;padding:9px 10px;border-radius:14px;cursor:pointer}
+.mlr:hover{background:var(--panel2)}
+.mlr>span{display:grid;flex:1;min-width:0}
+.mlr>span.chip{flex:none;display:inline-flex}
+.mlr small{overflow:hidden;text-overflow:ellipsis}
+.mlr.all{border-bottom:1px solid var(--line);border-radius:14px 14px 4px 4px}
+.mlto{display:grid;grid-template-columns:1fr 1.4fr;gap:6px}
+@media(max-width:640px){.mlto{grid-template-columns:1fr}}
+.phs{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px}
+.phs .chip{border:0;cursor:pointer;font-family:inherit}
+.mlprev{margin-top:14px;border:1px dashed var(--line);border-radius:18px;padding:14px 16px;display:grid;gap:6px;font-size:14.5px;line-height:1.65}
+.mlprev p{margin:0}
+.mlog{list-style:none;margin:0;padding:0;display:grid}
+.mlog li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.mlog li:last-child{border-bottom:0}
+.mlog .tx,.aul .tx,.sumr .tx{display:grid;min-width:0}
+.mlog small,.aul small{overflow:hidden;text-overflow:ellipsis}
+.stub{margin-top:18px}
+.sumc{margin-bottom:18px}
+.limf{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px;color:var(--mute)}
+.limf .in{width:84px;min-height:42px;padding:6px 10px;text-align:center;flex:none;font-weight:700;color:var(--ink)}
+.sumr{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.sumr li{display:grid;grid-template-columns:minmax(110px,14em) minmax(0,1fr) 3.4em 5.8em;gap:12px;align-items:center}
+@media(max-width:640px){.sumr li{grid-template-columns:minmax(0,1fr) 3.4em 5.8em}.sumr .bar{display:none}}
+.aul{list-style:none;margin:0;padding:0;display:grid}
+.aul li{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.aul li:last-child{border-bottom:0}
+.aul li.off{opacity:.55}
+.aul .tags{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.aul .fa{display:flex;gap:6px}
+@media(max-width:700px){.aul li{grid-template-columns:auto minmax(0,1fr) auto}.aul .tags{grid-column:2/3;grid-row:2;justify-content:flex-start}.aul .fa{grid-column:3;grid-row:1/3}}
+.cred{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:6px;max-height:50vh;overflow:auto}
+.cred li{display:flex;justify-content:space-between;gap:12px;align-items:center;background:var(--panel2);border-radius:14px;padding:10px 14px}
+.cred .tx{display:grid;min-width:0}
+.cred code{font:700 15px var(--num);letter-spacing:.05em;user-select:all;white-space:nowrap}
+.tones{display:flex;gap:10px;flex-wrap:wrap}
+.tones label{cursor:pointer;position:relative}
+.tones input{position:absolute;opacity:0;pointer-events:none}
+.tones i{display:block;width:36px;height:36px;border-radius:50%;background:var(--a);border:3px solid var(--panel);box-shadow:0 0 0 1px var(--line);transition:box-shadow .15s}
+.tones input:checked+i{box-shadow:0 0 0 3px var(--ink)}
+.tones input:focus-visible+i{outline:2px solid var(--pink-d);outline-offset:3px}
+.slf{display:grid;gap:2px}
+.dayp{display:flex;gap:8px;flex-wrap:wrap}
+.dayp label{cursor:pointer;position:relative}
+.dayp input{position:absolute;opacity:0;pointer-events:none}
+.dayp span{display:grid;place-items:center;min-width:54px;min-height:44px;border-radius:999px;border:1px solid var(--line);font-weight:600;color:var(--mute);transition:background .15s,color .15s}
+.dayp input:checked+span{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.dayp input:focus-visible+span{outline:2px solid var(--pink-d);outline-offset:2px}
+.hw{background:var(--panel2);border-radius:16px;padding:12px 14px;margin-top:10px;font-size:14px}
+.hw summary{cursor:pointer;font-weight:600}
+.hw ol{margin:10px 0 0;padding-left:20px;line-height:1.8}
+.setup{margin-top:22px;background:linear-gradient(135deg,var(--panel),var(--panel2))}
+.stp{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.stp li{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:18px;padding:10px 12px;background:var(--panel)}
+.stp li>span{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--panel2);font-weight:700;flex:none}
+.stp li.ok>span{background:var(--okbg);color:var(--ok)}
+.stp li.ok .lnk{color:var(--mute);text-decoration:line-through}
+.popb{display:grid;gap:8px}
+.dock.many button{padding:0 13px}
+.dock.many button:not(.on) span{display:none}
+@media(max-width:640px){.dock.many{gap:0;padding:5px}.dock.many button{padding:0 10px;min-height:48px}}
+.lnote{margin:14px 0 0;text-align:center}
+.setupn{display:grid;gap:4px;background:var(--panel2);border-radius:18px;padding:12px 14px;margin-bottom:8px;font-size:14px;line-height:1.5}
+.ttb .tcard{text-align:left;font:inherit;color:inherit}
+</style>
 <script>
 {
 const $=(s,r=document)=>r.querySelector(s);
@@ -514,7 +637,7 @@ SUB.forEach(s=>{s.room=s.room||'ม.4/2'});
 const S=id=>SUB.find(s=>s.id===id);
 const MINE=['math41','math','math43','comp','comp45'].map(S);
 const STUSUB=SUB.filter(s=>s.room==='ม.4/2');
-const st={role:null,lr:'t',v:'home',sub:null,tab:'feed',wf:'all',ws:'todo',attSub:null,code:'4821',codeT:300,nt:new Set(),checked:null,checkT:'',unread:{t:true,s:true},ai:{a:1,i:null,ph:'idle',step:0,res:null,tok:0},anim:false,chartAnim:false,tutorNotify:false,user:null,am:'in',pd:{day:'',files:[],subs:[]},hist:null};
+const st={role:null,lr:'t',v:'home',sub:null,tab:'feed',wf:'all',ws:'todo',attSub:null,code:'4821',codeT:300,nt:new Set(),checked:null,checkT:'',unread:{t:true,s:true},ai:{a:1,i:null,ph:'idle',step:0,res:null,tok:0},anim:false,chartAnim:false,tutorNotify:false,user:null,am:'in',pd:{day:'',files:[],subs:[],absences:[],leaves:[]},hist:null,sc:null,wk:null,wkOff:0,myLv:null,lv:null,rv:null,ml:null,mlog:null,adm:null};
 const isT=()=>st.role==='t';
 const mySubs=()=>isT()?MINE:STUSUB;
 
@@ -624,15 +747,16 @@ const folRow=o=>`<li>${av(o.i,o.sid)}<div><b>${nm(o.i,o.sid)}</b><span class="ch
 const api=async(path,o={})=>{const h=o.body&&!(o.body instanceof FormData)?{'content-type':'application/json'}:{};let r;try{r=await fetch('/api'+path,{credentials:'same-origin',...o,headers:{...h,...(o.headers||{})}})}catch(e){throw new Error('เชื่อมต่อเซิร์ฟเวอร์ไม่ได้ ตรวจสอบอินเทอร์เน็ตแล้วลองใหม่')}let d={};try{d=await r.json()}catch(e){}if(!r.ok){if(r.status===401&&st.user&&!path.startsWith('/auth'))leave('หมดเวลาการใช้งาน กรุณาเข้าสู่ระบบอีกครั้ง');throw Object.assign(new Error(d.error||'เกิดข้อผิดพลาด ลองใหม่อีกครั้ง'),{status:r.status})}return d};
 const first=()=>((st.user&&st.user.name)||'').trim().split(/\s+/)[0];
 const dayKey=()=>iso(new Date());
-const loadDay=async()=>{if(!st.user)return false;const day=dayKey();try{const d=await api('/periods?day='+day),ch=st.pd.day!==day||JSON.stringify([d.files,d.subs])!==JSON.stringify([st.pd.files,st.pd.subs]);st.pd={day,files:d.files,subs:d.subs};return ch}catch(e){return false}};
+const loadDay=async()=>{if(!st.user)return false;const day=bDay();try{const d=await api('/periods?day='+day),ch=st.pd.day!==day||JSON.stringify([d.files,d.subs,d.absences,d.leaves])!==JSON.stringify([st.pd.files,st.pd.subs,st.pd.absences,st.pd.leaves]);st.pd={day,files:d.files,subs:d.subs,absences:d.absences||[],leaves:d.leaves||[]};return ch}catch(e){return false}};
 
 /* live timetable: the marker follows the clock and sits on the period that is running now */
 const DUR=50;
 const hhmm=x=>`${String(Math.floor(x/60)).padStart(2,'0')}:${String(Math.floor(x%60)).padStart(2,'0')}`;
 const nowM=()=>{const n=new Date();return n.getHours()*60+n.getMinutes()+n.getSeconds()/60};
 const schoolDay=()=>{const d=new Date().getDay();return d>0&&d<6};
-const slots=()=>{const L=tt();return L.map(([t,id,lab],i)=>{const a=tmin(t),nx=L[i+1]?tmin(L[i+1][0]):a+DUR,b=id?a+DUR:nx;return{t,id,lab,a,b,end:hhmm(b),key:id?id+'@'+t:null}})};
+const slots=()=>{const L=bTT();return L.map(([t,id,lab,e],i)=>{const a=tmin(t),nx=L[i+1]?tmin(L[i+1][0]):a+DUR,b=e?tmin(e):id?a+DUR:nx;return{t,id,lab,a,b,end:hhmm(b),key:id?id+'@'+t:null}})};
 const ttState=()=>{const L=slots(),m=nowM(),nx=i=>i+1<L.length?i+1:-1;
+ if(!L.length)return{L,m,ph:'none',i:-1,n:-1};
  if(!schoolDay())return{L,m,ph:'off',i:-1,n:-1};
  const i=L.findIndex(s=>m>=s.a&&m<s.b);
  if(i>=0)return{L,m,ph:L[i].id?'class':'break',i,n:nx(i)};
@@ -652,8 +776,8 @@ const ttPanel=x=>{const {L,m,ph}=x,t=isT(),cur=x.i>=0?L[x.i]:null,nx=x.n>=0?L[x.
  const nxLine=nx?`<div class="ttnx">${ic(nx.id?S(nx.id).ic:'clock')}<span>ถัดไป <b>${nx.t}</b> ${esc(slotName(nx))}${nx.id?` <span class="op">${esc(slotSub(nx))}</span>`:''}</span></div>`:'';
  if(ph==='class'){const s=S(cur.id),subs=subsOf(cur.key),fs=filesOf(cur.key),p=Math.min(100,(m-cur.a)/(cur.b-cur.a)*100);
   return `<section class="ttnow t-${s.tone}" id="ttnow" data-a="${cur.a}" data-b="${cur.b}">${art(cur.id,x.i+21,.9,true)}${top(t?'กำลังสอนอยู่ตอนนี้':'กำลังเรียนอยู่ตอนนี้',1)}
-<div class="ttnb"><div class="ttmeta"><span>${cur.t}–${cur.end}</span><span>${esc(t?s.room:s.code)}</span>${subs.length?`<span>${ic('pen')}สอนแทน ${esc(subs.map(z=>z.name).join(', '))}</span>`:''}</div>
-<h4>${esc(s.name)}</h4><p class="ttwho">${esc(t?`รหัสวิชา ${s.code} นักเรียน ${N} คน`:s.t)}</p>
+<div class="ttnb"><div class="ttmeta"><span>${cur.t}–${cur.end}</span><span>${esc(t?s.room:s.code)}</span>${absOf(cur.key)?`<span>${ic('alert')}ครูไม่เข้าคาบ</span>`:''}${subs.length?`<span>${ic('pen')}สอนแทน ${esc(subs.map(z=>z.name).join(', '))}</span>`:''}${!t&&lvOf(cur.key).length?`<span>${ic('mail')}คุณลาคาบนี้</span>`:''}</div>
+<h4>${esc(s.name)}</h4><p class="ttwho">${esc(t?(s.real?`${s.code?'รหัสวิชา '+s.code+' · ':''}นักเรียน ${((st.sc&&st.sc.counts)||{})[s.grade]||0} คน${lvOf(cur.key).length?` · ลา ${lvOf(cur.key).length} คน`:''}`:`รหัสวิชา ${s.code} นักเรียน ${N} คน`):s.t)}</p>
 <div class="ttleft"><span>${cd(cur.b)} นาทีก่อนหมดคาบ</span><span id="ttpct">${Math.floor(p)}%</span></div><div class="ttpg"><i id="ttpg" style="width:${p.toFixed(2)}%"></i></div>
 ${nxLine}${t?`<button class="btn" data-act="period" data-k="${cur.key}">${ic('clip')}บันทึกคาบนี้${fs.length?` · ${fs.length} ไฟล์`:''}</button>`:''}</div></section>`}
  const calm=(lab,live,h,sub,btn='')=>`<section class="ttnow calm" id="ttnow"><div class="aur"></div>${top(lab,live)}<div class="ttnb"><h4>${h}</h4><p class="ttwho">${sub}</p>${nxLine}${btn}</div></section>`;
@@ -661,17 +785,18 @@ ${nxLine}${t?`<button class="btn" data-act="period" data-k="${cur.key}">${ic('cl
  if(ph==='gap')return calm('เปลี่ยนคาบ',1,'เตรียมเข้าคาบถัดไป',`เริ่มในอีก ${cd(nx.a)} นาที`);
  if(ph==='before')return calm('ยังไม่ถึงเวลาเรียน',0,`คาบแรก ${L[0].t}`,`เริ่มในอีก ${cd(L[0].a,'h')}`);
  if(ph==='after'){const n=L.filter(s=>s.id).length;return calm('เลิกเรียนแล้ว',0,`วันนี้ครบ ${n} คาบ`,t?`บันทึกไฟล์การสอนวันนี้ ${st.pd.files.length} ไฟล์`:'กลับบ้านปลอดภัย พรุ่งนี้เจอกัน',t?`<button class="btn" data-act="go" data-v="hist">${ic('clip')}ดูประวัติการสอน</button>`:'')}
- return calm('วันนี้วันหยุด',0,'พักผ่อนให้เต็มที่','ตารางด้านข้างคือตารางของวันเรียนปกติ')};
+ return calm('วันนี้วันหยุด',0,'พักผ่อนให้เต็มที่',st.user?`ตารางด้านข้างคือตารางของ${dLong(bDay())}`:'ตารางด้านข้างคือตารางของวันเรียนปกติ')};
 const ttRows=x=>x.L.map((s,j)=>{const t=isT(),past=x.ph!=='off'&&x.m>=s.b,now=j===x.i,next=j===x.n;
  const cls=[now?'now':'',past?'past':'',next?'next':'',s.id?'t-'+S(s.id).tone:'brk'].join(' ').trim();
  const subs=s.id?subsOf(s.key):[],fs=s.id&&t?filesOf(s.key):[];
- const tags=`${now?'<span class="chip nowc"><i></i>ตอนนี้</span>':next?'<span class="chip mute">ถัดไป</span>':''}${fs.length?`<span class="chip mute">${ic('clip')}${fs.length}</span>`:''}${subs.map(z=>`<span class="chip subc">${ic('pen')}แทน ${esc(z.name.split(' ')[0])}</span>`).join('')}`;
+ const tags=`${now?'<span class="chip nowc"><i></i>ตอนนี้</span>':next?'<span class="chip mute">ถัดไป</span>':''}${fs.length?`<span class="chip mute">${ic('clip')}${fs.length}</span>`:''}${s.id&&absOf(s.key)?'<span class="chip warn">ครูไม่เข้า</span>':''}${s.id&&lvOf(s.key).length?(t?`<span class="chip mute">ลา ${lvOf(s.key).length}</span>`:'<span class="chip warn">ลา</span>'):''}${subs.map(z=>`<span class="chip subc">${ic('pen')}แทน ${esc(z.name.split(' ')[0])}</span>`).join('')}`;
  const inner=s.id?`<span class="ft">${ic(S(s.id).ic)}</span><span class="tx"><b>${esc(S(s.id).name)}</b><small class="mute">${esc(slotSub(s))}</small></span>`:`<span class="tx"><b>${esc(s.lab)}</b></span>`;
- const card=t&&s.id?`<button class="tcard" data-act="period" data-k="${s.key}" aria-label="บันทึกคาบ ${esc(S(s.id).name)} ${s.t}">${inner}<span class="tags">${tags}</span></button>`:`<div class="tcard">${inner}<span class="tags">${tags}</span></div>`;
+ const card=s.id&&(t||st.user)?`<button class="tcard" data-act="${t?'period':'lvAt'}" data-k="${s.key}" data-day="${st.user?bDay():dayKey()}" aria-label="${t?'บันทึกคาบ':'แจ้งลาคาบ'} ${esc(S(s.id).name)} ${s.t}">${inner}<span class="tags">${tags}</span></button>`:`<div class="tcard">${inner}<span class="tags">${tags}</span></div>`;
  return `<li class="${cls}"><time>${s.t}<small>${s.end}</small></time>${card}</li>`}).join('');
 const ttBoard=()=>{const x=ttState(),t=isT(),n=x.L.filter(s=>s.id).length;
- return `<section class="ttb" id="ttb" data-sig="${ttSig(x)}"><div class="tth"><div><p class="mute">${fmt(new Date(),{weekday:'long',day:'numeric',month:'long'})}</p><h3>${t?'ตารางสอนวันนี้':'ตารางเรียนวันนี้'}</h3></div><div class="chips"><span class="chip mute">${ic('clock')}${x.L[0].t}–${x.L[x.L.length-1].end}</span><span class="chip mute">${n} คาบ</span>${t?`<button class="lnk" data-act="go" data-v="hist">ประวัติการสอน</button>`:''}</div></div>
-${ttPanel(x)}<div class="ttline"><div class="ttlw" id="ttlw"><span class="ttrail" aria-hidden="true"><i id="ttfill"></i></span><span class="ttdot" id="ttdot" aria-hidden="true"></span><ol class="ttl">${ttRows(x)}</ol></div>${t?'<p class="mute sm tthint">แตะคาบเพื่อเพิ่มไฟล์การสอน หรือลงชื่อสอนแทน</p>':''}</div></section>`};
+ if(!x.L.length)return `<section class="ttb" id="ttb" data-sig="none"><div class="tth"><div><p class="mute">${fmt(new Date(),{weekday:'long',day:'numeric',month:'long'})}</p><h3>${t?'ตารางสอนวันนี้':'ตารางเรียนวันนี้'}</h3></div><div class="chips"><button class="lnk" data-act="go" data-v="week">ดูทั้งสัปดาห์</button></div></div>${empty(!st.sc?'กำลังโหลดตาราง...':st.sc.err?esc(st.sc.err):!(st.sc.slots||[]).length?(isA()?'ยังไม่มีตารางเรียน ตั้งค่าได้ที่หน้าผู้ดูแลระบบ':'ผู้ดูแลระบบยังไม่ได้ใส่ตารางเรียน'):t?`${dLong(bDay())} ไม่มีคาบสอน`:`${dLong(bDay())} ไม่มีคาบเรียน`,'clock')}</section>`;
+ return `<section class="ttb" id="ttb" data-sig="${ttSig(x)}"><div class="tth"><div><p class="mute">${fmt(new Date(),{weekday:'long',day:'numeric',month:'long'})}</p><h3>${t?'ตารางสอน':'ตารางเรียน'}${!st.user||bDay()===dayKey()?'วันนี้':'วัน'+WDN[wdOf(bDay())]}</h3></div><div class="chips"><span class="chip mute">${ic('clock')}${x.L[0].t}–${x.L[x.L.length-1].end}</span><span class="chip mute">${n} คาบ</span><button class="lnk" data-act="go" data-v="week">ทั้งสัปดาห์</button>${t?`<button class="lnk" data-act="go" data-v="hist">ประวัติการสอน</button>`:''}</div></div>
+${ttPanel(x)}<div class="ttline"><div class="ttlw" id="ttlw"><span class="ttrail" aria-hidden="true"><i id="ttfill"></i></span><span class="ttdot" id="ttdot" aria-hidden="true"></span><ol class="ttl">${ttRows(x)}</ol></div><p class="mute sm tthint">${t?'แตะคาบเพื่อแนบไฟล์ แจ้งไม่เข้าคาบ หรือเลือกครูสอนแทน':'แตะคาบเพื่อแจ้งลาล่วงหน้า'}</p></div></section>`};
 const ttPos=intro=>{const w=$('#ttlw');if(!w)return;const x=ttState(),rows=[...w.querySelectorAll('.ttl>li')],dot=$('#ttdot'),fill=$('#ttfill');if(!rows.length)return;
  if(x.ph==='off'){dot.hidden=true;fill.style.height='0';return}dot.hidden=false;
  const R=j=>[rows[j].offsetTop,rows[j].offsetTop+rows[j].offsetHeight];let y;
@@ -694,17 +819,10 @@ const ttTick=()=>{const b=$('#ttb');if(!b)return;const x=ttState();if(b.dataset.
 /* period dialog: teaching files + substitute teachers */
 const fIcon=f=>/^video\//.test(f.type)?'play':/^image\//.test(f.type)?'file':'file';
 const fileLi=f=>`<li><span class="ft">${ic(fIcon(f))}</span><span><b>${esc(f.name)}</b><small class="mute">${size(f.size)} · ${esc(f.by)} · ${hm(new Date(f.at))}</small></span><span class="fa"><a class="ib" href="/api/files/${f.id}" download aria-label="ดาวน์โหลด ${esc(f.name)}">${ic('down')}</a>${st.user&&f.byId===st.user.id?`<button class="ib" data-act="delFile" data-id="${f.id}" data-k="${esc(f.period)}" aria-label="ลบ ${esc(f.name)}">${ic('x')}</button>`:''}</span></li>`;
-const periodModal=k=>{const id=k.split('@')[0],s=S(id),sl=slots().find(z=>z.key===k);if(!s||!sl)return;const subs=subsOf(k),fs=filesOf(k),mine=subs.some(z=>z.userId===st.user.id);
- modal(`<div class="mh"><div class="pmh t-${s.tone}"><span class="ft">${ic(s.ic)}</span><div><small class="mute">${fmt(new Date(),{weekday:'long',day:'numeric',month:'long'})} · ${sl.t}–${sl.end}</small><h3>${esc(s.name)} ${esc(s.room)}</h3></div></div><button class="x" data-act="close" aria-label="ปิด">${ic('x')}</button></div>
-<h4>ครูสอนแทนคาบนี้</h4><ul class="subl">${subs.map(z=>`<li><span class="av t-${TONES[z.userId%8]}">${esc(ini(z.name.replace(/^ครู/,'')))}</span><span><b>${esc(z.name)}</b><small class="mute">ลงชื่อเมื่อ ${hm(new Date(z.at))}</small></span>${z.userId===st.user.id?'<span class="chip ok">คุณ</span>':''}</li>`).join('')||'<li class="none mute sm">ยังไม่มีครูลงชื่อสอนแทนในคาบนี้</li>'}</ul>
-<button class="btn ${mine?'':'glow'}" data-act="subToggle" data-k="${k}">${mine?`${ic('x')}ยกเลิกการสอนแทน`:`${ic('pen')}ลงชื่อสอนแทนคาบนี้`}</button>
-<h4 class="mt">ไฟล์การสอนคาบนี้</h4><ul class="files pfl">${fs.map(fileLi).join('')||'<li class="none mute sm">ยังไม่มีไฟล์ เพิ่มสไลด์ ใบงาน หรือรูปกระดาน เก็บไว้เป็นประวัติการสอน</li>'}</ul>
-<label class="drop" for="pfU">${ic('up')}<span><b>เพิ่มไฟล์ให้คาบนี้</b><small class="mute">ไฟล์ละไม่เกิน 20 MB ครั้งละไม่เกิน 10 ไฟล์</small></span></label><input id="pfU" type="file" multiple class="vh" data-k="${k}">
-<div class="macts"><button class="btn" data-act="toHist">${ic('clock')}ประวัติการสอนทั้งหมด</button></div>`)};
-const uploadPeriod=async(k,files)=>{const big=files.find(f=>f.size>20*1024*1024);if(big){toast(`ไฟล์ ${big.name} ใหญ่เกิน 20 MB`);return}if(files.length>10){toast('อัปโหลดได้ครั้งละไม่เกิน 10 ไฟล์');return}
- const fd=new FormData();fd.append('day',dayKey());fd.append('period',k);files.forEach(f=>fd.append('file',f));
+const uploadPeriod=async(k,files,day=dayKey())=>{const big=files.find(f=>f.size>20*1024*1024);if(big){toast(`ไฟล์ ${big.name} ใหญ่เกิน 20 MB`);return}if(files.length>10){toast('อัปโหลดได้ครั้งละไม่เกิน 10 ไฟล์');return}
+ const fd=new FormData();fd.append('day',day);fd.append('period',k);files.forEach(f=>fd.append('file',f));
  const l=$('#mbox .drop b');if(l)l.textContent=`กำลังอัปโหลด ${files.length} ไฟล์...`;
- try{await api('/files',{method:'POST',body:fd});st.hist=null;await loadDay();periodModal(k);refreshBoard();toast(`บันทึก ${files.length} ไฟล์ในประวัติการสอนวันนี้แล้ว`)}catch(e){if(l)l.textContent='เพิ่มไฟล์ให้คาบนี้';toast(e.message)}};
+ try{await api('/files',{method:'POST',body:fd});await afterPeriod(k,day,`บันทึก ${files.length} ไฟล์ในประวัติการสอนแล้ว`)}catch(e){if(l)l.textContent='เพิ่มไฟล์ให้คาบนี้';toast(e.message)}};
 
 /* teaching history */
 const loadHist=async()=>{try{st.hist=await api('/history')}catch(e){st.hist={files:[],subs:[],err:e.message}}if(st.v==='hist')render()};
@@ -728,7 +846,7 @@ const homeT=()=>{const {c,rate}=todayAgg(),A=myAsg();
  const fol=followUps(),tv=trend(),avg=Math.round(tv.reduce((p,q)=>p+q,0)/tv.length);
  return `<section class="hero"><div><p class="mute">${fmt(today,{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</p><h2 class="display">Hello!<br>${esc(first())}</h2><p class="lede">ครูประจำวิชาคณิตศาสตร์และวิทยาการคำนวณ สอน ${MINE.length} ห้อง วันนี้มีนักเรียนที่ต้องติดตาม ${fol.length} คน และงานรอตรวจ ${toG} ชิ้น</p><div class="acts"><button class="btn pri" data-act="go" data-v="att">${ic('check')}เช็คชื่อ</button><button class="btn" data-act="newAsg">${ic('plus')}มอบหมายงาน</button></div></div>
 <button class="orbw" data-act="go" data-v="att">${bigRing(rate,`เข้าเรียนวันนี้ ${MINE.length} ห้อง`)}<ul class="leg">${['p','t','l','a'].map(k=>`<li><span class="sw ${k}"></span>${LB[k]} <b>${c[k]}</b></li>`).join('')}</ul></button></section>
-${ttBoard()}
+${setupCard()}${ttBoard()}
 <section class="stats">${stat('pink','งานรอตรวจ',toG,`AI ช่วยตรวจร่างได้ ${aiG} ชิ้น`,'ai')}${stat('peach','ค้างส่ง เลยกำหนด',miss,`จาก ${lateA.length} งาน`,'work','late')}${stat('lav','ยังไม่ส่ง ใกล้กำหนด',soonN,`${soon.length} งาน ภายใน 2 วัน`,'work','soon')}${stat('blue','ห้องที่สอน',MINE.length,`นักเรียนรวม ${MINE.length*N} คน`,'classes')}</section>
 <div class="g2"><section class="card"><div class="ch"><h3>อัตราการเข้าเรียนในวิชาของครู 14 วันเรียนล่าสุด</h3><span class="chip mute">เฉลี่ย ${avg}%</span></div><div class="fig"><svg id="trend" role="img" aria-label="กราฟอัตราการเข้าเรียนรายวัน"></svg></div></section>
 <section class="card"><div class="ch"><h3>นักเรียนที่ต้องติดตาม</h3>${fol.some(o=>!st.nt.has(o.key))?`<button class="lnk" data-act="notifyAll">แจ้งเตือนทั้งหมด</button>`:''}</div><ul class="fol">${fol.map(folRow).join('')||`<li>${empty('ทุกคนมาเรียนและส่งงานครบ')}</li>`}</ul></section></div>
@@ -809,7 +927,7 @@ const mkRes=(a,i)=>{const r=rng(a.id*97+i*13+5);r();
 const ring=p=>{const C=2*Math.PI*48;return `<svg class="rg" viewBox="0 0 120 120" role="img" aria-label="เข้าเรียน ${p}%"><defs><linearGradient id="rgS" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFB6D0"/><stop offset="1" stop-color="#A9D9FF"/></linearGradient></defs><circle cx="60" cy="60" r="48" fill="none" stroke="var(--line)" stroke-width="12"/><circle class="rp" cx="60" cy="60" r="48" fill="none" stroke="url(#rgS)" stroke-width="12" stroke-linecap="round" stroke-dasharray="${(C*p/100).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 60 60)"/><text x="60" y="68" text-anchor="middle" style="font:600 26px var(--num);fill:var(--ink)" data-count="${p}" data-suf="%">${p}%</text></svg>`};
 const noteLi=n=>`<li>${ic(n.ic)}<span>${esc(n.t)}<small class="mute">${esc(n.s)}</small></span></li>`;
 const homeS=()=>{const k=curIdx(),[t,id]=per()[k],s=S(id),A=myAsg(),todo=A.filter(a=>a.st[ME]==='todo'),miss=A.filter(a=>a.st[ME]==='miss');
- return `<section class="hero"><div><p class="mute">${fmt(today,{weekday:'long',day:'numeric',month:'long'})} ม.4/2 เลขที่ 3</p><h2 class="display">Hello!<br>${esc(first())}</h2><p class="lede">วันนี้มีงานค้าง ${todo.length+miss.length} งาน${miss.length?` เลยกำหนดแล้ว ${miss.length} งาน`:''}</p></div>
+ return `<section class="hero"><div><p class="mute">${fmt(today,{weekday:'long',day:'numeric',month:'long'})} ${st.user&&st.user.grade?`ม.${st.user.grade} ITP${st.user.studentNo?' · เลขประจำตัว '+esc(st.user.studentNo):''}`:'ม.4/2 เลขที่ 3'}</p><h2 class="display">Hello!<br>${esc(first())}</h2><p class="lede">วันนี้มีงานค้าง ${todo.length+miss.length} งาน${miss.length?` เลยกำหนดแล้ว ${miss.length} งาน`:''}</p></div>
 <section class="ci t-${s.tone}" style="width:min(420px,100%)">${art(id,k+11,.6,true)}<div class="cin">${st.checked===id?`<div class="done1">${ic('ok')}<div><h3>เช็คชื่อแล้ว</h3><p>${s.name} เวลา ${st.checkT} น.</p></div></div>`:`<h3>เช็คชื่อ ${s.name}</h3><p>คาบ ${t} กรอกรหัส 4 หลักที่ครูแสดงในห้อง</p><form class="cform" data-form="checkin"><input class="in" id="ci" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="0000" aria-label="รหัสเช็คชื่อ"><button class="btn pri">เช็คชื่อ</button></form><p class="err" id="cierr"></p><small>ตัวอย่าง: รหัสตอนนี้คือ ${st.code}</small>`}</div></section></section>
 ${ttBoard()}
 <section class="stats k3">${stat('pink','งานค้างส่ง',todo.length,'ยังไม่ถึงกำหนด','work','todo')}${stat('peach','เลยกำหนด',miss.length,'ส่งช้าได้ หักคะแนน','work','miss')}${stat('blue','การเข้าเรียน',cum('ม.4/2')[ME],'ภาคเรียนนี้','att','','%')}</section>
@@ -824,24 +942,25 @@ const NAV={t:[['home','ภาพรวม','home'],['classes','ห้องเ�
 const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),3000)};
 const modal=h=>{$('#mbox').innerHTML=h;$('#modal').classList.add('on');setTimeout(()=>{const f=$('#mbox input:not(.vh):not([disabled]),#mbox textarea,#mbox .x');f&&f.focus()},30)};
 const closeM=()=>$('#modal').classList.remove('on');
-const buildNav=()=>{$('#nav').innerHTML='<span class="ind" id="ind"></span>'+NAV[st.role].map(([v,l,i])=>`<button data-act="go" data-v="${v}" aria-label="${l}">${ic(i)}<span>${l}</span></button>`).join('')};
+const navList=()=>{if(st.role==='t'){const L=[['home','ภาพรวม','home'],['week','ตารางสอน','cal'],['stu','นักเรียน','users'],['classes','ห้องเรียน','book'],['att','เช็คชื่อ','check'],['work','งาน','clip'],['ai','ตรวจงาน AI','spark']];if(isA())L.push(['admin','ผู้ดูแล','shield']);return L}return [['home','หน้าหลัก','home'],['week','ตารางเรียน','cal'],['classes','ห้องเรียน','book'],['work','งานของฉัน','clip'],['att','เข้าเรียน','check']]};
+const buildNav=()=>{const L=navList();$('#nav').classList.toggle('many',L.length>6);$('#nav').innerHTML='<span class="ind" id="ind"></span>'+L.map(([v,l,i])=>`<button data-act="go" data-v="${v}" aria-label="${l}">${ic(i)}<span>${l}</span></button>`).join('')};
 const moveInd=()=>{const b=$('#nav button.on'),i=$('#ind');if(!i)return;if(!b){i.style.opacity=0;return}i.style.opacity=1;i.style.width=b.offsetWidth+'px';i.style.transform=`translateX(${b.offsetLeft}px)`};
 const STAG=['#view>*','.ttl>li','.mas>*','.alist>*','.fol>li','.tt>li','.up>li','.rrow','.queue>li','.files>li','.posts>li','.pchips>*','.bars>li','.hist>li','.notes>li'];
 const stagger=()=>STAG.forEach(sel=>{let last=null,k=0;document.querySelectorAll(sel).forEach(e=>{if(e.parentNode!==last){last=e.parentNode;k=0}e.style.setProperty('--k',Math.min(k++,14))})});
 const countUp=()=>document.querySelectorAll('#view [data-count]').forEach(el=>{const to=+el.dataset.count,suf=el.dataset.suf||'',t0=performance.now();if(!(to>0))return;const f=t=>{const k=Math.min(1,(t-t0)/1100),e=1-Math.pow(1-k,3);el.textContent=Math.round(to*e)+suf;if(k<1)requestAnimationFrame(f)};el.textContent='0'+suf;requestAnimationFrame(f)});
 const render=()=>{const r=st.role,act=st.v==='sub'?'classes':st.v;
  document.querySelectorAll('#nav button').forEach(b=>{const on=b.dataset.v===act;b.classList.toggle('on',on);on?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current')});moveInd();
- const fn={home:r==='t'?homeT:homeS,classes,sub:subView,att:r==='t'?attT:attS,work:r==='t'?workT:workS,ai:aiView,hist:histView}[st.v];
+ const fn={home:r==='t'?homeT:homeS,classes,sub:subView,att:r==='t'?attT:attS,work:r==='t'?workT:workS,ai:aiView,hist:histView,week:weekView,stu:stuView,admin:adminView}[st.v]||(r==='t'?homeT:homeS);
  const v=$('#view'),anim=st.anim&&!RM.matches;st.anim=false;v.classList.remove('enter');v.innerHTML=fn();$('#bdot').hidden=!st.unread[r];
  if(anim){stagger();void v.offsetWidth;v.classList.add('enter');countUp()}st.chartAnim=anim;
  ttMount(anim);
  if(trendRO)trendRO.disconnect();const s=$('#trend');if(s){trendRO=new ResizeObserver(drawTrend);trendRO.observe(s)}};
 const nav=()=>{st.anim=true;render()};
 const go=(v,d={})=>{st.v=v;if(d.f){if(isT())st.wf=d.f;else st.ws=d.f}else if(v==='work'&&isT())st.wf='all';nav();$('#main').scrollTop=0};
-const enter=u=>{st.user=u;st.role=u.role;st.v='home';st.sub=null;st.tab='feed';st.attSub=null;st.hist=null;st.pd={day:'',files:[],subs:[]};$('#login').hidden=true;$('#app').hidden=false;const m=$('#meIni');m.textContent=ini(u.name.replace(/^ครู/,''))||'?';m.className='av t-'+(u.role==='t'?'pink':'blue');buildNav();nav();$('#main').scrollTop=0;requestAnimationFrame(moveInd);loadDay().then(c=>{if(c)refreshBoard()})};
-const leave=msg=>{st.user=null;st.role=null;st.hist=null;$('#pop').hidden=true;closeM();$('#app').hidden=true;$('#login').hidden=false;setMode('in');if(msg)$('#lerr').textContent=msg};
-const setRole=r=>{st.lr=r;document.querySelectorAll('#roles button').forEach(b=>b.classList.toggle('on',b.dataset.r===r));$('#tcode').hidden=!(st.am==='up'&&r==='t');$('#lerr').textContent=''};
-const setMode=m=>{st.am=m;document.querySelectorAll('#amode button').forEach(b=>b.classList.toggle('on',b.dataset.m===m));$('#upOnly').hidden=m!=='up';$('#fgt').hidden=m==='up';$('#pw').setAttribute('autocomplete',m==='up'?'new-password':'current-password');$('#lbtn').textContent=m==='up'?'สมัครสมาชิก':'เข้าสู่ระบบ';setRole(st.lr)};
+const resetData=()=>{Object.assign(st,{hist:null,sc:null,wk:null,wkOff:0,myLv:null,lv:null,rv:null,ml:null,mlog:null,adm:null,ct:'req',at:'users',rvF:'pending',pd:{day:'',files:[],subs:[],absences:[],leaves:[]}})};
+const enter=u=>{st.user=u;st.role=u.role;st.v='home';st.sub=null;st.tab='feed';st.attSub=null;resetData();$('#login').hidden=true;$('#app').hidden=false;const m=$('#meIni');m.textContent=ini(u.name.replace(/^ครู/,''))||'?';m.className='av t-'+(u.role==='t'?'pink':'blue');buildNav();nav();$('#main').scrollTop=0;requestAnimationFrame(moveInd);Promise.all([loadSchool(),loadDay()]).then(()=>{if(st.user===u){if(['home','week'].includes(st.v))render();else refreshBoard()}})};
+const leave=msg=>{st.user=null;st.role=null;resetData();$('#pop').hidden=true;closeM();$('#app').hidden=true;$('#login').hidden=false;setMode('in');if(msg)$('#lerr').textContent=msg};
+const setMode=m=>{st.am=m;const up=m==='setup';$('#upOnly').hidden=!up;$('#tcode').hidden=!up;$('#setupNote').hidden=!up;$('#fgt').hidden=up;$('#lnote').innerHTML=up?`<button type="button" class="lnk" data-act="setupMode" data-m="in">มีบัญชีอยู่แล้ว? เข้าสู่ระบบ</button>`:st.canSetup?`ยังไม่มีผู้ดูแลระบบ · <button type="button" class="lnk" data-act="setupMode" data-m="setup">ตั้งค่าระบบครั้งแรก</button>`:'บัญชีผู้ใช้สร้างโดยผู้ดูแลระบบของโครงการ ITP';$('#lerr').textContent='';$('#pw').setAttribute('autocomplete',up?'new-password':'current-password');$('#pw').placeholder=up?'อย่างน้อย 8 ตัวอักษร':'';$('#lbtn').textContent=up?'สร้างบัญชีผู้ดูแลระบบ':'เข้าสู่ระบบ'};
 const showPop=(k,h)=>{const p=$('#pop');if(!p.hidden&&p.dataset.k===k){p.hidden=true;return}p.dataset.k=k;p.innerHTML=h;p.hidden=false};
 addEventListener('resize',moveInd);
 
@@ -865,12 +984,6 @@ const submitModal=id=>{const a=findA(id);modal(`<div class="mh"><div><small clas
 <label class="drop" for="sbF">${ic('up')}<span><b>เลือกไฟล์งาน หรือรูปถ่ายคำตอบ</b><small class="mute" id="sbFl">PDF รูปภาพ หรือ Word</small></span></label><input id="sbF" type="file" multiple class="vh">
 <label class="lb" for="sbN">ข้อความถึงครู (ถ้ามี)</label><textarea id="sbN" class="in" rows="2"></textarea>
 <div class="macts"><button type="button" class="btn" data-act="close">ยกเลิก</button><button class="btn pri">ส่งงาน</button></div></form>`)};
-const leaveModal=()=>modal(`<div class="mh"><h3>แจ้งลา</h3><button class="x" data-act="close" aria-label="ปิด">${ic('x')}</button></div>
-<form data-form="leave" class="frm"><div class="two"><div><label class="lb" for="lvD">วันที่ลา</label><input id="lvD" class="in" type="date" value="${iso(addD(1))}"></div><div><label class="lb" for="lvT">ประเภท</label><select id="lvT" class="in"><option>ลาป่วย</option><option>ลากิจ</option><option>กิจกรรมโรงเรียน</option></select></div></div>
-<label class="lb" for="lvN">เหตุผล</label><textarea id="lvN" class="in" rows="2" placeholder="เช่น มีไข้ หมอให้พัก 1 วัน"></textarea>
-<label class="drop" for="lvF">${ic('up')}<span><b>แนบใบรับรองแพทย์หรือเอกสาร (ถ้ามี)</b><small class="mute" id="lvFl">รูปภาพหรือ PDF</small></span></label><input id="lvF" type="file" class="vh">
-<p class="mute sm" style="margin-top:12px">ครูประจำชั้นและครูทุกวิชาในวันนั้นจะได้รับแจ้งเตือน</p>
-<div class="macts"><button type="button" class="btn" data-act="close">ยกเลิก</button><button class="btn pri">ส่งใบลา</button></div></form>`);
 const tnBtn=()=>st.tutorNotify?`${ic('ok')}จะแจ้งเตือนเมื่อเปิดใช้`:`${ic('bell')}แจ้งฉันเมื่อเปิดใช้`;
 const tutorModal=()=>modal(`<div class="mh"><div class="tuh"><span class="fo">${ic('bot')}</span><div><h3>AI Tutor</h3><em>(ทดลอง)</em></div></div><button class="x" data-act="close" aria-label="ปิด">${ic('x')}</button></div>
 <p class="mute">${isT()?'ติวเตอร์ส่วนตัวให้นักเรียนแต่ละคน ตอบจากเนื้อหาที่ครูอัปโหลดในห้องเรียน และชวนคิดทีละขั้นแทนการบอกคำตอบ':'ติวเตอร์ส่วนตัวที่รู้เนื้อหาในห้องเรียนของเรา ถามได้ทุกเวลา และช่วยให้คิดเองได้ทีละขั้น'}</p>
@@ -880,6 +993,269 @@ const tutorModal=()=>modal(`<div class="mh"><div class="tuh"><span class="fo">${
 
 const aiRun=()=>{const A=st.ai,tok=++A.tok;A.ph='run';A.step=0;render();const tick=()=>{if(tok!==A.tok)return;A.step++;if(A.step>=STEPS.length){A.ph='done';A.res=mkRes(findA(A.a),A.i)}if(st.v==='ai')render();if(A.ph==='run')setTimeout(tick,850)};setTimeout(tick,850)};
 const aiOk=()=>{const A=st.ai,a=findA(A.a),tot=A.res.items.reduce((n,x)=>n+x.sc,0),i=A.i;a.st[i]='graded';a.sc[i]=tot;const nx=a.st.findIndex(k=>k==='sent');A.i=nx<0?null:nx;A.ph='idle';A.res=null;A.tok++;render();toast(`บันทึกคะแนน ${nm(i,a.sub)} ${tot}/${a.pts} และส่งผลให้นักเรียนแล้ว`)};
+
+
+/* ===== ClassNest ITP: real school data (timetable, leave, substitutes, email, admin) ===== */
+const WDN=['อาทิตย์','จันทร์','อังคาร','พุธ','พฤหัสบดี','ศุกร์','เสาร์'],WDS=['อา.','จ.','อ.','พ.','พฤ.','ศ.','ส.'];
+const ICN=[[/คณิต/,'calc'],[/ฟิสิก/,'atom'],[/เคมี/,'flask'],[/ชีว|วิทยาศาสตร์|โลก/,'leaf'],[/ไทย/,'pen'],[/อังกฤษ|จีน|ญี่ปุ่น|english/i,'globe'],[/สังคม|ประวัติ|หน้าที่|พระพุทธ/,'scale'],[/คอม|คำนวณ|โปรแกรม|เทคโน|ดิจิทัล|coding|computer|ai/i,'code']];
+const subIc=n=>(ICN.find(([r])=>r.test(n))||[0,'book'])[1];
+const TPAL={pink:'math',blue:'phy',lav:'chem',mint:'bio',peach:'thai',sky:'eng',lemon:'soc',rose:'comp'};
+const TONE_TH={pink:'ชมพู',blue:'ฟ้า',lav:'ม่วง',mint:'เขียว',peach:'ส้ม',sky:'ฟ้าอมเขียว',lemon:'เหลือง',rose:'กุหลาบ'};
+const gName=g=>`ม.${g} ITP`;
+const isA=()=>!!(st.user&&st.user.isAdmin);
+const wdOf=day=>pdate(day).getDay();
+const dShort=day=>fmt(pdate(day),{weekday:'short',day:'numeric',month:'short'});
+const dLong=day=>fmt(pdate(day),{weekday:'long',day:'numeric',month:'long'});
+const EMPTY_PD={files:[],subs:[],absences:[],leaves:[]};
+const KINDL={period:'ลาเป็นคาบ',am:'ลาครึ่งเช้า',pm:'ลาครึ่งบ่าย'};
+const STL={pending:['warn','รออนุมัติ'],approved:['ok','อนุมัติแล้ว'],rejected:['bad','ไม่อนุมัติ']};
+const stChip=s=>`<span class="chip ${STL[s][0]}">${STL[s][1]}</span>`;
+const avN=(name,id)=>`<span class="av t-${TONES[(id||0)%8]}">${esc(ini(String(name).replace(/^ครู/,'')))}</span>`;
+const dlCsv=(name,rows)=>{const csv='﻿'+rows.map(r=>r.map(c=>`"${String(c??'').replace(/"/g,'""')}"`).join(',')).join('\r\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)};
+
+const loadSchool=async()=>{try{const d=await api('/school');st.sc=d}catch(e){st.sc={err:e.message,subjects:[],slots:[],teachers:[],counts:{},settings:{}}}
+ for(let i=SUB.length-1;i>=0;i--)if(SUB[i].real)SUB.splice(i,1);
+ st.sc.subjects.forEach(s=>SUB.push({id:'r'+s.id,rid:s.id,real:1,name:s.name,code:s.code||'',t:s.teacher||'ยังไม่ระบุครู',tid:s.teacherId,tone:TONES.includes(s.tone)?s.tone:'pink',ic:subIc(s.name),room:gName(s.grade),grade:s.grade,pal:TPAL[s.tone]||'math',limit:s.limit,ownLimit:s.ownLimit}));
+ return !st.sc.err};
+const tName=id=>((st.sc&&st.sc.teachers||[]).find(t=>t.id===id)||{}).name||'';
+
+/* the day's real timetable as [start, subjectId, label, end]; a teacher gets own periods plus periods they cover */
+const dayTT=(day,subs)=>{const sc=st.sc;if(!sc||!sc.slots||!st.user)return[];const wd=wdOf(day);
+ let L=sc.slots.filter(x=>x.weekday===wd).map(x=>({x,s:S('r'+x.subjectId)})).filter(o=>o.s);
+ if(isT()){const cov=new Set((subs||[]).filter(z=>z.userId===st.user.id&&z.day===day).map(z=>z.period));L=L.filter(o=>o.s.tid===st.user.id||cov.has(o.s.id+'@'+o.x.start))}
+ else L=L.filter(o=>o.x.grade===st.user.grade);
+ L.sort((a,b)=>a.x.start.localeCompare(b.x.start));
+ const out=[];L.forEach((o,i)=>{if(i){const pe=L[i-1].x.end,a=tmin(pe),b=tmin(o.x.start);if(b-a>=30)out.push([pe,null,a<=750&&b>=750?'พักกลางวัน':isT()?'ว่าง':'พัก',o.x.start])}out.push([o.x.start,o.s.id,null,o.x.end])});
+ return out};
+const bDay=()=>{const n=new Date(),d=n.getDay();if(d>0&&d<6)return iso(n);const x=new Date(n);x.setDate(x.getDate()+(d===6?2:1));return iso(x)};
+const bTT=()=>st.user?dayTT(bDay(),st.pd.subs):tt();
+const pdFor=day=>day===st.pd.day?st.pd:st.wk&&!st.wk.err&&day>=st.wk.from&&day<=st.wk.to?st.wk:EMPTY_PD;
+const absOf=(k,day=st.pd.day||dayKey())=>(pdFor(day).absences||[]).find(a=>a.period===k&&a.day===day);
+const lvOf=(k,day=st.pd.day||dayKey())=>(pdFor(day).leaves||[]).filter(l=>l.period===k&&l.day===day&&l.status!=='rejected');
+const slotInfo=(k,day)=>{const [id,t]=k.split('@'),s=S(id);if(!s)return null;
+ if(s.real){const x=(st.sc.slots||[]).find(z=>'r'+z.subjectId===id&&z.start===t&&z.weekday===wdOf(day));return x?{s,t,end:x.end}:null}
+ const sl=slots().find(z=>z.key===k);return sl?{s,t,end:sl.end}:null};
+const started=(day,t)=>day<dayKey()||(day===dayKey()&&nowMin()>=tmin(t));
+const refreshPD=async day=>{if(day===dayKey()||day===st.pd.day)await loadDay();if(st.wk&&day>=st.wk.from&&day<=st.wk.to)await loadWeek(true);st.hist=null};
+
+/* ---------- week timetable ---------- */
+const monday=off=>{const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7)+7*off);return d};
+const weekDays=off=>{const m=monday(off);return [0,1,2,3,4].map(i=>{const d=new Date(m);d.setDate(d.getDate()+i);return iso(d)})};
+const loadWeek=async quiet=>{const W=weekDays(st.wkOff);try{const d=await api(`/periods?from=${W[0]}&to=${W[4]}`);st.wk={...d,off:st.wkOff}}catch(e){st.wk={...EMPTY_PD,err:e.message,from:W[0],to:W[4],off:st.wkOff}}if(!quiet&&st.v==='week')render()};
+const loadMyLv=async()=>{try{st.myLv=await api('/leaves')}catch(e){st.myLv={err:e.message,leaves:[],usage:[]}}};
+const usedOf=sid=>{const u=(st.myLv&&st.myLv.usage||[]).find(x=>'r'+x.subjectId===sid);return u?u.used:0};
+
+const wkCard=(e,day)=>{const [t,id,lab,end]=e;if(!id)return `<li class="wkb"><span>${esc(lab)}</span><small>${t}–${end}</small></li>`;
+ const s=S(id),k=id+'@'+t,D=pdFor(day),ab=(D.absences||[]).find(a=>a.period===k&&a.day===day),sb=(D.subs||[]).filter(z=>z.period===k&&z.day===day),lv=(D.leaves||[]).filter(l=>l.period===k&&l.day===day&&l.status!=='rejected'),past=started(day,end),T=isT();
+ const mineLv=!T&&lv[0],cover=T&&s.tid!==st.user.id;
+ const tags=[ab?`<span class="chip warn">${ic('alert')}ครูไม่เข้า</span>`:'',...sb.map(z=>`<span class="chip subc">${ic('pen')}แทน ${esc(z.name.replace(/^ครู/,'').split(' ')[0])}</span>`),cover?'<span class="chip subc">คุณสอนแทน</span>':'',mineLv?`<span class="chip ${STL[mineLv.status][0]}">${ic('mail')}${mineLv.status==='approved'?'ลา (อนุมัติแล้ว)':'ลา (รออนุมัติ)'}</span>`:'',T&&lv.length?`<span class="chip mute">${ic('mail')}ลา ${lv.length} คน</span>`:''].join('');
+ const can=T||(!past&&!mineLv);
+ return `<li><button class="wkc t-${s.tone}${past?' past':''}" data-act="${T?'period':'lvAt'}" data-k="${k}" data-day="${day}"${can?'':' aria-disabled="true"'}><span class="wkt">${t}–${end}</span><b>${esc(s.name)}</b><small class="mute">${esc(T?s.room:s.t)}</small>${tags?`<span class="tags">${tags}</span>`:''}</button></li>`};
+
+const myLvList=()=>{const M=st.myLv;if(!M)return `<section class="card">${empty('กำลังโหลด...','clock')}</section>`;if(M.err)return `<section class="card">${empty(esc(M.err),'alert')}</section>`;
+ const subs=SUB.filter(s=>s.real&&s.grade===st.user.grade);
+ const G={};M.leaves.forEach(l=>(G[l.batch]??=[]).push(l));const groups=Object.values(G).sort((a,b)=>b[0].day.localeCompare(a[0].day)||b[0].at-a[0].at);
+ const bars=subs.length?`<ul class="lvbars">${subs.map(s=>{const u=usedOf(s.id),p=s.limit?Math.min(100,u/s.limit*100):100;return `<li class="t-${s.tone}"><span>${esc(s.name)}</span><span class="bar"><i style="width:${p}%;${u>=s.limit?'background:var(--bad)':''}"></i></span><b>${u}/${s.limit}</b></li>`}).join('')}</ul>`:empty('ยังไม่มีรายวิชา','book');
+ return `<div class="g2 wkg2"><section class="card"><div class="ch"><h3>ใบลาของฉัน</h3><button class="btn pri sm" data-act="leave">${ic('plus')}แจ้งลา</button></div><ul class="lvl">${groups.map(g=>{const f=g[0],fut=g.some(l=>!started(l.day,l.period.split('@')[1]));
+  return `<li><div class="lvh"><b>${dLong(f.day)}</b><span class="chip mute">${KINDL[f.kind]}</span><span class="chip mute">${esc(f.ltype)}</span></div><p class="mute sm">${esc(f.reason)}</p><ul class="lvp">${g.sort((a,b)=>a.period.localeCompare(b.period)).map(l=>`<li><span>${l.period.split('@')[1]} ${esc(l.subject)}</span>${stChip(l.status)}</li>`).join('')}</ul>${fut?`<button class="lnk" data-act="lvCancel" data-b="${f.batch}">ยกเลิกใบลานี้</button>`:''}</li>`}).join('')||`<li class="none">${empty('ยังไม่มีใบลาในภาคเรียนนี้','mail')}</li>`}</ul></section>
+<section class="card"><div class="ch"><h3>ลาไปแล้วกี่คาบ</h3></div><p class="mute sm" style="margin:-8px 0 14px">นับตั้งแต่เปิดภาคเรียน ${M.termStart&&M.termStart>'2001'?fmt(pdate(M.termStart),{day:'numeric',month:'short',year:'numeric'}):''} · ครูประจำวิชากำหนดจำนวนคาบที่ลาได้</p>${bars}</section></div>`};
+
+const needSubs=()=>{const W=st.wk;if(!W||W.err)return'';const me=st.user.id;
+ const L=(W.absences||[]).filter(a=>a.teacherId!==me&&!(W.subs||[]).some(z=>z.day===a.day&&z.period===a.period)&&!started(a.day,a.period.split('@')[1])).map(a=>({a,i:slotInfo(a.period,a.day)})).filter(o=>o.i);
+ return `<section class="card"><div class="ch"><h3>คาบที่ต้องการครูสอนแทน</h3><span class="chip mute">${L.length} คาบ</span></div><ul class="subl">${L.map(({a,i})=>`<li><span class="ft t-${i.s.tone}">${ic(i.s.ic)}</span><span><b>${esc(i.s.name)} ${esc(i.s.room)}</b><small class="mute">${dShort(a.day)} ${i.t}–${i.end} · ${esc(a.name)} ไม่เข้าคาบ${a.reason?` (${esc(a.reason)})`:''}</small></span><button class="btn sm glow" data-act="subJoin" data-k="${a.period}" data-day="${a.day}">${ic('pen')}สอนแทน</button></li>`).join('')||'<li class="none mute sm">ตอนนี้ไม่มีคาบที่ต้องการครูแทน</li>'}</ul></section>`};
+
+const weekView=()=>{const T=isT(),W=weekDays(st.wkOff),loaded=st.wk&&st.wk.off===st.wkOff&&st.wk.from===W[0];
+ if(!loaded){loadWeek()}if(!T&&!st.myLv)loadMyLv().then(()=>{if(st.v==='week')render()});
+ const head=`<section class="ph"><div><h2>${T?'ตารางสอน':'ตารางเรียน'}</h2><p class="mute">${fmt(pdate(W[0]),{day:'numeric',month:'short'})} – ${fmt(pdate(W[4]),{day:'numeric',month:'short',year:'numeric'})}${T?' · แตะคาบเพื่อแจ้งไม่เข้าคาบ เลือกครูแทน หรือแนบไฟล์':' · แตะคาบเพื่อแจ้งลาล่วงหน้า'}</p></div><div class="bar2"><div class="tabs">${['สัปดาห์นี้','สัปดาห์หน้า'].map((l,i)=>`<button class="${st.wkOff===i?'on':''}" data-act="wkOff" data-i="${i}">${l}</button>`).join('')}</div>${T?'':`<button class="btn pri" data-act="leave">${ic('mail')}แจ้งลา</button>`}</div></section>`;
+ const any=(st.sc&&st.sc.slots||[]).length;
+ if(!st.sc)return head+`<section class="card">${empty('กำลังโหลดตาราง...','clock')}</section>`;
+ if(!any)return head+`<section class="card">${empty(isA()?'ยังไม่มีตารางเรียน เริ่มจากเพิ่มวิชาและคาบเรียนในหน้าผู้ดูแลระบบ':'ผู้ดูแลระบบยังไม่ได้ใส่ตารางเรียน','clock')}${isA()?`<div class="macts" style="justify-content:center"><button class="btn pri" data-act="adm" data-t="tt">${ic('plus')}ตั้งตารางเรียน</button></div>`:''}</section>`;
+ const cols=W.map(day=>{const L=dayTT(day,loaded?st.wk.subs:[]),td=day===dayKey();return `<section class="wkd${td?' td':''}"><header><b>${WDN[wdOf(day)]}</b><span class="mute">${fmt(pdate(day),{day:'numeric',month:'short'})}</span>${td?'<span class="chip nowc"><i></i>วันนี้</span>':''}</header><ol>${L.map(e=>wkCard(e,day)).join('')||`<li class="none mute sm">${T?'ไม่มีคาบสอน':'ไม่มีคาบเรียน'}</li>`}</ol></section>`}).join('');
+ return head+(st.wk&&st.wk.err?`<p class="err">${esc(st.wk.err)}</p>`:'')+`<div class="wkgrid">${cols}</div>`+(T?needSubs():myLvList())};
+
+/* ---------- period dialog (teacher): absence, substitute teachers, students on leave, teaching files ---------- */
+const fileLi2=(f,day)=>fileLi(f).replace(`data-k="${esc(f.period)}"`,`data-k="${esc(f.period)}" data-day="${day}"`);
+const periodModal=(k,day=dayKey())=>{const I=slotInfo(k,day);if(!I)return;const {s,t,end}=I,D=pdFor(day),me=st.user.id;
+ const subs=(D.subs||[]).filter(z=>z.period===k&&z.day===day),fs=(D.files||[]).filter(f=>f.period===k&&f.day===day),ab=(D.absences||[]).find(a=>a.period===k&&a.day===day),lv=(D.leaves||[]).filter(l=>l.period===k&&l.day===day);
+ const own=s.real&&(s.tid===me||isA()),mine=subs.some(z=>z.userId===me),over=started(day,end),T=(st.sc&&st.sc.teachers||[]).filter(x=>x.id!==s.tid);
+ const absBox=!s.real?'':ab?`<div class="abx warn"><span>${ic('alert')}</span><div><b>${s.tid===me?'คุณแจ้งไม่เข้าคาบนี้':esc(ab.name)+' ไม่เข้าคาบนี้'}</b>${ab.reason?`<small>${esc(ab.reason)}</small>`:''}</div>${own&&!over?`<button class="btn sm" data-act="absOff" data-k="${k}" data-day="${day}">ยกเลิกการแจ้ง</button>`:''}</div>`
+  :own&&!over?`<details class="abf"><summary class="btn">${ic('alert')}แจ้งไม่เข้าคาบนี้</summary><form data-form="absence" data-k="${k}" data-day="${day}" class="frm"><label class="lb" for="abR">เหตุผล (ครูท่านอื่นเห็น)</label><input id="abR" class="in" maxlength="300" placeholder="เช่น ไปราชการ อบรม ลาป่วย"><label class="lb" for="abS">ครูที่จะเข้าสอนแทน</label><select id="abS" class="in"><option value="">ยังไม่เลือก ให้ครูท่านอื่นลงชื่อเอง</option>${T.map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join('')}</select><p class="mute sm" style="margin-top:8px">${st.sc.settings.mail?'ครูที่ถูกเลือกจะได้รับอีเมลแจ้งทันที':'ระบบอีเมลยังไม่ได้ตั้งค่า ครูแทนจะเห็นในตารางสอนของตัวเอง'}</p><div class="macts"><button class="btn pri">แจ้งไม่เข้าคาบ</button></div></form></details>`:'';
+ const assign=own&&ab&&!over?`<form data-form="assign" data-k="${k}" data-day="${day}" class="asg2"><select id="asS" class="in" aria-label="เลือกครูแทน"><option value="">เลือกครูแทน...</option>${T.filter(x=>!subs.some(z=>z.userId===x.id)).map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join('')}</select><button class="btn">${ic('plus')}มอบหมาย</button></form>`:'';
+ modal(`<div class="mh"><div class="pmh t-${s.tone}"><span class="ft">${ic(s.ic)}</span><div><small class="mute">${dLong(day)} · ${t}–${end}</small><h3>${esc(s.name)} ${esc(s.room)}</h3>${s.real&&s.tid!==me?`<small class="mute">ครูประจำวิชา ${esc(s.t)}</small>`:''}</div></div><button class="x" data-act="close" aria-label="ปิด">${ic('x')}</button></div>
+${absBox}<h4 class="mt">ครูสอนแทนคาบนี้</h4><ul class="subl">${subs.map(z=>`<li>${avN(z.name,z.userId)}<span><b>${esc(z.name)}</b><small class="mute">${z.assignedBy?'ได้รับมอบหมาย':'ลงชื่อเอง'} ${hm(new Date(z.at))}</small></span>${z.userId===me?'<span class="chip ok">คุณ</span>':''}${own&&z.userId!==me&&!over?`<button class="ib" data-act="subRm" data-k="${k}" data-day="${day}" data-u="${z.userId}" aria-label="เอา ${esc(z.name)} ออก">${ic('x')}</button>`:''}</li>`).join('')||'<li class="none mute sm">ยังไม่มีครูสอนแทนในคาบนี้</li>'}</ul>
+${assign}${s.tid!==me&&!over?`<button class="btn ${mine?'':'glow'}" data-act="subToggle" data-k="${k}" data-day="${day}">${mine?`${ic('x')}ยกเลิกการสอนแทน`:`${ic('pen')}ลงชื่อสอนแทนคาบนี้`}</button>`:''}
+${s.real?`<h4 class="mt">นักเรียนที่ลาคาบนี้</h4><ul class="subl">${lv.map(l=>`<li>${avN(l.student,l.studentId)}<span><b>${esc(l.student)}</b><small class="mute">${esc(l.ltype)} · ${esc(l.reason)}</small></span>${stChip(l.status)}</li>`).join('')||'<li class="none mute sm">ไม่มีนักเรียนแจ้งลา</li>'}</ul>`:''}
+<h4 class="mt">ไฟล์การสอนคาบนี้</h4><ul class="files pfl">${fs.map(f=>fileLi2(f,day)).join('')||'<li class="none mute sm">ยังไม่มีไฟล์ เพิ่มสไลด์ ใบงาน หรือรูปกระดาน เก็บไว้เป็นประวัติการสอน</li>'}</ul>
+<label class="drop" for="pfU">${ic('up')}<span><b>เพิ่มไฟล์ให้คาบนี้</b><small class="mute">ไฟล์ละไม่เกิน 20 MB ครั้งละไม่เกิน 10 ไฟล์</small></span></label><input id="pfU" type="file" multiple class="vh" data-k="${k}" data-day="${day}">
+<div class="macts"><button class="btn" data-act="toHist">${ic('clock')}ประวัติการสอนทั้งหมด</button></div>`)};
+const afterPeriod=async(k,day,msg)=>{await refreshPD(day);if($('#modal').classList.contains('on'))periodModal(k,day);refreshBoard();if(st.v==='week')render();if(msg)toast(msg)};
+
+/* ---------- leave request (student) ---------- */
+const lvDays=()=>{const out=[];[0,1].forEach(o=>weekDays(o).forEach(d=>{if(d<dayKey())return;const L=dayTT(d).filter(e=>e[1]&&!started(d,e[0]));if(L.length)out.push(d)}));return out};
+const lvTaken=(day,k)=>(st.myLv&&st.myLv.leaves||[]).find(l=>l.day===day&&l.period===k&&l.status!=='rejected');
+const lvPick=()=>{const L=st.lv;return dayTT(L.day).filter(e=>e[1]).filter(e=>L.kind==='am'?e[0]<'12:00':L.kind==='pm'?e[0]>='12:00':L.sel.has(e[1]+'@'+e[0]))};
+const lvDyn=()=>{const L=st.lv,days=lvDays();if(!days.length)return empty('ไม่มีคาบเรียนที่แจ้งลาล่วงหน้าได้ในสัปดาห์นี้และสัปดาห์หน้า','clock');
+ if(!days.includes(L.day))L.day=days[0];
+ const per=dayTT(L.day).filter(e=>e[1]);
+ const row=e=>{const k=e[1]+'@'+e[0],s=S(e[1]),tk=lvTaken(L.day,k),st0=started(L.day,e[0]),dis=tk||st0,u=usedOf(e[1]),on=L.kind==='period'?L.sel.has(k):(L.kind==='am'?e[0]<'12:00':e[0]>='12:00');
+  return `<label class="lvo t-${s.tone}${dis?' dis':''}${on&&!dis?' on':''}"><input type="checkbox" data-lvk="${k}" ${on&&!dis?'checked':''} ${dis||L.kind!=='period'?'disabled':''}><span class="ft">${ic(s.ic)}</span><span class="tx"><b>${esc(s.name)}</b><small class="mute">${e[0]}–${e[3]} · ${esc(s.t)}</small></span><span class="lvu">${tk?stChip(tk.status):st0?'<span class="chip mute">เริ่มแล้ว</span>':`<small class="${u>=s.limit?'err':'mute'}">ลาแล้ว ${u}/${s.limit}</small>`}</span></label>`};
+ return `<span class="lb" style="margin-top:0">วันที่ลา</span><div class="fchips">${days.map(d=>`<button type="button" class="fc ${d===L.day?'on':''}" data-act="lvDay" data-d="${d}">${dShort(d)}</button>`).join('')}</div>
+<span class="lb">ลาแบบไหน</span><div class="tabs">${[['period','เลือกเป็นคาบ'],['am','ครึ่งเช้า'],['pm','ครึ่งบ่าย']].map(([k,l])=>`<button type="button" class="${L.kind===k?'on':''}" data-act="lvKind" data-k="${k}">${l}</button>`).join('')}</div>
+<div class="lvos">${per.map(row).join('')}</div><p class="mute sm" id="lvSum">${lvPick().filter(e=>!lvTaken(L.day,e[1]+'@'+e[0])).length} คาบที่จะลา</p>`};
+const lvRedraw=()=>{const b=$('#lvDyn');if(b)b.innerHTML=lvDyn()};
+const leaveModal=async(pre={})=>{if(!st.user||isT())return;if(!st.myLv)await loadMyLv();
+ st.lv={day:pre.day||(st.lv&&st.lv.day)||'',kind:pre.k?'period':'period',sel:new Set(pre.k?[pre.k]:[])};
+ if(pre.day&&!lvDays().includes(pre.day)){toast('คาบนี้แจ้งลาล่วงหน้าไม่ได้แล้ว');return}
+ modal(`<div class="mh"><div><h3>แจ้งลาล่วงหน้า</h3><small class="mute">ลาได้เฉพาะคาบในสัปดาห์นี้และสัปดาห์หน้า เป็นคาบหรือครึ่งวัน</small></div><button class="x" data-act="close" aria-label="ปิด">${ic('x')}</button></div>
+<form data-form="lvSend" class="frm"><div id="lvDyn">${lvDyn()}</div>
+<label class="lb" for="lvT">ประเภท</label><select id="lvT" class="in">${['ลาป่วย','ลากิจ','กิจกรรมโรงเรียน'].map(x=>`<option>${x}</option>`).join('')}</select>
+<label class="lb" for="lvN">เหตุผล</label><textarea id="lvN" class="in" rows="2" maxlength="500" placeholder="เช่น มีไข้ หมอให้พัก หรือไปแข่งขันวิชาการ"></textarea>
+<p class="err" id="lvErr" style="margin-top:8px"></p><p class="mute sm">ครูประจำวิชาจะเห็นใบลาและกดอนุมัติ</p>
+<div class="macts"><button type="button" class="btn" data-act="close">ยกเลิก</button><button class="btn pri" id="lvBtn">ส่งใบลา</button></div></form>`)};
+
+/* ---------- teacher: students, leave approvals, limits, email ---------- */
+const loadRv=async()=>{try{st.rv=await api('/leaves/review')}catch(e){st.rv={err:e.message,subjects:[],leaves:[],students:[],usage:[]}}if(st.v==='stu')render()};
+const loadLog=async()=>{try{st.mlog=await api('/notify/log')}catch(e){st.mlog={err:e.message,log:[]}}if(st.v==='stu')render()};
+const rvUse=(sid,sub)=>((st.rv.usage||[]).find(u=>u.studentId===sid&&u.subjectId===sub)||{}).used||0;
+const TPL={absence:['แจ้งการลาเรียนวิชา{วิชา} ของ {ชื่อ}','เรียน {ชื่อ} ({ชั้น})\n\nขณะนี้มีการลาเรียนวิชา{วิชา}แล้ว {ลา} คาบ จากที่ลาได้ไม่เกิน {ลิมิต} คาบต่อภาคเรียน หากขาดหรือลาเกินกำหนดอาจไม่มีสิทธิ์สอบปลายภาค\n\nกรุณาเข้าเรียนให้สม่ำเสมอ หากมีเหตุจำเป็นโปรดติดต่อครูผู้สอน\n\n{ครู}'],
+ work:['แจ้งเรื่องการส่งงานวิชา{วิชา}','เรียน {ชื่อ} ({ชั้น})\n\nยังไม่ได้ส่งงาน [ชื่องาน] วิชา{วิชา} ซึ่งครบกำหนดส่งวันที่ [วันที่] กรุณาส่งงานโดยเร็ว หากมีปัญหาตอบกลับอีเมลนี้เพื่อคุยกับครูได้เลย\n\n{ครู}'],
+ news:['ข่าวสารจากโครงการ ITP','เรียน {ชื่อ} ({ชั้น})\n\n\n\n{ครู}']};
+const KLB={absence:'ขาด / ลาเกินกำหนด',work:'การส่งงาน',news:'ข่าวสารทั่วไป'};
+const mlInit=(o={})=>{const kind=o.kind||'absence';st.ml={kind,g:'all',q:'',sel:new Set(o.ids||[]),sub:o.sub||(st.rv&&st.rv.subjects[0]?st.rv.subjects[0].id:''),toS:true,toP:kind==='absence',subj:TPL[kind][0],body:TPL[kind][1],res:null,busy:false}};
+const fillTpl=(t,s)=>{const sub=(st.rv.subjects||[]).find(x=>x.id===+st.ml.sub);return t.replaceAll('{ชื่อ}',s.name).replaceAll('{ชั้น}','ม.'+s.grade).replaceAll('{เลขประจำตัว}',s.studentNo||'-').replaceAll('{วิชา}',sub?sub.name:'-').replaceAll('{ลา}',sub?rvUse(s.id,sub.id):'-').replaceAll('{ลิมิต}',sub?sub.limit:'-').replaceAll('{ครู}',st.user.name)};
+const mlStudents=()=>{const M=st.ml,q=M.q.trim().toLowerCase();return (st.rv.students||[]).filter(s=>(M.g==='all'||s.grade===+M.g)&&(!q||(s.name+s.studentNo+s.email).toLowerCase().includes(q)))};
+const mlCount=()=>{const M=st.ml,S2=(st.rv.students||[]).filter(s=>M.sel.has(s.id));return (M.toS?S2.length:0)+(M.toP?S2.filter(s=>s.parent).length:0)};
+const mlList=()=>{const L=mlStudents(),M=st.ml,all=L.length&&L.every(s=>M.sel.has(s.id));return `<label class="mlr all"><input type="checkbox" data-mlall ${all?'checked':''}><span><b>เลือกทั้งหมด</b><small class="mute">${L.length} คน</small></span></label>${L.map(s=>`<label class="mlr"><input type="checkbox" data-mls="${s.id}" ${M.sel.has(s.id)?'checked':''}><span><b>${esc(s.name)}</b><small class="mute">ม.${s.grade}${s.studentNo?' · '+esc(s.studentNo):''}${s.parent?'':' · ไม่มีอีเมลผู้ปกครอง'}</small></span>${M.sub&&M.kind!=='news'?`<span class="chip ${rvUse(s.id,+M.sub)>=(((st.rv.subjects||[]).find(x=>x.id===+M.sub)||{}).limit??99)?'bad':'mute'}">ลา ${rvUse(s.id,+M.sub)}</span>`:''}</label>`).join('')||'<p class="mute sm" style="padding:12px">ไม่พบนักเรียน</p>'}`};
+const mlPrev=()=>{const M=st.ml,s=(st.rv.students||[]).find(x=>M.sel.has(x.id));if(!s)return '<p class="mute sm">เลือกนักเรียนเพื่อดูตัวอย่างอีเมล</p>';return `<small class="mute">ตัวอย่างถึง ${esc(s.name)}</small><b>${esc(fillTpl(M.subj,s))}</b><p>${esc(fillTpl(M.body,s)).replace(/\n/g,'<br>')}</p>`};
+const mlSync=()=>{const nn=$('#mlN');if(nn)nn.textContent=`เลือกแล้ว ${st.ml.sel.size} คน`;const l=$('#mlList');if(l){const y=l.scrollTop;l.innerHTML=mlList();l.scrollTop=y}const p=$('#mlPrev');if(p)p.innerHTML=mlPrev();const b=$('#mlBtn');if(b){const n=mlCount();b.disabled=!n||st.ml.busy;b.innerHTML=st.ml.busy?'กำลังส่ง...':`${ic('send')}ส่งอีเมล ${n} ฉบับ`}};
+
+const reqTab=()=>{const R=st.rv,f=st.rvF||'pending',G={};R.leaves.forEach(l=>(G[l.batch]??=[]).push(l));
+ let groups=Object.values(G);if(f==='pending')groups=groups.filter(g=>g.some(l=>l.status==='pending'));
+ groups.sort((a,b)=>f==='pending'?a[0].day.localeCompare(b[0].day):b[0].day.localeCompare(a[0].day));
+ const nP=Object.values(G).filter(g=>g.some(l=>l.status==='pending')).length;
+ return `<div class="fchips">${[['pending',`รออนุมัติ ${nP}`],['all','ทั้งหมดในภาคเรียน']].map(([k,l])=>`<button class="fc ${f===k?'on':''}" data-act="rvF" data-k="${k}">${l}</button>`).join('')}</div>
+<ul class="lvl rq">${groups.map(g=>{const l=g[0],pend=g.filter(x=>x.status==='pending').map(x=>x.id);return `<li class="card"><div class="lvh">${avN(l.student,l.studentId)}<div><b>${esc(l.student)}</b><small class="mute">ม.${l.grade}${l.studentNo?' · '+esc(l.studentNo):''} · ส่งเมื่อ ${fmt(new Date(l.at))} ${hm(new Date(l.at))}</small></div></div>
+<p><b>${dLong(l.day)}</b> <span class="chip mute">${KINDL[l.kind]}</span> <span class="chip mute">${esc(l.ltype)}</span></p><p class="mute sm">${esc(l.reason)}</p><ul class="lvp">${g.sort((a,b)=>a.period.localeCompare(b.period)).map(x=>`<li><span>${x.period.split('@')[1]} ${esc(x.subject)}</span>${stChip(x.status)}</li>`).join('')}</ul>
+<div class="macts">${pend.length?`<button class="btn sm" data-act="rvDo" data-ids="${pend}" data-s="rejected">${ic('x')}ไม่อนุมัติ</button><button class="btn sm pri" data-act="rvDo" data-ids="${pend}" data-s="approved">${ic('ok')}อนุมัติ</button>`:`<button class="lnk" data-act="rvDo" data-ids="${g.map(x=>x.id)}" data-s="pending">เปลี่ยนเป็นรออนุมัติ</button>`}</div></li>`}).join('')||`<li class="card">${empty(f==='pending'?'ไม่มีใบลารออนุมัติ':'ยังไม่มีใบลาในวิชาที่คุณสอน','ok')}</li>`}</ul>`};
+
+const sumTab=()=>{const R=st.rv;if(!R.subjects.length)return `<section class="card">${empty('คุณยังไม่มีวิชาที่สอน ผู้ดูแลระบบเป็นคนกำหนดวิชาให้ครู','book')}</section>`;
+ return R.subjects.map(su=>{const L=R.students.filter(s=>s.grade===su.grade).map(s=>({s,u:rvUse(s.id,su.id)})).sort((a,b)=>b.u-a.u);const over=L.filter(o=>o.u>=su.limit);
+  return `<section class="card t-${su.tone} sumc"><div class="ch"><div><h3>${esc(su.name)} ${gName(su.grade)}</h3><small class="mute">${su.code?esc(su.code)+' · ':''}${L.length} คน · ครบหรือเกินกำหนด ${over.length} คน</small></div>
+<form data-form="limit" data-id="${su.id}" class="limf"><label for="lim${su.id}">ลาได้ไม่เกิน</label><input id="lim${su.id}" class="in" type="number" min="0" max="200" value="${su.limit}" inputmode="numeric"><span>คาบ/ภาคเรียน</span><button class="btn sm">บันทึก</button></form></div>
+<ul class="sumr">${L.map(({s,u})=>{const p=su.limit?Math.min(100,u/su.limit*100):100,k=u>=su.limit?'bad':u>=su.limit-1&&u?'warn':'';return `<li><span class="tx"><b>${esc(s.name)}</b><small class="mute">${s.studentNo?esc(s.studentNo):'ม.'+s.grade}</small></span><span class="bar"><i style="width:${p}%;${k==='bad'?'background:var(--bad)':''}"></i></span><b class="${k==='bad'?'err':''}">${u}/${su.limit}</b>${k?`<span class="chip ${k}">${k==='bad'?'เกิน/ครบ':'ใกล้ครบ'}</span>`:'<span></span>'}</li>`}).join('')||'<li class="none mute sm">ยังไม่มีนักเรียนในชั้นนี้</li>'}</ul>
+${over.length?`<div class="macts"><button class="btn glow" data-act="mlOver" data-sub="${su.id}" data-ids="${over.map(o=>o.s.id)}">${ic('mail')}ส่งอีเมลแจ้งนักเรียนที่ลาครบ/เกิน (${over.length})</button></div>`:''}</section>`}).join('')};
+
+const mailTab=()=>{if(!st.ml)mlInit();const M=st.ml,R=st.rv,ready=st.sc&&st.sc.settings&&st.sc.settings.mail;
+ return `${ready?'':`<div class="abx warn"><span>${ic('alert')}</span><div><b>ยังส่งอีเมลไม่ได้</b><small>${isA()?'ตั้งค่าอีเมลผู้ส่งก่อน ที่หน้าผู้ดูแลระบบ > ตั้งค่า':'ผู้ดูแลระบบยังไม่ได้ตั้งค่าอีเมลผู้ส่ง'}</small></div>${isA()?`<button class="btn sm" data-act="adm" data-t="set">ไปตั้งค่า</button>`:''}</div>`}
+<div class="mlg"><section class="card"><div class="ch"><h3>1. เลือกนักเรียน</h3><span class="chip mute" id="mlN">เลือกแล้ว ${M.sel.size} คน</span></div><div class="fchips">${['all',4,5,6].map(g=>`<button class="fc ${String(M.g)===String(g)?'on':''}" data-act="mlG" data-g="${g}">${g==='all'?'ทุกชั้น':'ม.'+g}</button>`).join('')}</div><input class="in" id="mlQ" placeholder="ค้นหาชื่อหรือเลขประจำตัว" value="${esc(M.q)}" autocomplete="off"><div class="mll" id="mlList">${mlList()}</div></section>
+<section class="card"><h3>2. เขียนข้อความ</h3><form data-form="mail" class="frm"><div class="two"><div><label class="lb" for="mlK">เรื่อง</label><select id="mlK" class="in">${Object.entries(KLB).map(([k,l])=>`<option value="${k}" ${M.kind===k?'selected':''}>${l}</option>`).join('')}</select></div><div><label class="lb" for="mlS">วิชา</label><select id="mlS" class="in"><option value="">ไม่ระบุ</option>${R.subjects.map(s=>`<option value="${s.id}" ${+M.sub===s.id?'selected':''}>${esc(s.name)} ม.${s.grade}</option>`).join('')}</select></div></div>
+<span class="lb">ส่งถึง</span><div class="mlto"><label class="mlr"><input type="checkbox" id="mlTS" ${M.toS?'checked':''}><span><b>นักเรียน</b></span></label><label class="mlr"><input type="checkbox" id="mlTP" ${M.toP?'checked':''}><span><b>ผู้ปกครองด้วย</b><small class="mute">ส่งถึงอีเมลผู้ปกครองที่ลงทะเบียนไว้</small></span></label></div>
+<label class="lb" for="mlSub">หัวข้ออีเมล</label><input id="mlSub" class="in" maxlength="200" value="${esc(M.subj)}">
+<label class="lb" for="mlBody">ข้อความ</label><textarea id="mlBody" class="in" rows="8" maxlength="5000">${esc(M.body)}</textarea>
+<div class="phs"><span class="mute sm">แตะเพื่อแทรก:</span>${['{ชื่อ}','{ชั้น}','{เลขประจำตัว}','{วิชา}','{ลา}','{ลิมิต}','{ครู}'].map(p=>`<button type="button" class="chip mute" data-act="mlIns" data-p="${p}">${p}</button>`).join('')}</div>
+<div class="mlprev" id="mlPrev">${mlPrev()}</div>${M.res?`<div class="abx ${M.res.failed&&M.res.failed.length?'warn':'ok'}"><span>${ic(M.res.failed&&M.res.failed.length?'alert':'ok')}</span><div><b>${M.res.err?esc(M.res.err):`ส่งสำเร็จ ${M.res.sent} ฉบับ`}</b>${(M.res.failed||[]).length?`<small>ส่งไม่สำเร็จ ${M.res.failed.length} ฉบับ: ${esc(M.res.failed.slice(0,3).map(f=>`${f.who}${f.parent?' (ผู้ปกครอง)':''} ${f.error}`).join(' · '))}</small>`:''}${(M.res.skipped||[]).length?`<small>ไม่มีอีเมลผู้ปกครอง: ${esc(M.res.skipped.join(', '))}</small>`:''}</div></div>`:''}
+<div class="macts"><button class="btn pri" id="mlBtn" ${!mlCount()||M.busy||!ready?'disabled':''}>${ic('send')}ส่งอีเมล ${mlCount()} ฉบับ</button></div></form></section></div>`};
+
+const logTab=()=>{const L=st.mlog;if(!L){loadLog();return `<section class="card">${empty('กำลังโหลด...','clock')}</section>`}if(L.err)return `<section class="card">${empty(esc(L.err),'alert')}</section>`;
+ return `<section class="card"><ul class="mlog">${L.log.map(e=>`<li><span class="chip ${e.status==='sent'?'ok':'bad'}">${e.status==='sent'?'ส่งแล้ว':'ไม่สำเร็จ'}</span><span class="tx"><b>${esc(e.subject)}</b><small class="mute">ถึง ${e.parent?'ผู้ปกครองของ ':''}${esc(e.student||e.to)} &lt;${esc(e.to)}&gt;${isA()&&e.sender?' · โดย '+esc(e.sender):''}${e.error?' · '+esc(e.error):''}</small></span><small class="mute">${fmt(new Date(e.at))} ${hm(new Date(e.at))}</small></li>`).join('')||`<li class="none">${empty('ยังไม่มีอีเมลที่ส่ง','mail')}</li>`}</ul></section>`};
+
+const stuView=()=>{const tab=st.ct||'req',T=[['req','ใบลา'],['sum','สรุปการลา'],['mail','ส่งอีเมล'],['log','ประวัติอีเมล']];
+ const head=`<section class="ph"><div><h2>ดูแลนักเรียน</h2><p class="mute">อนุมัติใบลา กำหนดจำนวนคาบที่ลาได้ และส่งอีเมลถึงนักเรียนกับผู้ปกครอง</p></div></section><nav class="tabs">${T.map(([k,l])=>`<button class="${tab===k?'on':''}" data-act="ct" data-k="${k}">${l}</button>`).join('')}</nav>`;
+ if(!st.rv){loadRv();return head+`<section class="card">${empty('กำลังโหลด...','clock')}</section>`}
+ if(st.rv.err)return head+`<section class="card">${empty(esc(st.rv.err),'alert')}</section>`;
+ return head+`<div class="stub">${{req:reqTab,sum:sumTab,mail:mailTab,log:logTab}[tab]()}</div>`};
+
+/* ---------- admin ---------- */
+const loadAdm=async()=>{try{const [u,s]=await Promise.all([api('/admin/users'),api('/admin/settings')]);st.adm={users:u.users,set:s}}catch(e){st.adm={err:e.message,users:[],set:{}}}await loadSchool();if(st.v==='admin')render()};
+const roleL=u=>u.role==='t'?'ครู':'ม.'+u.grade;
+const usersList=()=>{const A=st.adm,f=st.auF||'all',q=(st.auQ||'').toLowerCase();
+ const L=A.users.filter(u=>(f==='all'||(f==='t'?u.role==='t':u.role==='s'&&u.grade===+f))&&(!q||(u.name+u.email+u.studentNo+u.parent).toLowerCase().includes(q)));
+ return `<ul class="aul">${L.map(u=>`<li class="${u.active?'':'off'}">${avN(u.name,u.id)}<span class="tx"><b>${esc(u.name)}${u.id===st.user.id?' <span class="chip ok">คุณ</span>':''}</b><small class="mute">${esc(u.email)}${u.role==='s'?` · ผู้ปกครอง ${u.parent?esc(u.parent):'—'}`:''}</small></span><span class="tags"><span class="chip ${u.role==='t'?'subc t-pink':'subc t-blue'}">${roleL(u)}</span>${u.studentNo?`<span class="chip mute">${esc(u.studentNo)}</span>`:''}${u.isAdmin?'<span class="chip warn">ผู้ดูแล</span>':''}${u.active?'':'<span class="chip bad">ปิดใช้งาน</span>'}</span><span class="fa"><button class="ib" data-act="auEdit" data-id="${u.id}" aria-label="แก้ไข ${esc(u.name)}">${ic('pen')}</button>${u.id!==st.user.id?`<button class="ib" data-act="auDel" data-id="${u.id}" aria-label="ลบ ${esc(u.name)}">${ic('x')}</button>`:''}</span></li>`).join('')||`<li class="none">${empty(A.users.length?'ไม่พบผู้ใช้ในตัวกรองนี้':'ยังไม่มีผู้ใช้ เพิ่มครูและนักเรียนได้เลย','book')}</li>`}</ul>`};
+const usersTab=()=>{const A=st.adm,f=st.auF||'all';
+ const n=k=>A.users.filter(u=>k==='t'?u.role==='t':u.role==='s'&&u.grade===k).length;
+ return `<div class="bar2"><div class="fchips">${[['all',`ทั้งหมด ${A.users.length}`],['t',`ครู ${n('t')}`],['4',`ม.4 ${n(4)}`],['5',`ม.5 ${n(5)}`],['6',`ม.6 ${n(6)}`]].map(([k,l])=>`<button class="fc ${f===k?'on':''}" data-act="auF" data-k="${k}">${l}</button>`).join('')}</div><div class="chips"><button class="btn" data-act="auImport">${ic('up')}นำเข้าหลายคน</button><button class="btn pri" data-act="auEdit">${ic('plus')}เพิ่มผู้ใช้</button></div></div>
+<input class="in" id="auQ" placeholder="ค้นหาชื่อ อีเมล เลขประจำตัว" value="${esc(st.auQ||'')}" autocomplete="off" style="margin:10px 0 14px">
+<section class="card" id="aulBox">${usersList()}</section>`};
+
+const userModal=id=>{const u=id?st.adm.users.find(x=>x.id===+id):{role:'s',grade:4,active:true},ready=st.adm.set.ready;st.um={role:u.role};
+ modal(`<div class="mh"><h3>${id?'แก้ไขผู้ใช้':'เพิ่มผู้ใช้'}</h3><button class="x" data-act="close" aria-label="ปิด">${ic('x')}</button></div>
+<form data-form="user" data-id="${id||''}" class="frm"><span class="lb" style="margin-top:0">บทบาท</span><div class="tabs" id="umR">${[['s','นักเรียน'],['t','ครู']].map(([k,l])=>`<button type="button" class="${u.role===k?'on':''}" data-act="umRole" data-r="${k}">${l}</button>`).join('')}</div>
+<label class="lb" for="umN">ชื่อ-นามสกุล</label><input id="umN" class="in" maxlength="80" value="${esc(u.name||'')}" placeholder="เช่น ณัฐชา สุขสวัสดิ์">
+<label class="lb" for="umE">อีเมล (ใช้เข้าสู่ระบบ)</label><input id="umE" class="in" type="email" value="${esc(u.email||'')}" placeholder="name@school.ac.th">
+<div id="umS" ${u.role==='t'?'hidden':''}><div class="two"><div><label class="lb" for="umG">ชั้น</label><select id="umG" class="in">${[4,5,6].map(g=>`<option value="${g}" ${u.grade===g?'selected':''}>ม.${g} ITP</option>`).join('')}</select></div><div><label class="lb" for="umNo">เลขประจำตัว</label><input id="umNo" class="in" maxlength="30" value="${esc(u.studentNo||'')}"></div></div>
+<label class="lb" for="umP">อีเมลผู้ปกครอง</label><input id="umP" class="in" type="email" value="${esc(u.parent||'')}" placeholder="ใช้ส่งแจ้งเตือนถึงผู้ปกครอง"></div>
+<div id="umT" ${u.role==='t'?'':'hidden'}><label class="mlr" style="margin-top:12px"><input type="checkbox" id="umA" ${u.isAdmin?'checked':''}><span><b>เป็นผู้ดูแลระบบ</b><small class="mute">เพิ่มผู้ใช้ แก้ตารางเรียน และตั้งค่าระบบได้</small></span></label></div>
+${id?`<label class="mlr" style="margin-top:12px"><input type="checkbox" id="umOn" ${u.active?'checked':''}><span><b>เปิดใช้งานบัญชี</b><small class="mute">ปิดแล้วเข้าสู่ระบบไม่ได้ แต่ข้อมูลยังอยู่</small></span></label><label class="mlr"><input type="checkbox" id="umRs"><span><b>รีเซ็ตรหัสผ่าน</b><small class="mute">สุ่มรหัสผ่านใหม่และแสดงให้คุณดู</small></span></label>`:`<label class="lb" for="umPw">รหัสผ่านเริ่มต้น</label><input id="umPw" class="in" type="text" autocomplete="off" placeholder="เว้นว่างเพื่อสุ่มรหัสให้อัตโนมัติ">`}
+<label class="mlr"><input type="checkbox" id="umM" ${ready?'':'disabled'}><span><b>ส่งข้อมูลเข้าสู่ระบบทางอีเมล</b><small class="mute">${ready?id?'ส่งเมื่อรีเซ็ตรหัสผ่าน':'ส่งอีเมลและรหัสผ่านให้ผู้ใช้':'ตั้งค่าอีเมลผู้ส่งก่อนในแท็บตั้งค่า'}</small></span></label>
+<p class="err" id="umErr" style="margin-top:8px"></p><div class="macts"><button type="button" class="btn" data-act="close">ยกเลิก</button><button class="btn pri" id="umBtn">${id?'บันทึก':'สร้างบัญชี'}</button></div></form>`)};
+
+const credModal=(users,mailed,title)=>{st.cred=users;const mOk=mailed?mailed.filter(m=>m.ok).length:0;
+ modal(`<div class="mh"><div><h3>${title||'สร้างบัญชีแล้ว'}</h3><small class="mute">รหัสผ่านแสดงครั้งเดียว ดาวน์โหลดหรือคัดลอกเก็บไว้แจกให้ผู้ใช้</small></div><button class="x" data-act="close" aria-label="ปิด">${ic('x')}</button></div>
+${mailed?`<div class="abx ${mOk===mailed.length?'ok':'warn'}"><span>${ic(mOk===mailed.length?'ok':'alert')}</span><div><b>ส่งอีเมลสำเร็จ ${mOk}/${mailed.length}</b>${mailed.filter(m=>!m.ok).slice(0,3).map(m=>`<small>${esc(m.to)}: ${esc(m.error)}</small>`).join('')}</div></div>`:''}
+<ul class="cred">${users.map(u=>`<li><span class="tx"><b>${esc(u.name)}</b><small class="mute">${esc(u.email)} · ${roleL(u)}</small></span><code>${esc(u.password||'')}</code></li>`).join('')}</ul>
+<div class="macts"><button class="btn" data-act="credCopy">${ic('clip')}คัดลอก</button><button class="btn pri" data-act="credCsv">${ic('down')}ดาวน์โหลด CSV</button></div>`)};
+
+const importModal=()=>{modal(`<div class="mh"><div><h3>นำเข้าผู้ใช้หลายคน</h3><small class="mute">คัดลอกจาก Excel หรือ Google Sheets แล้ววางได้เลย หนึ่งคนต่อหนึ่งบรรทัด</small></div><button class="x" data-act="close" aria-label="ปิด">${ic('x')}</button></div>
+<form data-form="import" class="frm"><div class="two"><div><label class="lb" for="imR">บทบาท</label><select id="imR" class="in"><option value="s">นักเรียน</option><option value="t">ครู</option></select></div><div id="imGw"><label class="lb" for="imG">ชั้น</label><select id="imG" class="in"><option value="4">ม.4 ITP</option><option value="5">ม.5 ITP</option><option value="6">ม.6 ITP</option></select></div></div>
+<label class="lb" for="imT" id="imH">เลขประจำตัว, ชื่อ-นามสกุล, อีเมล, อีเมลผู้ปกครอง</label><textarea id="imT" class="in" rows="8" placeholder="10234	ณัฐชา สุขสวัสดิ์	natcha@school.ac.th	parent@gmail.com"></textarea>
+<p class="mute sm" id="imP">วางรายชื่อเพื่อดูตัวอย่าง</p>
+<label class="mlr"><input type="checkbox" id="imM" ${st.adm.set.ready?'':'disabled'}><span><b>ส่งรหัสผ่านให้แต่ละคนทางอีเมล</b><small class="mute">${st.adm.set.ready?'ระบบสุ่มรหัสผ่านให้ทุกคน':'ตั้งค่าอีเมลผู้ส่งก่อน ระบบจะสุ่มรหัสให้และคุณดาวน์โหลดไปแจกได้'}</small></span></label>
+<p class="err" id="imErr" style="margin-top:8px"></p><div class="macts"><button type="button" class="btn" data-act="close">ยกเลิก</button><button class="btn pri" id="imBtn">สร้างบัญชี</button></div></form>`)};
+const imParse=()=>{const role=$('#imR').value,g=+$('#imG').value;return $('#imT').value.split(/\r?\n/).map(l=>l.trim()).filter(Boolean).map((l,i)=>{const c=l.split(/\t|,|;/).map(x=>x.trim());
+ if(role==='t'){const e=c.findIndex(x=>x.includes('@'));return {row:i+1,role,name:c.filter((x,j)=>j!==e)[0]||'',email:e>=0?c[e]:''}}
+ const e=c.findIndex(x=>x.includes('@')),rest=c.filter((x,j)=>j!==e&&!x.includes('@')),parent=c.find((x,j)=>j>e&&x.includes('@'))||'',no=rest.find(x=>/^\d[\d-]*$/.test(x))||'',name=rest.find(x=>x!==no)||'';
+ return {row:i+1,role,grade:g,studentNo:no,name,email:e>=0?c[e]:'',parent}}).filter(r=>!/^(ชื่อ|name|เลข|no\.?)$/i.test(r.name)||r.email)};
+const imPrev=()=>{const P=$('#imP');if(!P)return;const L=imParse();P.innerHTML=L.length?`พบ ${L.length} คน เช่น <b>${esc(L[0].name||'?')}</b> ${esc(L[0].email||'(ไม่มีอีเมล)')}${L[0].parent?' · ผู้ปกครอง '+esc(L[0].parent):''}`:'วางรายชื่อเพื่อดูตัวอย่าง';$('#imBtn').textContent=L.length?`สร้างบัญชี ${L.length} คน`:'สร้างบัญชี'};
+
+const subjTab=()=>{const g=st.ag||4,L=SUB.filter(s=>s.real&&s.grade===g),slots=st.sc.slots||[];
+ return `<div class="bar2"><div class="fchips">${[4,5,6].map(x=>`<button class="fc ${g===x?'on':''}" data-act="ag" data-g="${x}">ม.${x} ITP</button>`).join('')}</div><button class="btn pri" data-act="suEdit">${ic('plus')}เพิ่มวิชา</button></div>
+<section class="card mt"><ul class="aul">${L.map(s=>`<li><span class="ft t-${s.tone}">${ic(s.ic)}</span><span class="tx"><b>${esc(s.name)}</b><small class="mute">${s.code?esc(s.code)+' · ':''}${esc(s.t)} · ${slots.filter(x=>'r'+x.subjectId===s.id).length} คาบ/สัปดาห์ · ลาได้ ${s.limit} คาบ</small></span><span class="fa"><button class="ib" data-act="suEdit" data-id="${s.rid}" aria-label="แก้ไข ${esc(s.name)}">${ic('pen')}</button><button class="ib" data-act="suDel" data-id="${s.rid}" aria-label="ลบ ${esc(s.name)}">${ic('x')}</button></span></li>`).join('')||`<li class="none">${empty(`ยังไม่มีวิชาของ ม.${g} ITP`,'book')}</li>`}</ul></section>`};
+const subjModal=id=>{const s=id?SUB.find(x=>x.rid===+id):{grade:st.ag||4,tone:TONES[(SUB.filter(x=>x.real).length)%8]};const T=(st.sc.teachers||[]);
+ modal(`<div class="mh"><h3>${id?'แก้ไขวิชา':'เพิ่มวิชา'}</h3><button class="x" data-act="close" aria-label="ปิด">${ic('x')}</button></div><form data-form="subj" data-id="${id||''}" class="frm">
+<div class="two"><div><label class="lb" for="suG">ชั้น</label><select id="suG" class="in">${[4,5,6].map(g=>`<option value="${g}" ${s.grade===g?'selected':''}>ม.${g} ITP</option>`).join('')}</select></div><div><label class="lb" for="suC">รหัสวิชา</label><input id="suC" class="in" maxlength="20" value="${esc(s.code||'')}" placeholder="เช่น ค31101"></div></div>
+<label class="lb" for="suN">ชื่อวิชา</label><input id="suN" class="in" maxlength="80" value="${esc(s.name||'')}" placeholder="เช่น คณิตศาสตร์เพิ่มเติม">
+<label class="lb" for="suT">ครูผู้สอน</label><select id="suT" class="in"><option value="">ยังไม่ระบุ</option>${T.map(t=>`<option value="${t.id}" ${s.tid===t.id?'selected':''}>${esc(t.name)}</option>`).join('')}</select>
+<span class="lb">สี</span><div class="tones">${TONES.map(t=>`<label class="t-${t}"><input type="radio" name="suTone" value="${t}" ${s.tone===t?'checked':''}><i></i><span class="vh">${TONE_TH[t]}</span></label>`).join('')}</div>
+<p class="err" id="suErr" style="margin-top:8px"></p><div class="macts"><button type="button" class="btn" data-act="close">ยกเลิก</button><button class="btn pri">${id?'บันทึก':'เพิ่มวิชา'}</button></div></form>`)};
+
+const ttTab=()=>{const g=st.ag||4,subs=SUB.filter(s=>s.real&&s.grade===g),slots=(st.sc.slots||[]).filter(x=>x.grade===g);
+ return `<div class="fchips">${[4,5,6].map(x=>`<button class="fc ${g===x?'on':''}" data-act="ag" data-g="${x}">ม.${x} ITP</button>`).join('')}</div>
+<section class="card mt"><h3>เพิ่มคาบเรียน ม.${g} ITP</h3>${subs.length?`<form data-form="slot" class="slf"><div><label class="lb" for="slS">วิชา</label><select id="slS" class="in">${subs.map(s=>`<option value="${s.rid}">${esc(s.name)}${s.tid?' · '+esc(s.t):''}</option>`).join('')}</select></div>
+<div><span class="lb">วัน</span><div class="dayp">${[1,2,3,4,5].map(d=>`<label><input type="checkbox" name="slD" value="${d}"><span>${WDS[d]}</span></label>`).join('')}</div></div>
+<div class="two"><div><label class="lb" for="slA">เริ่ม</label><input id="slA" class="in" type="time" value="${st.slLast||'08:30'}" step="300"></div><div><label class="lb" for="slB">เลิก</label><input id="slB" class="in" type="time" value="${st.slLast?hhmm(tmin(st.slLast)+50):'09:20'}" step="300"></div></div>
+<p class="err" id="slErr"></p><div class="macts" style="margin-top:6px"><button class="btn pri">${ic('plus')}เพิ่มคาบ</button></div></form>`:`${empty('เพิ่มวิชาของชั้นนี้ก่อน แล้วค่อยใส่คาบเรียน','book')}<div class="macts" style="justify-content:center"><button class="btn pri" data-act="adm" data-t="subj">ไปเพิ่มวิชา</button></div>`}</section>
+<div class="wkgrid mt">${[1,2,3,4,5].map(d=>`<section class="wkd"><header><b>${WDN[d]}</b></header><ol>${slots.filter(x=>x.weekday===d).sort((a,b)=>a.start.localeCompare(b.start)).map(x=>{const s=S('r'+x.subjectId);return s?`<li><div class="wkc t-${s.tone}"><span class="wkt">${x.start}–${x.end}</span><b>${esc(s.name)}</b><small class="mute">${esc(s.t)}</small><button class="ib slx" data-act="slDel" data-id="${x.id}" aria-label="ลบคาบ ${esc(s.name)} ${x.start}">${ic('x')}</button></div></li>`:''}).join('')||'<li class="none mute sm">ว่าง</li>'}</ol></section>`).join('')}</div>`};
+
+const setTab=()=>{const S0=st.adm.set;return `<div class="g2 even"><section class="card"><h3>ภาคเรียน</h3><form data-form="term" class="frm"><label class="lb" for="seT">วันเปิดภาคเรียน</label><input id="seT" class="in" type="date" value="${esc(S0.termStart||'')}"><small class="mute">นับจำนวนคาบที่ลาตั้งแต่วันนี้ เปลี่ยนเมื่อขึ้นภาคเรียนใหม่ ตัวนับจะเริ่มใหม่</small>
+<label class="lb" for="seL">จำนวนคาบที่ลาได้ (ค่าเริ่มต้นของทุกวิชา)</label><input id="seL" class="in" type="number" min="0" max="200" value="${S0.defaultLimit}"><small class="mute">ครูแต่ละวิชาปรับเองได้ในหน้า ดูแลนักเรียน</small>
+<div class="macts"><button class="btn pri">บันทึก</button></div></form></section>
+<section class="card"><div class="ch"><h3>อีเมลผู้ส่ง</h3><span class="chip ${S0.ready?'ok':'warn'}">${S0.ready?'พร้อมส่ง':'ยังไม่ได้ตั้งค่า'}</span></div>
+${S0.mailFromEnv?`<p class="mute sm">ตั้งค่าไว้ใน Cloudflare (secret SMTP_*) ส่งจาก <b>${esc(S0.smtpUser)}</b></p>`:`<form data-form="smtp" class="frm"><details class="hw"><summary>วิธีใช้ Gmail ส่งอีเมล (ฟรี วันละไม่เกิน 500 ฉบับ)</summary><ol><li>ใช้บัญชี Gmail ของโครงการ เช่น itp.school@gmail.com</li><li>เปิด <b>การยืนยันแบบ 2 ขั้นตอน</b> ที่ myaccount.google.com/security</li><li>ไปที่ myaccount.google.com/apppasswords ตั้งชื่อว่า ClassNest แล้วกดสร้าง</li><li>คัดลอกรหัส 16 ตัวอักษรมาวางในช่อง รหัสผ่านแอป ด้านล่าง</li></ol></details>
+<label class="lb" for="smU">อีเมลผู้ส่ง</label><input id="smU" class="in" type="email" value="${esc(S0.smtpUser||'')}" placeholder="itp.school@gmail.com">
+<label class="lb" for="smP">รหัสผ่านแอป (App Password)</label><input id="smP" class="in" type="password" autocomplete="new-password" placeholder="${S0.hasPass?'บันทึกไว้แล้ว เว้นว่างถ้าไม่เปลี่ยน':'xxxx xxxx xxxx xxxx'}">
+<label class="lb" for="smN">ชื่อผู้ส่งที่ผู้รับเห็น</label><input id="smN" class="in" maxlength="60" value="${esc(S0.fromName||'ClassNest ITP')}">
+<details class="hw"><summary>เซิร์ฟเวอร์อีเมลอื่น (ไม่ใช่ Gmail)</summary><div class="two"><div><label class="lb" for="smH">SMTP host</label><input id="smH" class="in" value="${esc(S0.smtpHost||'smtp.gmail.com')}"></div><div><label class="lb" for="smO">พอร์ต</label><input id="smO" class="in" type="number" value="${S0.smtpPort||465}"></div></div></details>
+<div class="macts"><button class="btn pri">บันทึก</button></div></form>`}
+<form data-form="mtest" class="frm mt"><label class="lb" for="mtTo">ทดสอบส่งถึง</label><div class="asg2"><input id="mtTo" class="in" type="email" value="${esc(st.user.email)}"><button class="btn" ${S0.ready?'':'disabled'}>${ic('send')}ส่งทดสอบ</button></div><p class="err" id="mtErr"></p></form></section></div>`};
+
+const adminView=()=>{const tab=st.at||'users',T=[['users','ผู้ใช้'],['subj','วิชา'],['tt','ตารางเรียน'],['set','ตั้งค่า']];
+ const head=`<section class="ph"><div><h2>ผู้ดูแลระบบ</h2><p class="mute">ลงทะเบียนครูและนักเรียน ITP ม.4–6 จัดวิชาและตารางเรียน ตั้งค่าอีเมล</p></div></section><nav class="tabs">${T.map(([k,l])=>`<button class="${tab===k?'on':''}" data-act="adm" data-t="${k}">${l}</button>`).join('')}</nav>`;
+ if(!st.adm){loadAdm();return head+`<section class="card">${empty('กำลังโหลด...','clock')}</section>`}
+ if(st.adm.err)return head+`<section class="card">${empty(esc(st.adm.err),'alert')}</section>`;
+ return head+`<div class="stub">${{users:usersTab,subj:subjTab,tt:ttTab,set:setTab}[tab]()}</div>`};
+
+/* admin checklist on the teacher home */
+const setupCard=()=>{if(!isA()||!st.sc||st.sc.err)return'';const sc=st.sc,nS=Object.values(sc.counts||{}).reduce((a,b)=>a+b,0);
+ const steps=[[sc.settings.mail,'ตั้งค่าอีเมลผู้ส่ง','set'],[(sc.teachers||[]).length>1&&nS>0,'เพิ่มครูและนักเรียน','users'],[sc.subjects.length>0,'เพิ่มวิชาของแต่ละชั้น','subj'],[sc.slots.length>0,'ใส่ตารางเรียน','tt']];
+ if(steps.every(s=>s[0]))return'';
+ return `<section class="card setup"><div class="ch"><div><h3>ตั้งค่าระบบให้พร้อมใช้</h3><small class="mute">คุณเป็นผู้ดูแลระบบ ทำครบ 4 ขั้นแล้วครูและนักเรียนใช้งานได้เต็มที่</small></div><span class="chip mute">${steps.filter(s=>s[0]).length}/4</span></div><ol class="stp">${steps.map(([ok,l,t],i)=>`<li class="${ok?'ok':''}"><span>${ok?ic('ok'):i+1}</span><button class="lnk" data-act="adm" data-t="${t}">${l}</button></li>`).join('')}</ol></section>`};
+
+const pwModal=()=>modal(`<div class="mh"><h3>เปลี่ยนรหัสผ่าน</h3><button class="x" data-act="close" aria-label="ปิด">${ic('x')}</button></div><form data-form="pw" class="frm">
+<label class="lb" for="pwC">รหัสผ่านปัจจุบัน</label><input id="pwC" class="in" type="password" autocomplete="current-password">
+<label class="lb" for="pwN">รหัสผ่านใหม่</label><input id="pwN" class="in" type="password" autocomplete="new-password" minlength="8" placeholder="อย่างน้อย 8 ตัวอักษร">
+<label class="lb" for="pwN2">ยืนยันรหัสผ่านใหม่</label><input id="pwN2" class="in" type="password" autocomplete="new-password">
+<p class="err" id="pwErr" style="margin-top:8px"></p><div class="macts"><button type="button" class="btn" data-act="close">ยกเลิก</button><button class="btn pri">เปลี่ยนรหัสผ่าน</button></div></form>`);
+const busy=(b,t)=>{if(!b)return()=>{};const o=b.innerHTML;b.disabled=true;b.textContent=t;return()=>{b.disabled=false;b.innerHTML=o}};
 
 const ACT={
  go:d=>go(d.v,d),
@@ -899,18 +1275,46 @@ const ACT={
  toAI:d=>{const a=findA(d.id);st.ai={a:a.id,i:d.i!=null?+d.i:a.st.findIndex(k=>k==='sent'),ph:'idle',step:0,res:null,tok:st.ai.tok+1};closeM();go('ai')},
  aiPick:d=>{Object.assign(st.ai,{i:+d.i,ph:'idle',res:null,tok:st.ai.tok+1});render()},
  aiRun,aiOk,
- submit:d=>submitModal(d.id),leave:leaveModal,close:closeM,tutor:tutorModal,
+ submit:d=>submitModal(d.id),leave:()=>leaveModal(),close:closeM,tutor:tutorModal,
  tutorNotify:(d,b)=>{st.tutorNotify=!st.tutorNotify;b.className='btn '+(st.tutorNotify?'':'glow');b.innerHTML=tnBtn();toast(st.tutorNotify?'จะแจ้งเตือนเมื่อ AI Tutor เปิดใช้':'ยกเลิกการแจ้งเตือนแล้ว')},
  theme:()=>setTheme(theme==='dark'?'light':'dark'),
  bell:()=>{st.unread[st.role]=false;$('#bdot').hidden=true;showPop('bell',`<div class="ch"><h3>การแจ้งเตือน</h3></div><ul class="notes">${NOTE[st.role].slice(0,6).map(noteLi).join('')}</ul>`)},
- menu:()=>showPop('me',`<div style="display:flex;gap:12px;align-items:center;margin-bottom:16px"><span class="${$('#meIni').className}">${esc($('#meIni').textContent)}</span><div><b>${esc(st.user.name)}</b><small class="mute">${esc(st.user.email)}</small><small class="mute">${isT()?'บัญชีคุณครู':'บัญชีนักเรียน'}</small></div></div><button class="btn wide" data-act="logout">${ic('out')}ออกจากระบบ</button>`),
+ menu:()=>showPop('me',`<div style="display:flex;gap:12px;align-items:center;margin-bottom:16px"><span class="${$('#meIni').className}">${esc($('#meIni').textContent)}</span><div><b>${esc(st.user.name)}</b><small class="mute">${esc(st.user.email)}</small><small class="mute">${isT()?(isA()?'คุณครู · ผู้ดูแลระบบ':'บัญชีคุณครู'):`นักเรียน ม.${st.user.grade||'-'} ITP${st.user.studentNo?' · '+esc(st.user.studentNo):''}`}</small></div></div><div class="popb">${isA()?`<button class="btn wide" data-act="adm" data-t="users">${ic('shield')}ผู้ดูแลระบบ</button>`:''}<button class="btn wide" data-act="pw">${ic('key')}เปลี่ยนรหัสผ่าน</button><button class="btn wide" data-act="logout">${ic('out')}ออกจากระบบ</button></div>`),
  logout:()=>{api('/auth/logout',{method:'POST'}).catch(()=>{});leave()},
- role:d=>setRole(d.r),amode:d=>setMode(d.m),
- forgot:()=>toast('ยังรีเซ็ตรหัสผ่านทางอีเมลไม่ได้ ติดต่อผู้ดูแลระบบของโรงเรียน'),
- period:d=>periodModal(d.k),
+ forgot:()=>toast('ติดต่อผู้ดูแลระบบของโครงการ ITP เพื่อรีเซ็ตรหัสผ่าน รหัสใหม่จะถูกส่งทางอีเมล'),
+ period:d=>periodModal(d.k,d.day||dayKey()),
  toHist:()=>{closeM();go('hist')},
- subToggle:async d=>{const k=d.k,on=!subsOf(k).some(z=>z.userId===st.user.id);try{await api('/subs',{method:on?'POST':'DELETE',body:JSON.stringify({day:dayKey(),period:k})});st.hist=null;await loadDay();periodModal(k);refreshBoard();toast(on?'ลงชื่อสอนแทนแล้ว ชื่อของคุณขึ้นในตารางของคาบนี้':'ยกเลิกการสอนแทนแล้ว')}catch(e){toast(e.message)}},
- delFile:async d=>{if(!confirm('ลบไฟล์นี้ออกจากประวัติการสอน?'))return;try{await api('/files/'+d.id,{method:'DELETE'});st.hist=null;await loadDay();if($('#modal').classList.contains('on'))periodModal(d.k);refreshBoard();if(st.v==='hist')render();toast('ลบไฟล์แล้ว')}catch(e){toast(e.message)}}
+ subToggle:async d=>{const k=d.k,day=d.day||dayKey(),on=!(pdFor(day).subs||[]).some(z=>z.userId===st.user.id&&z.period===k&&z.day===day);try{await api('/subs',{method:on?'POST':'DELETE',body:JSON.stringify({day,period:k})});await afterPeriod(k,day,on?'ลงชื่อสอนแทนแล้ว คาบนี้ขึ้นในตารางสอนของคุณ':'ยกเลิกการสอนแทนแล้ว')}catch(e){toast(e.message)}},
+ delFile:async d=>{if(!confirm('ลบไฟล์นี้ออกจากประวัติการสอน?'))return;try{await api('/files/'+d.id,{method:'DELETE'});const day=d.day||dayKey();await refreshPD(day);if($('#modal').classList.contains('on')&&d.k)periodModal(d.k,day);refreshBoard();if(['hist','week'].includes(st.v))render();toast('ลบไฟล์แล้ว')}catch(e){toast(e.message)}},
+ wkOff:d=>{st.wkOff=+d.i;nav()},
+ lvAt:(d,b)=>{if(b.getAttribute('aria-disabled'))return;const t=d.k.split('@')[1];if(started(d.day,t)){toast('คาบนี้เริ่มไปแล้ว แจ้งลาล่วงหน้าไม่ได้');return}leaveModal({day:d.day,k:d.k})},
+ lvDay:d=>{st.lv.day=d.d;st.lv.sel=new Set();lvRedraw()},
+ lvKind:d=>{st.lv.kind=d.k;lvRedraw()},
+ lvCancel:async(d,b)=>{if(!confirm('ยกเลิกใบลานี้? คาบที่ยังไม่ถึงเวลาจะถูกยกเลิก'))return;const done=busy(b,'กำลังยกเลิก...');try{const r=await api('/leaves/batch/'+d.b,{method:'DELETE'});await Promise.all([loadMyLv(),loadDay()]);await loadWeek(true);render();toast(`ยกเลิกใบลาแล้ว ${r.count} คาบ`)}catch(e){done();toast(e.message)}},
+ subJoin:async(d,b)=>{const done=busy(b,'...');try{await api('/subs',{method:'POST',body:JSON.stringify({day:d.day,period:d.k})});await afterPeriod(d.k,d.day,'ลงชื่อสอนแทนแล้ว คาบนี้ขึ้นในตารางสอนของคุณ')}catch(e){done();toast(e.message)}},
+ subRm:async d=>{if(!confirm('เอาครูท่านนี้ออกจากการสอนแทน?'))return;try{await api('/subs',{method:'DELETE',body:JSON.stringify({day:d.day,period:d.k,userId:+d.u})});await afterPeriod(d.k,d.day,'เอาออกแล้ว')}catch(e){toast(e.message)}},
+ absOff:async d=>{if(!confirm('ยกเลิกการแจ้งไม่เข้าคาบ? ครูแทนที่คุณมอบหมายจะถูกเอาออกด้วย'))return;try{await api('/absences',{method:'DELETE',body:JSON.stringify({day:d.day,period:d.k})});await afterPeriod(d.k,d.day,'ยกเลิกการแจ้งแล้ว')}catch(e){toast(e.message)}},
+ ct:d=>{st.ct=d.k;if(d.k==='log')st.mlog=null;if(d.k!=='log')st.rv=st.rv&&!st.rv.err?st.rv:null;nav()},
+ rvF:d=>{st.rvF=d.k;render()},
+ rvDo:async(d,b)=>{const done=busy(b,'กำลังบันทึก...');try{await api('/leaves/decide',{method:'POST',body:JSON.stringify({ids:d.ids.split(',').map(Number),status:d.s})});await loadRv();toast(d.s==='approved'?'อนุมัติใบลาแล้ว':d.s==='rejected'?'ไม่อนุมัติใบลานี้':'เปลี่ยนเป็นรออนุมัติแล้ว')}catch(e){done();toast(e.message)}},
+ mlOver:d=>{mlInit({kind:'absence',sub:+d.sub,ids:d.ids.split(',').map(Number)});st.ct='mail';nav();$('#main').scrollTop=0},
+ mlG:d=>{st.ml.g=d.g;document.querySelectorAll('[data-act=mlG]').forEach(b=>b.classList.toggle('on',b.dataset.g===d.g));mlSync()},
+ mlIns:d=>{const t=$('#mlBody');if(!t)return;const a=t.selectionStart??t.value.length,z=t.selectionEnd??a;t.value=t.value.slice(0,a)+d.p+t.value.slice(z);st.ml.body=t.value;t.focus();t.selectionStart=t.selectionEnd=a+d.p.length;mlSync()},
+ adm:d=>{closeM();$('#pop').hidden=true;st.at=d.t;if(st.v!=='admin')go('admin');else nav()},
+ auF:d=>{st.auF=d.k;render()},
+ auEdit:d=>userModal(d.id),
+ umRole:d=>{st.um.role=d.r;document.querySelectorAll('#umR button').forEach(b=>b.classList.toggle('on',b.dataset.r===d.r));$('#umS').hidden=d.r==='t';$('#umT').hidden=d.r!=='t'},
+ auDel:async d=>{const u=st.adm.users.find(x=>x.id===+d.id);if(!u||!confirm(`ลบบัญชี ${u.name}?\nถ้ามีประวัติการสอนอยู่ ระบบจะปิดใช้งานบัญชีแทนการลบ`))return;try{const r=await api('/admin/users/'+d.id,{method:'DELETE'});await loadAdm();toast(r.deleted?'ลบบัญชีแล้ว':'ปิดใช้งานบัญชีแล้ว (มีประวัติการสอนอยู่)')}catch(e){toast(e.message)}},
+ auImport:()=>importModal(),
+ credCopy:()=>{const t=st.cred.map(u=>`${u.name}\t${u.email}\t${u.password}`).join('\n');(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('คัดลอกแล้ว วางใน Excel หรือข้อความได้เลย'),()=>toast('คัดลอกไม่ได้ ลองดาวน์โหลด CSV'))},
+ credCsv:()=>dlCsv('classnest-accounts.csv',[['ชื่อ-นามสกุล','อีเมล','บทบาท','เลขประจำตัว','รหัสผ่าน'],...st.cred.map(u=>[u.name,u.email,roleL(u),u.studentNo,u.password])]),
+ ag:d=>{st.ag=+d.g;render()},
+ suEdit:d=>subjModal(d.id),
+ suDel:async d=>{const s=SUB.find(x=>x.rid===+d.id);if(!s||!confirm(`ลบวิชา ${s.name} ${s.room}?\nคาบในตารางและใบลาของวิชานี้จะถูกลบด้วย`))return;try{await api('/admin/subjects/'+d.id,{method:'DELETE'});await loadSchool();render();toast('ลบวิชาแล้ว')}catch(e){toast(e.message)}},
+ slDel:async d=>{try{await api('/admin/slots/'+d.id,{method:'DELETE'});await loadSchool();render();toast('ลบคาบแล้ว')}catch(e){toast(e.message)}},
+ pw:()=>{$('#pop').hidden=true;pwModal()},
+ setupMode:d=>setMode(d.m)
+
 };
 document.addEventListener('click',e=>{
  if(!e.target.closest('#pop,[data-act=bell],[data-act=menu]'))$('#pop').hidden=true;
@@ -919,30 +1323,69 @@ document.addEventListener('click',e=>{
  const b=e.target.closest('[data-act]');if(!b)return;ACT[b.dataset.act]?.(b.dataset,b)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeM();$('#pop').hidden=true}});
 document.addEventListener('submit',e=>{const f=e.target.closest('[data-form]');if(!f)return;e.preventDefault();const k=f.dataset.form;
- if(k==='login'){const em=$('#em').value.trim(),pw=$('#pw').value,up=st.am==='up',err=$('#lerr'),btn=$('#lbtn');err.textContent='';
+ if(k==='login'){const em=$('#em').value.trim(),pw=$('#pw').value,up=st.am==='setup',err=$('#lerr'),btn=$('#lbtn');err.textContent='';
   if(up&&!$('#nm').value.trim()){err.textContent='กรอกชื่อ-นามสกุล';return}
   if(!/^\S+@\S+\.\S+$/.test(em)){err.textContent='กรอกอีเมลให้ถูกต้อง เช่น name@school.ac.th';return}
   if(!pw){err.textContent='กรอกรหัสผ่าน';return}
   if(up&&pw.length<8){err.textContent='รหัสผ่านต้องยาวอย่างน้อย 8 ตัวอักษร';return}
-  if(up&&st.lr==='t'&&!$('#tc').value.trim()){err.textContent='กรอกรหัสลงทะเบียนครู';return}
-  btn.disabled=true;btn.textContent=up?'กำลังสมัคร...':'กำลังเข้าสู่ระบบ...';
-  api(up?'/auth/register':'/auth/login',{method:'POST',body:JSON.stringify(up?{name:$('#nm').value,email:em,password:pw,role:st.lr,teacherCode:$('#tc').value}:{email:em,password:pw})})
-   .then(d=>{$('#pw').value='';$('#tc').value='';enter(d.user);if(up)toast('สมัครสมาชิกแล้ว ยินดีต้อนรับสู่ ClassNest')})
-   .catch(e=>{err.textContent=e.message}).finally(()=>{btn.disabled=false;btn.textContent=st.am==='up'?'สมัครสมาชิก':'เข้าสู่ระบบ'})}
+  if(up&&!$('#tc').value.trim()){err.textContent='กรอกรหัสตั้งค่าระบบ';return}
+  btn.disabled=true;btn.textContent=up?'กำลังสร้างบัญชี...':'กำลังเข้าสู่ระบบ...';
+  api(up?'/auth/setup':'/auth/login',{method:'POST',body:JSON.stringify(up?{name:$('#nm').value,email:em,password:pw,code:$('#tc').value}:{email:em,password:pw})})
+   .then(d=>{$('#pw').value='';$('#tc').value='';const was=up;if(was)st.canSetup=false;setMode('in');enter(d.user);if(was){st.at='users';toast('สร้างบัญชีผู้ดูแลระบบแล้ว เริ่มตั้งค่าระบบได้เลย')}})
+   .catch(e=>{err.textContent=e.message}).finally(()=>{btn.disabled=false;btn.textContent=st.am==='setup'?'สร้างบัญชีผู้ดูแลระบบ':'เข้าสู่ระบบ'})}
+ if(k==='lvSend'){const L=st.lv,err=$('#lvErr'),btn=$('#lvBtn'),reason=$('#lvN').value.trim(),pick=lvPick().filter(e=>!lvTaken(L.day,e[1]+'@'+e[0])&&!started(L.day,e[0]));err.textContent='';
+  if(!pick.length){err.textContent=L.kind==='period'?'เลือกคาบที่จะลาอย่างน้อย 1 คาบ':'ช่วงนี้ไม่มีคาบที่ลาได้';return}
+  if(!reason){err.textContent='กรอกเหตุผลการลา';$('#lvN').focus();return}
+  const done=busy(btn,'กำลังส่ง...');
+  api('/leaves',{method:'POST',body:JSON.stringify({day:L.day,kind:L.kind,periods:pick.map(e=>e[1]+'@'+e[0]),ltype:$('#lvT').value,reason})})
+   .then(async r=>{closeM();await Promise.all([loadMyLv(),loadDay()]);await loadWeek(true);render();toast(`ส่งใบลา ${r.count} คาบแล้ว รอครูประจำวิชาอนุมัติ`)})
+   .catch(e=>{done();err.textContent=e.message})}
+ if(k==='absence'){const btn=f.querySelector('.btn.pri'),done=busy(btn,'กำลังแจ้ง...'),kk=f.dataset.k,day=f.dataset.day,sub=$('#abS').value;
+  api('/absences',{method:'POST',body:JSON.stringify({day,period:kk,reason:$('#abR').value,subId:sub?+sub:null})})
+   .then(r=>afterPeriod(kk,day,sub?(r.mailed?'แจ้งไม่เข้าคาบแล้ว ส่งอีเมลถึงครูที่สอนแทนแล้ว':'แจ้งไม่เข้าคาบและมอบหมายครูแทนแล้ว'):'แจ้งไม่เข้าคาบแล้ว ครูท่านอื่นลงชื่อสอนแทนได้'))
+   .catch(e=>{done();toast(e.message)})}
+ if(k==='assign'){const v=$('#asS').value;if(!v){toast('เลือกครูที่จะสอนแทน');return}const kk=f.dataset.k,day=f.dataset.day,done=busy(f.querySelector('.btn'),'...');
+  api('/subs',{method:'POST',body:JSON.stringify({day,period:kk,userId:+v})}).then(r=>afterPeriod(kk,day,r.mailed?'มอบหมายแล้ว ส่งอีเมลแจ้งครูแล้ว':'มอบหมายครูสอนแทนแล้ว')).catch(e=>{done();toast(e.message)})}
+ if(k==='limit'){const id=+f.dataset.id,v=f.querySelector('input').value,done=busy(f.querySelector('.btn'),'...');
+  api(`/subjects/${id}/limit`,{method:'PUT',body:JSON.stringify({limit:v===''?null:+v})}).then(async()=>{await Promise.all([loadRv(),loadSchool()]);toast('บันทึกจำนวนคาบที่ลาได้แล้ว')}).catch(e=>{done();toast(e.message)})}
+ if(k==='mail'){const M=st.ml;if(!mlCount())return;const ids=[...M.sel];if(!confirm(`ส่งอีเมล ${mlCount()} ฉบับ ถึงนักเรียน ${ids.length} คน${M.toP?' และผู้ปกครอง':''}?`))return;M.busy=true;M.res=null;mlSync();
+  api('/notify',{method:'POST',body:JSON.stringify({studentIds:ids,toStudent:M.toS,toParent:M.toP,kind:M.kind,subjectId:M.sub?+M.sub:null,subject:M.subj,body:M.body})})
+   .then(r=>{M.res=r;M.sel=new Set();st.mlog=null;toast(`ส่งอีเมลแล้ว ${r.sent} ฉบับ`)}).catch(e=>{M.res={err:e.message,sent:0,failed:[]}}).finally(()=>{M.busy=false;if(st.v==='stu')render()})}
+ if(k==='user'){const id=f.dataset.id,err=$('#umErr'),role=st.um.role,b={name:$('#umN').value,email:$('#umE').value,role};err.textContent='';
+  if(role==='s')Object.assign(b,{grade:+$('#umG').value,studentNo:$('#umNo').value,parent:$('#umP').value.trim()});else b.isAdmin=$('#umA').checked;
+  if(id){b.active=$('#umOn').checked;if($('#umRs').checked)b.resetPassword=true}else if($('#umPw').value)b.password=$('#umPw').value;
+  b.sendMail=$('#umM').checked;const done=busy($('#umBtn'),'กำลังบันทึก...');
+  (id?api('/admin/users/'+id,{method:'PATCH',body:JSON.stringify(b)}):api('/admin/users',{method:'POST',body:JSON.stringify({users:[b],sendMail:b.sendMail})}))
+   .then(async r=>{await loadAdm();if(id&&r.password)credModal([{...r.user,password:r.password}],r.mailed?[r.mailed]:null,'รีเซ็ตรหัสผ่านแล้ว');else if(!id)credModal(r.users,r.mailed);else{closeM();toast('บันทึกแล้ว')}if(id&&+id===st.user.id){st.user={...st.user,name:r.user.name,email:r.user.email}}})
+   .catch(e=>{done();err.textContent=e.message})}
+ if(k==='import'){const L=imParse(),err=$('#imErr'),btn=$('#imBtn');err.textContent='';if(!L.length){err.textContent='วางรายชื่ออย่างน้อย 1 คน';return}
+  const bad=L.find(r=>!r.name||!/^\S+@\S+\.\S+$/.test(r.email));if(bad){err.textContent=`แถวที่ ${bad.row}: ต้องมีชื่อและอีเมล`;return}
+  const sendMail=$('#imM').checked;(async()=>{const out=[],mailed=[];btn.disabled=true;try{for(let i=0;i<L.length;i++){btn.textContent=`กำลังสร้าง ${i+1}/${L.length}...`;const r=await api('/admin/users',{method:'POST',body:JSON.stringify({users:[L[i]],sendMail})});out.push(...r.users);if(r.mailed)mailed.push(...r.mailed)}await loadAdm();credModal(out,sendMail?mailed:null,`สร้างบัญชีแล้ว ${out.length} คน`)}catch(e){err.textContent=(out.length?`สร้างไปแล้ว ${out.length} คน แล้วหยุดที่: `:'')+e.message;btn.disabled=false;btn.textContent='สร้างบัญชีที่เหลือ';if(out.length){await loadAdm();st.cred=out;dlCsv('classnest-accounts-partial.csv',[['ชื่อ-นามสกุล','อีเมล','บทบาท','เลขประจำตัว','รหัสผ่าน'],...out.map(u=>[u.name,u.email,roleL(u),u.studentNo,u.password])]);$('#imT').value=$('#imT').value.split(/\r?\n/).filter(l=>l.trim()).filter(l=>!out.some(u=>l.toLowerCase().includes(u.email))).join('\n');imPrev()}}})()}
+ if(k==='subj'){const id=f.dataset.id,err=$('#suErr'),tone=(f.querySelector('input[name=suTone]:checked')||{}).value||'pink',b={grade:+$('#suG').value,name:$('#suN').value,code:$('#suC').value,teacherId:$('#suT').value?+$('#suT').value:null,tone};err.textContent='';
+  const done=busy(f.querySelector('.btn.pri'),'กำลังบันทึก...');(id?api('/admin/subjects/'+id,{method:'PATCH',body:JSON.stringify(b)}):api('/admin/subjects',{method:'POST',body:JSON.stringify(b)}))
+   .then(async()=>{st.ag=b.grade;await loadSchool();closeM();render();toast(id?'บันทึกวิชาแล้ว':'เพิ่มวิชาแล้ว ใส่คาบเรียนได้ที่แท็บตารางเรียน')}).catch(e=>{done();err.textContent=e.message})}
+ if(k==='slot'){const err=$('#slErr'),days=[...f.querySelectorAll('input[name=slD]:checked')].map(x=>+x.value),a=$('#slA').value,b2=$('#slB').value;err.textContent='';
+  if(!days.length){err.textContent='เลือกวันอย่างน้อย 1 วัน';return}const done=busy(f.querySelector('.btn.pri'),'กำลังเพิ่ม...');
+  api('/admin/slots',{method:'POST',body:JSON.stringify({subjectId:+$('#slS').value,days,start:a,end:b2})}).then(async r=>{st.slLast=b2;await loadSchool();render();toast(`เพิ่ม ${r.count} คาบแล้ว`)}).catch(e=>{done();err.textContent=e.message})}
+ if(k==='term'){const done=busy(f.querySelector('.btn.pri'),'กำลังบันทึก...');api('/admin/settings',{method:'PUT',body:JSON.stringify({termStart:$('#seT').value,defaultLimit:+$('#seL').value})}).then(async r=>{st.adm.set=r;await loadSchool();render();toast('บันทึกแล้ว')}).catch(e=>{done();toast(e.message)})}
+ if(k==='smtp'){const b={smtpUser:$('#smU').value,fromName:$('#smN').value,smtpHost:$('#smH').value,smtpPort:+$('#smO').value||465};if($('#smP').value)b.smtpPass=$('#smP').value;const done=busy(f.querySelector('.btn.pri'),'กำลังบันทึก...');
+  api('/admin/settings',{method:'PUT',body:JSON.stringify(b)}).then(async r=>{st.adm.set=r;await loadSchool();render();toast(r.ready?'บันทึกแล้ว ลองกดส่งทดสอบ':'บันทึกแล้ว ยังขาดอีเมลหรือรหัสผ่านแอป')}).catch(e=>{done();toast(e.message)})}
+ if(k==='mtest'){const err=$('#mtErr'),done=busy(f.querySelector('.btn'),'กำลังส่ง...');err.textContent='';api('/admin/mail-test',{method:'POST',body:JSON.stringify({to:$('#mtTo').value})}).then(r=>{done();toast(`ส่งอีเมลทดสอบถึง ${r.to} แล้ว ตรวจกล่องจดหมาย (และสแปม)`)}).catch(e=>{done();err.textContent=e.message})}
+ if(k==='pw'){const err=$('#pwErr'),n=$('#pwN').value;err.textContent='';if(n.length<8){err.textContent='รหัสผ่านใหม่ต้องยาวอย่างน้อย 8 ตัวอักษร';return}if(n!==$('#pwN2').value){err.textContent='รหัสผ่านใหม่ทั้งสองช่องไม่ตรงกัน';return}
+  const done=busy(f.querySelector('.btn.pri'),'กำลังเปลี่ยน...');api('/auth/password',{method:'POST',body:JSON.stringify({current:$('#pwC').value,next:n})}).then(()=>{closeM();toast('เปลี่ยนรหัสผ่านแล้ว อุปกรณ์อื่นถูกออกจากระบบ')}).catch(e=>{done();err.textContent=e.message})}
  if(k==='post'){const t=$('#postTxt').value.trim();if(!t)return;POSTS[st.sub].unshift({w:T1,txt:t,when:'เมื่อสักครู่'});render();toast(`โพสต์แล้ว นักเรียน ${S(st.sub).room} ได้รับแจ้งเตือน`)}
  if(k==='checkin'){const v=$('#ci').value.trim(),id=per()[curIdx()][1];if(v!==st.code){$('#cierr').textContent='รหัสไม่ถูกต้อง ลองดูรหัสบนจอของครูอีกครั้ง';return}st.checked=id;st.checkT=hm(new Date());getAtt(id)[ME]={s:'p',r:''};render();toast('เช็คชื่อแล้ว')}
  if(k==='asg'){const t=$('#naT').value.trim();if(!t){$('#naT').focus();return}const dv=$('#naD').value,d=dv?Math.round((pdate(dv)-today)/864e5):7,fs=[...$('#naF').files].map(f=>f.name),id=Math.max(...ASG.map(a=>a.id))+1,ai=$('#naA').checked,sid=$('#naS').value;
   ASG.push({id,sub:sid,title:t,d,pts:Math.max(1,+$('#naP').value||10),ai:ai?1:0,st:Array(N).fill('todo'),sc:Array(N).fill(null)});KF[id]=fs.length?fs:['ยังไม่ได้แนบเฉลย'];KEYTXT[id]=$('#naI').value.trim()||'ใช้เกณฑ์จากไฟล์ที่แนบ';ANS[id]='ตัวอย่างคำตอบของนักเรียนจะแสดงที่นี่เมื่อมีการส่งงาน';closeM();render();toast(`มอบหมายงานให้ ${S(sid).room} แล้ว นักเรียนได้รับแจ้งเตือน`)}
  if(k==='submit'){const a=findA(f.dataset.id);a.st[ME]='sent';NOTE.t.unshift({ic:'clip',t:`ปุณยวีร์ (ม.4/2) ส่งงาน ${a.title}`,s:'เมื่อสักครู่'});st.unread.t=true;closeM();render();toast('ส่งงานแล้ว ครูจะได้รับแจ้งเตือน')}
- if(k==='leave'){const dv=$('#lvD').value,dt=dv?pdate(dv):addD(1),t=$('#lvT').value,n=$('#lvN').value.trim();HIST.unshift({d:Math.round((dt-today)/864e5),sub:'math',k:'p',n:t+(n?' '+n:'')});NOTE.t.unshift({ic:'mail',t:`ปุณยวีร์ แก้วประเสริฐ (ม.4/2) ส่งใบ${t} วันที่ ${fmt(dt)}`,s:'เมื่อสักครู่'});st.unread.t=true;closeM();render();toast('ส่งใบลาแล้ว ครูจะได้รับแจ้งเตือน')}
 });
 document.addEventListener('change',e=>{const t=e.target;
  if(t.matches('select[data-i]'))getAtt(st.attSub)[+t.dataset.i].r=t.value;
  if(t.id==='aiA'){st.ai={a:+t.value,i:null,ph:'idle',step:0,res:null,tok:st.ai.tok+1};nav()}
  if(t.id==='matUp'&&t.files.length){const fs=[...t.files];fs.forEach(f=>mats(st.sub).unshift([f.name,f.type.startsWith('video')?'play':'file',size(f.size),0]));render();toast(`เพิ่ม ${fs.length} ไฟล์แล้ว นักเรียนเห็นในห้องเรียนทันที`)}
  if(t.id==='keyUp'&&t.files[0]){(KF[st.ai.a]=(KF[st.ai.a]||[]).filter(x=>x!=='ยังไม่ได้แนบเฉลย')).push(t.files[0].name);render();toast('แนบเฉลยแล้ว AI จะใช้ไฟล์นี้ตรวจงาน')}
- if(t.id==='pfU'&&t.files.length)uploadPeriod(t.dataset.k,[...t.files]);
- if(['naF','sbF','lvF'].includes(t.id)){const l=$('#'+t.id+'l');if(l)l.textContent=[...t.files].map(f=>f.name).join(', ')||'ยังไม่ได้เลือกไฟล์'}
+ if(t.id==='pfU'&&t.files.length)uploadPeriod(t.dataset.k,[...t.files],t.dataset.day||dayKey());
+ if(['naF','sbF'].includes(t.id)){const l=$('#'+t.id+'l');if(l)l.textContent=[...t.files].map(f=>f.name).join(', ')||'ยังไม่ได้เลือกไฟล์'}
 });
 document.addEventListener('input',e=>{const t=e.target;
  if(t.dataset.j!=null&&st.ai.res){const it=st.ai.res.items[+t.dataset.j];it.sc=Math.max(0,Math.min(it.max,Math.round(+t.value)||0));$('#tot').textContent=st.ai.res.items.reduce((n,x)=>n+x.sc,0)}
@@ -954,7 +1397,26 @@ document.addEventListener('input',e=>{const t=e.target;
 setInterval(()=>{st.codeT--;if(st.codeT<=0){st.code=String(1000+Math.floor(Math.random()*9000));st.codeT=300;if(isT()&&st.v==='att'&&!$('#modal.on'))render()}const c=$('#cd');if(c)c.textContent=mmss(st.codeT)},1000);
 setTheme(theme);
 setMode('in');
-api('/auth/me').then(d=>{if(d.user)enter(d.user)}).catch(()=>{$('#lerr').textContent='เชื่อมต่อเซิร์ฟเวอร์ไม่ได้ ลองรีเฟรชหน้านี้'}).finally(()=>$('#login').classList.remove('boot'));
+api('/auth/me').then(d=>{st.canSetup=!!d.setup;if(d.user)enter(d.user);else setMode(d.setup?'setup':'in')}).catch(()=>{$('#lerr').textContent='เชื่อมต่อเซิร์ฟเวอร์ไม่ได้ ลองรีเฟรชหน้านี้'}).finally(()=>$('#login').classList.remove('boot'));
+document.addEventListener('change',e=>{const t=e.target;
+ if(t.dataset.lvk&&st.lv){t.checked?st.lv.sel.add(t.dataset.lvk):st.lv.sel.delete(t.dataset.lvk);lvRedraw()}
+ if(!st.ml)return;
+ if(t.id==='mlK'){const k=t.value;st.ml.kind=k;st.ml.subj=TPL[k][0];st.ml.body=TPL[k][1];st.ml.toP=k==='absence';$('#mlSub').value=st.ml.subj;$('#mlBody').value=st.ml.body;$('#mlTP').checked=st.ml.toP;mlSync()}
+ if(t.id==='mlS'){st.ml.sub=t.value;mlSync()}
+ if(t.id==='mlTS'){st.ml.toS=t.checked;mlSync()}
+ if(t.id==='mlTP'){st.ml.toP=t.checked;mlSync()}
+ if(t.dataset.mls){t.checked?st.ml.sel.add(+t.dataset.mls):st.ml.sel.delete(+t.dataset.mls);mlSync()}
+ if(t.hasAttribute('data-mlall')){mlStudents().forEach(s=>t.checked?st.ml.sel.add(s.id):st.ml.sel.delete(s.id));mlSync()}
+});
+document.addEventListener('change',e=>{const t=e.target;if(t.id==='imR'){$('#imGw').hidden=t.value==='t';$('#imH').textContent=t.value==='t'?'ชื่อ-นามสกุล, อีเมล':'เลขประจำตัว, ชื่อ-นามสกุล, อีเมล, อีเมลผู้ปกครอง';$('#imT').placeholder=t.value==='t'?'ครูสมชาย ใจดี	somchai@school.ac.th':'10234	ณัฐชา สุขสวัสดิ์	natcha@school.ac.th	parent@gmail.com';imPrev()}if(t.id==='imG')imPrev()});
+document.addEventListener('input',e=>{const t=e.target;
+ if(t.id==='imT')imPrev();
+ if(t.id==='auQ'){st.auQ=t.value;const b=$('#aulBox');if(b)b.innerHTML=usersList()}
+ if(!st.ml)return;
+ if(t.id==='mlQ'){st.ml.q=t.value;mlSync()}
+ if(t.id==='mlSub'){st.ml.subj=t.value;mlSync()}
+ if(t.id==='mlBody'){st.ml.body=t.value;mlSync()}
+});
 setInterval(ttTick,1000);
 setInterval(()=>{if(st.user&&!document.hidden)loadDay().then(c=>{if(c)refreshBoard()})},45000);
 }

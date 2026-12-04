@@ -37,6 +37,7 @@ button,input,select,textarea{font:inherit;color:inherit}:focus-visible{outline:2
 <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
 <symbol id="i-out" viewBox="0 0 24 24"><path d="M15 4h4a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-4M10 8l-4 4 4 4M6 12h10"/></symbol>
 <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></symbol>
 <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 15V4M7 9l5-5 5 5M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></symbol>
 <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3h8l5 5v12a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM14 3v5h5M8.5 13h7M8.5 16.5h5"/></symbol>
 <symbol id="i-play" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z"/></symbol>
@@ -107,7 +108,7 @@ textarea.in{resize:vertical;line-height:1.5}
 @media(max-width:900px){#wall{grid-template-columns:repeat(3,minmax(0,1fr))}.wcol:nth-child(n+4){display:none}}
 @media(max-width:560px){#wall{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:0 10px}.wcol{gap:10px}.wcol:nth-child(n+3){display:none}.lcenter>p{font-size:16px}}
 </style>
-<div id="login">
+<div id="login" class="boot">
 <div id="wall" aria-hidden="true"></div>
 <div class="veil"></div>
 <div class="lwrap">
@@ -116,17 +117,20 @@ textarea.in{resize:vertical;line-height:1.5}
 <h1>ห้องเรียนทั้งห้อง อยู่ในที่เดียว</h1>
 <p>งาน การเช็คชื่อ และผู้ช่วยตรวจงาน ออกแบบให้ใช้บน iPad และแล็ปท็อปได้สบายตา</p>
 <div class="glass">
-<div class="roles" id="roles"><button class="on" data-act="role" data-r="t" type="button">คุณครู</button><button data-act="role" data-r="s" type="button">นักเรียน</button></div>
-<button class="gbtn" data-act="google" type="button"><svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.6-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.5z"/></svg>เข้าสู่ระบบด้วย Google</button>
-<div class="or">หรือใช้อีเมลโรงเรียน</div>
+<div class="roles" id="amode"><button class="on" data-act="amode" data-m="in" type="button">เข้าสู่ระบบ</button><button data-act="amode" data-m="up" type="button">สมัครสมาชิก</button></div>
 <form data-form="login" novalidate>
-<label class="lb" for="em" style="margin-top:0">อีเมล</label><input class="in" id="em" type="email" value="pimchanok.j@school.ac.th" autocomplete="username">
-<div class="lbrow"><label class="lb" for="pw">รหัสผ่าน</label><button type="button" class="lnk" data-act="forgot">ลืมรหัสผ่าน</button></div>
-<input class="in" id="pw" type="password" value="demo1234" autocomplete="current-password">
+<div id="upOnly" hidden>
+<span class="lb" style="margin-top:0">ฉันเป็น</span>
+<div class="roles rsm" id="roles"><button class="on" data-act="role" data-r="t" type="button">คุณครู</button><button data-act="role" data-r="s" type="button">นักเรียน</button></div>
+<label class="lb" for="nm">ชื่อ-นามสกุล</label><input class="in" id="nm" autocomplete="name" placeholder="เช่น สมใจ ใจดี" maxlength="80">
+</div>
+<label class="lb" for="em">อีเมล</label><input class="in" id="em" type="email" autocomplete="username" placeholder="name@school.ac.th">
+<div class="lbrow"><label class="lb" for="pw">รหัสผ่าน</label><button type="button" class="lnk" data-act="forgot" id="fgt">ลืมรหัสผ่าน</button></div>
+<input class="in" id="pw" type="password" autocomplete="current-password">
+<div id="tcode" hidden><label class="lb" for="tc">รหัสลงทะเบียนครู</label><input class="in" id="tc" autocomplete="off" placeholder="ขอรหัสจากผู้ดูแลระบบของโรงเรียน"></div>
 <p class="err" id="lerr" style="margin-top:8px"></p>
-<button class="btn pri wide" style="margin-top:16px">เข้าสู่ระบบ</button>
+<button class="btn pri wide" id="lbtn" style="margin-top:16px">เข้าสู่ระบบ</button>
 </form>
-<p class="demo">ตัวอย่างสำหรับทดลอง กดเข้าสู่ระบบได้เลย ไม่มีการส่งข้อมูลจริง</p>
 </div>
 </div>
 </div>
@@ -366,7 +370,7 @@ button.arow{cursor:pointer}button.arow:hover{border-color:var(--a);transform:tra
 #app:not([hidden]){animation:fade .5s ease}
 .wcol{animation:drift 70s linear infinite,fade 1.2s ease both}
 #view.enter>*{animation:rise .7s cubic-bezier(.2,.75,.2,1) both;animation-delay:calc(var(--k,0)*80ms)}
-#view.enter :is(.mas>*,.alist>*,.fol>li,.tt>li,.up>li,.rrow,.queue>li,.files>li,.posts>li,.pchips>*,.bars>li,.hist>li,.notes>li){animation:rise .6s cubic-bezier(.2,.75,.2,1) both;animation-delay:calc(var(--k,0)*45ms + .15s)}
+#view.enter :is(.ttl>li,.mas>*,.alist>*,.fol>li,.tt>li,.up>li,.rrow,.queue>li,.files>li,.posts>li,.pchips>*,.bars>li,.hist>li,.notes>li){animation:rise .6s cubic-bezier(.2,.75,.2,1) both;animation-delay:calc(var(--k,0)*45ms + .15s)}
 #view.enter .rp{animation:ringIn 1.5s cubic-bezier(.2,.75,.2,1) .2s both}
 #view.enter .bar i{animation:grow2 1.1s cubic-bezier(.2,.75,.2,1) .35s both}
 #view.enter .display{animation:rise .9s cubic-bezier(.2,.75,.2,1) both}
@@ -395,6 +399,77 @@ button.arow{cursor:pointer}button.arow:hover{border-color:var(--a);transform:tra
 .tfeat{list-style:none;margin:0;padding:0;display:grid;gap:10px}.tfeat li{display:flex;gap:12px;align-items:flex-start}.tfeat .i{color:var(--pink-d);margin-top:3px}
 .tin{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}.tin .in{flex:1 1 220px}
 .bars .two-l{display:grid;line-height:1.25}.bars .two-l b{text-align:left}.bars .two-l small{font-size:12px}
+/* live timetable */
+.ttb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:22px;margin-top:34px;align-items:stretch}
+.tth{grid-column:1/-1;display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
+.tth h3{font-size:clamp(26px,3.2vw,38px);line-height:1.1;letter-spacing:-.02em;font-weight:600}
+.tth .chips{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.ttnow{position:relative;border-radius:var(--r);overflow:hidden;min-height:440px;color:var(--on);display:flex;flex-direction:column;justify-content:space-between;isolation:isolate;box-shadow:0 30px 60px -34px color-mix(in srgb,var(--a,#FFB6D0) 90%,transparent)}
+.ttnow>svg{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
+.ttnow::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(255,255,255,0) 25%,rgba(255,255,255,.62) 75%)}
+.ttnow.calm{background:#FFF1F6}
+.aur{position:absolute;inset:-25%;z-index:-2;background:radial-gradient(38% 46% at 22% 30%,#FFB6D0,transparent 70%),radial-gradient(42% 50% at 80% 22%,#A9D9FF,transparent 70%),radial-gradient(46% 46% at 62% 88%,#CABFFF,transparent 70%),radial-gradient(30% 30% at 15% 85%,#AEE9D2,transparent 70%);filter:blur(8px);animation:aur 16s ease-in-out infinite alternate}
+@keyframes aur{to{transform:rotate(10deg) scale(1.12) translate(3%,-2%)}}
+.ttnt{padding:22px 24px 0;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.live{display:inline-flex;gap:8px;align-items:center;background:rgba(255,255,255,.78);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);padding:5px 14px;border-radius:999px;font-size:13px;font-weight:600}
+.live i,.nowc i{width:8px;height:8px;border-radius:50%;background:#E5326E;animation:ping 1.6s infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(229,50,110,.55)}70%,100%{box-shadow:0 0 0 9px rgba(229,50,110,0)}}
+.clk{font:600 16px var(--num);background:rgba(23,19,29,.86);color:#fff;padding:5px 14px;border-radius:999px;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.clk b{font-weight:600;animation:cb 1s steps(2) infinite}
+@keyframes cb{50%{opacity:.25}}
+.ttnb{padding:24px;display:grid;gap:12px}
+.ttnb h4{font-size:clamp(40px,5vw,64px);line-height:1;letter-spacing:-.035em;font-weight:600;margin:4px 0 0}
+.ttwho{font-size:15px;font-weight:500;opacity:.8}
+.ttmeta{display:flex;gap:8px;flex-wrap:wrap}
+.ttmeta span{display:inline-flex;gap:6px;align-items:center;background:rgba(255,255,255,.78);border-radius:999px;padding:3px 12px;font-size:14px;font-weight:600}.ttmeta .i{width:15px;height:15px}
+.ttleft{display:flex;justify-content:space-between;align-items:flex-end;font-size:14px;font-weight:600;margin-top:6px}
+.ttleft .ttcd,.ttwho .ttcd{font:600 clamp(40px,4.6vw,54px)/1 var(--num);letter-spacing:-.04em;margin-right:4px}
+.ttwho .ttcd{font-size:inherit;letter-spacing:0;margin:0}
+.ttpg{height:10px;border-radius:99px;background:rgba(23,19,29,.13);overflow:hidden}
+.ttpg i{display:block;height:100%;border-radius:inherit;background:#17131D;transition:width 1s linear}
+.ttnx{display:flex;gap:10px;align-items:center;background:rgba(255,255,255,.78);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-radius:18px;padding:11px 14px;font-size:14px}.ttnx b{font-family:var(--num)}.ttnx .op{opacity:.65}
+.ttnow .btn{background:#17131D;color:#fff;border:0;justify-self:start}.ttnow .btn:hover{background:#2a2433}
+.ttline{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:20px 20px 20px 14px;display:grid;align-content:start}
+.ttlw{position:relative}
+.ttrail{position:absolute;left:83px;top:0;bottom:0;width:3px;margin-left:-1.5px;border-radius:3px;background:var(--line)}
+.ttrail i{position:absolute;left:0;top:0;width:100%;height:0;border-radius:3px;background:linear-gradient(#FFB6D0,#A9D9FF);box-shadow:0 0 14px rgba(255,182,208,.7);transition:height 1.2s cubic-bezier(.3,.75,.25,1)}
+.ttdot{position:absolute;left:83px;top:0;z-index:3;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:var(--grad);box-shadow:0 0 0 4px var(--panel),0 0 26px 6px rgba(255,182,208,.8);transition:transform 1.2s cubic-bezier(.3,.75,.25,1);pointer-events:none}
+.ttdot::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px solid #FFB6D0;animation:ring2 2.2s ease-out infinite}
+@keyframes ring2{from{transform:scale(.7);opacity:.95}to{transform:scale(2.3);opacity:0}}
+.ttl{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.ttl li{display:grid;grid-template-columns:62px 42px minmax(0,1fr);align-items:center;transition:opacity .4s}
+.ttl li::before{content:"";grid-column:2;grid-row:1;justify-self:center;width:11px;height:11px;border-radius:50%;background:var(--panel);border:2px solid color-mix(in srgb,var(--a,#958E9E) 85%,transparent);position:relative;z-index:1}
+.ttl li.past::before{background:var(--a,var(--mute));border-color:transparent}
+.ttl li.brk::before{width:7px;height:7px;border-width:1.5px;border-color:var(--mute)}
+.ttl time{grid-column:1;grid-row:1;font:600 17px/1.1 var(--num);font-variant-numeric:tabular-nums;letter-spacing:-.02em}.ttl time small{font-size:12px;color:var(--mute);font-weight:500;margin-top:3px}
+.tcard{grid-column:3;grid-row:1;display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:20px;border:1px solid transparent;background:var(--panel2);text-align:left;width:100%;color:inherit;font:inherit;transition:transform .25s cubic-bezier(.2,.8,.2,1),background .25s,box-shadow .25s,padding .3s}
+button.tcard{cursor:pointer}button.tcard:hover{transform:translateX(4px);background:var(--cb)}
+.tcard .ft{width:40px;height:40px;border-radius:13px}
+.tcard .tx{flex:1;display:grid;line-height:1.3}.tcard b{font-weight:600}.tcard small{font-size:13px}
+.tags{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.ttl .past{opacity:.5}
+.ttl .now .tcard{background:var(--cb);border-color:color-mix(in srgb,var(--a) 75%,transparent);box-shadow:0 18px 36px -18px var(--a);padding:18px 16px}
+.ttl .now time{color:var(--c)}
+.ttl .next .tcard{border-color:var(--line)}
+.ttl .brk .tcard{background:none;border:1.5px dashed var(--line);color:var(--mute);padding:8px 14px}
+.chip.nowc{background:var(--ink);color:var(--bg);gap:7px}
+.chip.subc{background:var(--cb,var(--panel2));color:var(--c,var(--ink))}
+.tthint{margin-top:14px;padding-left:20px}
+@media(max-width:1000px){.ttb{grid-template-columns:minmax(0,1fr)}.ttnow{min-height:380px}}
+@media(max-width:560px){.ttl li{grid-template-columns:50px 30px minmax(0,1fr)}.ttrail,.ttdot{left:65px}.tcard{flex-wrap:wrap}.tags{width:100%;justify-content:flex-start}.tags:empty{display:none}.ttnow{min-height:360px}.ttnb{padding:20px}.ttnt{padding:18px 20px 0}}
+/* period dialog + history */
+.pmh{display:flex;gap:14px;align-items:center}.pmh .ft{width:48px;height:48px}
+.subl{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:8px}
+.subl li{display:flex;gap:12px;align-items:center}.subl li>span:nth-child(2){flex:1}
+.files.pfl li{grid-template-columns:auto minmax(0,1fr) auto}.files li.none{grid-template-columns:minmax(0,1fr);padding:6px 0}
+.fa{display:flex;gap:6px}.fa .ib{width:38px;height:38px;color:inherit;text-decoration:none}
+.hdays{display:grid;gap:22px;margin-top:22px}
+.hp{padding:14px 0;border-top:1px solid var(--line);display:grid;gap:10px}.hp:first-of-type{border:0;padding-top:0}
+.hph{display:flex;gap:12px;align-items:center}.hph b{display:block}
+.hp .files{margin:0;padding:0;list-style:none}
+/* sign-in */
+#login.boot .glass{visibility:hidden}
+.rsm button{min-height:38px;font-size:14px}
 </style>
 <div id="modal"><div class="mbox" id="mbox" role="dialog" aria-modal="true"></div></div>
 <div id="toast" role="status" aria-live="polite"></div>
@@ -439,7 +514,7 @@ SUB.forEach(s=>{s.room=s.room||'ม.4/2'});
 const S=id=>SUB.find(s=>s.id===id);
 const MINE=['math41','math','math43','comp','comp45'].map(S);
 const STUSUB=SUB.filter(s=>s.room==='ม.4/2');
-const st={role:null,lr:'t',v:'home',sub:null,tab:'feed',wf:'all',ws:'todo',attSub:null,code:'4821',codeT:300,nt:new Set(),checked:null,checkT:'',unread:{t:true,s:true},ai:{a:1,i:null,ph:'idle',step:0,res:null,tok:0},anim:false,chartAnim:false,tutorNotify:false};
+const st={role:null,lr:'t',v:'home',sub:null,tab:'feed',wf:'all',ws:'todo',attSub:null,code:'4821',codeT:300,nt:new Set(),checked:null,checkT:'',unread:{t:true,s:true},ai:{a:1,i:null,ph:'idle',step:0,res:null,tok:0},anim:false,chartAnim:false,tutorNotify:false,user:null,am:'in',pd:{day:'',files:[],subs:[]},hist:null};
 const isT=()=>st.role==='t';
 const mySubs=()=>isT()?MINE:STUSUB;
 
@@ -545,7 +620,101 @@ const stat=(tone,label,val,sub,v,f,suf='')=>`<button class="stat t-${tone}" data
 const todayAgg=()=>{const c={p:0,t:0,l:0,a:0};let n=0;(isT()?MINE:[S('math')]).forEach(s=>{const k=attCount(getAtt(s.id));for(const q in c)c[q]+=k[q];n+=N});return{c,n,rate:Math.round((c.p+c.t)/n*100)}};
 const followUps=()=>{const out=[];MINE.forEach(s=>{const a=getAtt(s.id),C=cum(s.room),as=ASG.filter(z=>z.sub===s.id);a.forEach((x,i)=>{const r=[];if(x.s==='a')r.push(['bad','ขาดเรียนวันนี้'+(x.r?` (${x.r})`:'')]);if(x.s==='l')r.push(['warn','ลา'+x.r]);const m=as.filter(z=>z.st[i]==='miss').length;if(m)r.push(['warn',`ค้างส่ง ${m} งาน`]);if(C[i]<85)r.push(['bad',`เข้าเรียนสะสม ${C[i]}%`]);if(r.length)out.push({sid:s.id,i,r,key:s.id+':'+i,w:r.filter(q=>q[0]==='bad').length*2+r.length})})});return out.sort((p,q)=>q.w-p.w)};
 const folRow=o=>`<li>${av(o.i,o.sid)}<div><b>${nm(o.i,o.sid)}</b><span class="chip mute room">${S(o.sid).room} ${S(o.sid).name}</span><div class="chips">${o.r.map(([k,t])=>`<span class="chip ${k}">${t}</span>`).join('')}</div></div>${st.nt.has(o.key)?`<span class="chip ok">${ic('ok')}แจ้งแล้ว</span>`:`<button class="btn sm" data-act="notify" data-k="${o.key}">${ic('send')}แจ้งเตือน</button>`}</li>`;
-const ttList=()=>{const m=nowMin();return `<ul class="tt">${tt().map(([t,id,lab])=>{const a=tmin(t),cls=m>=a+50?'past':m>=a?'now':'';if(!id)return `<li class="${cls}"><time>${t}</time><span></span><span class="brk">${lab}</span></li>`;const s=S(id);return `<li class="${cls} t-${s.tone}"><time>${t}</time><span class="dot"></span><span><b>${s.name}</b><small class="mute">${isT()?s.room:s.code}</small></span>${cls==='now'?'<span class="chip pinkc">กำลังเรียน</span>':''}</li>`}).join('')}</ul>`};
+/* server */
+const api=async(path,o={})=>{const h=o.body&&!(o.body instanceof FormData)?{'content-type':'application/json'}:{};let r;try{r=await fetch('/api'+path,{credentials:'same-origin',...o,headers:{...h,...(o.headers||{})}})}catch(e){throw new Error('เชื่อมต่อเซิร์ฟเวอร์ไม่ได้ ตรวจสอบอินเทอร์เน็ตแล้วลองใหม่')}let d={};try{d=await r.json()}catch(e){}if(!r.ok){if(r.status===401&&st.user&&!path.startsWith('/auth'))leave('หมดเวลาการใช้งาน กรุณาเข้าสู่ระบบอีกครั้ง');throw Object.assign(new Error(d.error||'เกิดข้อผิดพลาด ลองใหม่อีกครั้ง'),{status:r.status})}return d};
+const first=()=>((st.user&&st.user.name)||'').trim().split(/\s+/)[0];
+const dayKey=()=>iso(new Date());
+const loadDay=async()=>{if(!st.user)return false;const day=dayKey();try{const d=await api('/periods?day='+day),ch=st.pd.day!==day||JSON.stringify([d.files,d.subs])!==JSON.stringify([st.pd.files,st.pd.subs]);st.pd={day,files:d.files,subs:d.subs};return ch}catch(e){return false}};
+
+/* live timetable: the marker follows the clock and sits on the period that is running now */
+const DUR=50;
+const hhmm=x=>`${String(Math.floor(x/60)).padStart(2,'0')}:${String(Math.floor(x%60)).padStart(2,'0')}`;
+const nowM=()=>{const n=new Date();return n.getHours()*60+n.getMinutes()+n.getSeconds()/60};
+const schoolDay=()=>{const d=new Date().getDay();return d>0&&d<6};
+const slots=()=>{const L=tt();return L.map(([t,id,lab],i)=>{const a=tmin(t),nx=L[i+1]?tmin(L[i+1][0]):a+DUR,b=id?a+DUR:nx;return{t,id,lab,a,b,end:hhmm(b),key:id?id+'@'+t:null}})};
+const ttState=()=>{const L=slots(),m=nowM(),nx=i=>i+1<L.length?i+1:-1;
+ if(!schoolDay())return{L,m,ph:'off',i:-1,n:-1};
+ const i=L.findIndex(s=>m>=s.a&&m<s.b);
+ if(i>=0)return{L,m,ph:L[i].id?'class':'break',i,n:nx(i)};
+ if(m<L[0].a)return{L,m,ph:'before',i:-1,n:0};
+ if(m>=L[L.length-1].b)return{L,m,ph:'after',i:-1,n:-1};
+ return{L,m,ph:'gap',i:-1,n:L.findIndex(s=>s.a>m)}};
+const ttSig=x=>x.ph+x.i+':'+x.n;
+const left=x=>{x=Math.max(0,Math.ceil(x));return x>=60?`${Math.floor(x/60)} ชม. ${x%60} นาที`:`${x} นาที`};
+const cd=(to,u='m')=>`<b class="ttcd" data-to="${to}" data-u="${u}">${u==='h'?left(to-nowM()):Math.max(0,Math.ceil(to-nowM()))}</b>`;
+const subsOf=k=>st.pd.subs.filter(z=>z.period===k);
+const filesOf=k=>st.pd.files.filter(f=>f.period===k);
+const slotName=s=>s.id?S(s.id).name:s.lab;
+const slotSub=s=>s.id?(isT()?S(s.id).room:S(s.id).t):'';
+const clk=()=>{const n=new Date();return `${String(n.getHours()).padStart(2,'0')}<b>:</b>${String(n.getMinutes()).padStart(2,'0')}`};
+const ttPanel=x=>{const {L,m,ph}=x,t=isT(),cur=x.i>=0?L[x.i]:null,nx=x.n>=0?L[x.n]:null;
+ const top=(lab,live)=>`<div class="ttnt"><span class="live">${live?'<i></i>':''}${lab}</span><span class="clk" id="ttclk">${clk()}</span></div>`;
+ const nxLine=nx?`<div class="ttnx">${ic(nx.id?S(nx.id).ic:'clock')}<span>ถัดไป <b>${nx.t}</b> ${esc(slotName(nx))}${nx.id?` <span class="op">${esc(slotSub(nx))}</span>`:''}</span></div>`:'';
+ if(ph==='class'){const s=S(cur.id),subs=subsOf(cur.key),fs=filesOf(cur.key),p=Math.min(100,(m-cur.a)/(cur.b-cur.a)*100);
+  return `<section class="ttnow t-${s.tone}" id="ttnow" data-a="${cur.a}" data-b="${cur.b}">${art(cur.id,x.i+21,.9,true)}${top(t?'กำลังสอนอยู่ตอนนี้':'กำลังเรียนอยู่ตอนนี้',1)}
+<div class="ttnb"><div class="ttmeta"><span>${cur.t}–${cur.end}</span><span>${esc(t?s.room:s.code)}</span>${subs.length?`<span>${ic('pen')}สอนแทน ${esc(subs.map(z=>z.name).join(', '))}</span>`:''}</div>
+<h4>${esc(s.name)}</h4><p class="ttwho">${esc(t?`รหัสวิชา ${s.code} นักเรียน ${N} คน`:s.t)}</p>
+<div class="ttleft"><span>${cd(cur.b)} นาทีก่อนหมดคาบ</span><span id="ttpct">${Math.floor(p)}%</span></div><div class="ttpg"><i id="ttpg" style="width:${p.toFixed(2)}%"></i></div>
+${nxLine}${t?`<button class="btn" data-act="period" data-k="${cur.key}">${ic('clip')}บันทึกคาบนี้${fs.length?` · ${fs.length} ไฟล์`:''}</button>`:''}</div></section>`}
+ const calm=(lab,live,h,sub,btn='')=>`<section class="ttnow calm" id="ttnow"><div class="aur"></div>${top(lab,live)}<div class="ttnb"><h4>${h}</h4><p class="ttwho">${sub}</p>${nxLine}${btn}</div></section>`;
+ if(ph==='break')return calm(esc(cur.lab),1,esc(cur.lab),`อีก ${cd(cur.b)} นาทีถึงคาบถัดไป`);
+ if(ph==='gap')return calm('เปลี่ยนคาบ',1,'เตรียมเข้าคาบถัดไป',`เริ่มในอีก ${cd(nx.a)} นาที`);
+ if(ph==='before')return calm('ยังไม่ถึงเวลาเรียน',0,`คาบแรก ${L[0].t}`,`เริ่มในอีก ${cd(L[0].a,'h')}`);
+ if(ph==='after'){const n=L.filter(s=>s.id).length;return calm('เลิกเรียนแล้ว',0,`วันนี้ครบ ${n} คาบ`,t?`บันทึกไฟล์การสอนวันนี้ ${st.pd.files.length} ไฟล์`:'กลับบ้านปลอดภัย พรุ่งนี้เจอกัน',t?`<button class="btn" data-act="go" data-v="hist">${ic('clip')}ดูประวัติการสอน</button>`:'')}
+ return calm('วันนี้วันหยุด',0,'พักผ่อนให้เต็มที่','ตารางด้านข้างคือตารางของวันเรียนปกติ')};
+const ttRows=x=>x.L.map((s,j)=>{const t=isT(),past=x.ph!=='off'&&x.m>=s.b,now=j===x.i,next=j===x.n;
+ const cls=[now?'now':'',past?'past':'',next?'next':'',s.id?'t-'+S(s.id).tone:'brk'].join(' ').trim();
+ const subs=s.id?subsOf(s.key):[],fs=s.id&&t?filesOf(s.key):[];
+ const tags=`${now?'<span class="chip nowc"><i></i>ตอนนี้</span>':next?'<span class="chip mute">ถัดไป</span>':''}${fs.length?`<span class="chip mute">${ic('clip')}${fs.length}</span>`:''}${subs.map(z=>`<span class="chip subc">${ic('pen')}แทน ${esc(z.name.split(' ')[0])}</span>`).join('')}`;
+ const inner=s.id?`<span class="ft">${ic(S(s.id).ic)}</span><span class="tx"><b>${esc(S(s.id).name)}</b><small class="mute">${esc(slotSub(s))}</small></span>`:`<span class="tx"><b>${esc(s.lab)}</b></span>`;
+ const card=t&&s.id?`<button class="tcard" data-act="period" data-k="${s.key}" aria-label="บันทึกคาบ ${esc(S(s.id).name)} ${s.t}">${inner}<span class="tags">${tags}</span></button>`:`<div class="tcard">${inner}<span class="tags">${tags}</span></div>`;
+ return `<li class="${cls}"><time>${s.t}<small>${s.end}</small></time>${card}</li>`}).join('');
+const ttBoard=()=>{const x=ttState(),t=isT(),n=x.L.filter(s=>s.id).length;
+ return `<section class="ttb" id="ttb" data-sig="${ttSig(x)}"><div class="tth"><div><p class="mute">${fmt(new Date(),{weekday:'long',day:'numeric',month:'long'})}</p><h3>${t?'ตารางสอนวันนี้':'ตารางเรียนวันนี้'}</h3></div><div class="chips"><span class="chip mute">${ic('clock')}${x.L[0].t}–${x.L[x.L.length-1].end}</span><span class="chip mute">${n} คาบ</span>${t?`<button class="lnk" data-act="go" data-v="hist">ประวัติการสอน</button>`:''}</div></div>
+${ttPanel(x)}<div class="ttline"><div class="ttlw" id="ttlw"><span class="ttrail" aria-hidden="true"><i id="ttfill"></i></span><span class="ttdot" id="ttdot" aria-hidden="true"></span><ol class="ttl">${ttRows(x)}</ol></div>${t?'<p class="mute sm tthint">แตะคาบเพื่อเพิ่มไฟล์การสอน หรือลงชื่อสอนแทน</p>':''}</div></section>`};
+const ttPos=intro=>{const w=$('#ttlw');if(!w)return;const x=ttState(),rows=[...w.querySelectorAll('.ttl>li')],dot=$('#ttdot'),fill=$('#ttfill');if(!rows.length)return;
+ if(x.ph==='off'){dot.hidden=true;fill.style.height='0';return}dot.hidden=false;
+ const R=j=>[rows[j].offsetTop,rows[j].offsetTop+rows[j].offsetHeight];let y;
+ if(x.i>=0){const [a,b]=R(x.i),s=x.L[x.i];y=a+(b-a)*(.18+.64*(x.m-s.a)/(s.b-s.a))}
+ else if(x.ph==='before')y=0;
+ else if(x.ph==='after')y=w.offsetHeight;
+ else y=(R(x.n-1)[1]+R(x.n)[0])/2;
+ y=Math.max(0,Math.min(w.offsetHeight,y));
+ const set=()=>{dot.style.transform=`translateY(${y.toFixed(1)}px)`;fill.style.height=y.toFixed(1)+'px'};
+ if(intro&&!RM.matches){dot.style.transition=fill.style.transition='none';dot.style.transform='translateY(0px)';fill.style.height='0px';void dot.offsetWidth;dot.style.transition=fill.style.transition='';setTimeout(set,350)}else set()};
+let ttRO=null;
+const ttMount=intro=>{if(ttRO)ttRO.disconnect();ttRO=null;const w=$('#ttlw');if(!w)return;ttPos(intro);ttRO=new ResizeObserver(()=>ttPos(false));ttRO.observe(w)};
+const refreshBoard=()=>{const b=$('#ttb');if(!b)return;const t=document.createElement('div');t.innerHTML=ttBoard();const nb=t.firstElementChild;nb.style.animation='none';b.replaceWith(nb);ttMount(false)};
+const ttTick=()=>{const b=$('#ttb');if(!b)return;const x=ttState();if(b.dataset.sig!==ttSig(x)){refreshBoard();return}
+ const c=$('#ttclk'),v=clk();if(c&&c.dataset.v!==v){c.dataset.v=v;c.innerHTML=v}
+ document.querySelectorAll('.ttcd').forEach(e=>{const d=+e.dataset.to-x.m;e.textContent=e.dataset.u==='h'?left(d):Math.max(0,Math.ceil(d))});
+ const p=$('#ttnow');if(p&&p.dataset.a){const f=Math.min(100,Math.max(0,(x.m-p.dataset.a)/(p.dataset.b-p.dataset.a)*100));$('#ttpg').style.width=f.toFixed(2)+'%';$('#ttpct').textContent=Math.floor(f)+'%'}
+ ttPos(false)};
+
+/* period dialog: teaching files + substitute teachers */
+const fIcon=f=>/^video\//.test(f.type)?'play':/^image\//.test(f.type)?'file':'file';
+const fileLi=f=>`<li><span class="ft">${ic(fIcon(f))}</span><span><b>${esc(f.name)}</b><small class="mute">${size(f.size)} · ${esc(f.by)} · ${hm(new Date(f.at))}</small></span><span class="fa"><a class="ib" href="/api/files/${f.id}" download aria-label="ดาวน์โหลด ${esc(f.name)}">${ic('down')}</a>${st.user&&f.byId===st.user.id?`<button class="ib" data-act="delFile" data-id="${f.id}" data-k="${esc(f.period)}" aria-label="ลบ ${esc(f.name)}">${ic('x')}</button>`:''}</span></li>`;
+const periodModal=k=>{const id=k.split('@')[0],s=S(id),sl=slots().find(z=>z.key===k);if(!s||!sl)return;const subs=subsOf(k),fs=filesOf(k),mine=subs.some(z=>z.userId===st.user.id);
+ modal(`<div class="mh"><div class="pmh t-${s.tone}"><span class="ft">${ic(s.ic)}</span><div><small class="mute">${fmt(new Date(),{weekday:'long',day:'numeric',month:'long'})} · ${sl.t}–${sl.end}</small><h3>${esc(s.name)} ${esc(s.room)}</h3></div></div><button class="x" data-act="close" aria-label="ปิด">${ic('x')}</button></div>
+<h4>ครูสอนแทนคาบนี้</h4><ul class="subl">${subs.map(z=>`<li><span class="av t-${TONES[z.userId%8]}">${esc(ini(z.name.replace(/^ครู/,'')))}</span><span><b>${esc(z.name)}</b><small class="mute">ลงชื่อเมื่อ ${hm(new Date(z.at))}</small></span>${z.userId===st.user.id?'<span class="chip ok">คุณ</span>':''}</li>`).join('')||'<li class="none mute sm">ยังไม่มีครูลงชื่อสอนแทนในคาบนี้</li>'}</ul>
+<button class="btn ${mine?'':'glow'}" data-act="subToggle" data-k="${k}">${mine?`${ic('x')}ยกเลิกการสอนแทน`:`${ic('pen')}ลงชื่อสอนแทนคาบนี้`}</button>
+<h4 class="mt">ไฟล์การสอนคาบนี้</h4><ul class="files pfl">${fs.map(fileLi).join('')||'<li class="none mute sm">ยังไม่มีไฟล์ เพิ่มสไลด์ ใบงาน หรือรูปกระดาน เก็บไว้เป็นประวัติการสอน</li>'}</ul>
+<label class="drop" for="pfU">${ic('up')}<span><b>เพิ่มไฟล์ให้คาบนี้</b><small class="mute">ไฟล์ละไม่เกิน 20 MB ครั้งละไม่เกิน 10 ไฟล์</small></span></label><input id="pfU" type="file" multiple class="vh" data-k="${k}">
+<div class="macts"><button class="btn" data-act="toHist">${ic('clock')}ประวัติการสอนทั้งหมด</button></div>`)};
+const uploadPeriod=async(k,files)=>{const big=files.find(f=>f.size>20*1024*1024);if(big){toast(`ไฟล์ ${big.name} ใหญ่เกิน 20 MB`);return}if(files.length>10){toast('อัปโหลดได้ครั้งละไม่เกิน 10 ไฟล์');return}
+ const fd=new FormData();fd.append('day',dayKey());fd.append('period',k);files.forEach(f=>fd.append('file',f));
+ const l=$('#mbox .drop b');if(l)l.textContent=`กำลังอัปโหลด ${files.length} ไฟล์...`;
+ try{await api('/files',{method:'POST',body:fd});st.hist=null;await loadDay();periodModal(k);refreshBoard();toast(`บันทึก ${files.length} ไฟล์ในประวัติการสอนวันนี้แล้ว`)}catch(e){if(l)l.textContent='เพิ่มไฟล์ให้คาบนี้';toast(e.message)}};
+
+/* teaching history */
+const loadHist=async()=>{try{st.hist=await api('/history')}catch(e){st.hist={files:[],subs:[],err:e.message}}if(st.v==='hist')render()};
+const histView=()=>{const H=st.hist,head=`<button class="back" data-act="go" data-v="home">${ic('back')}ภาพรวม</button><section class="ph"><div><h2>ประวัติการสอน</h2><p class="mute">ไฟล์ที่บันทึกในแต่ละคาบ และครูที่เข้าสอนแทน เรียงจากวันล่าสุด</p></div></section>`;
+ if(!H){loadHist();return head+`<section class="card">${empty('กำลังโหลด...','clock')}</section>`}
+ if(H.err)return head+`<section class="card">${empty(esc(H.err),'alert')}</section>`;
+ const G={};H.files.forEach(f=>(((G[f.day]??={})[f.period]??={f:[],s:[]}).f.push(f)));H.subs.forEach(z=>(((G[z.day]??={})[z.period]??={f:[],s:[]}).s.push(z)));
+ const days=Object.keys(G).sort().reverse();
+ if(!days.length)return head+`<section class="card">${empty('ยังไม่มีประวัติ แตะคาบในตารางสอนเพื่อเพิ่มไฟล์แรก','clip')}</section>`;
+ return head+`<div class="hdays">${days.map(d=>`<section class="card"><div class="ch"><h3>${fmt(pdate(d),{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</h3>${d===dayKey()?'<span class="chip pinkc">วันนี้</span>':''}</div>${Object.keys(G[d]).sort((p,q)=>p.split('@')[1].localeCompare(q.split('@')[1])).map(k=>{const [id,t]=k.split('@'),s=S(id),g=G[d][k];return `<div class="hp t-${s?s.tone:'pink'}"><div class="hph"><span class="ft">${ic(s?s.ic:'book')}</span><span><b>${esc(s?`${s.name} ${s.room}`:id)}</b><small class="mute">คาบ ${t}</small></span></div>${g.s.length?`<div class="chips">${g.s.map(z=>`<span class="chip subc">${ic('pen')}สอนแทนโดย ${esc(z.name)}</span>`).join('')}</div>`:''}${g.f.length?`<ul class="files pfl">${g.f.map(fileLi).join('')}</ul>`:''}</div>`}).join('')}</section>`).join('')}</div>`};
 const subBars=()=>`<ul class="bars">${mySubs().map(s=>{const as=ASG.filter(a=>a.sub===s.id);return [s,as.length?Math.round(as.reduce((n,a)=>n+subm(a),0)/(as.length*N)*100):0]}).sort((p,q)=>q[1]-p[1]).map(([s,p])=>`<li class="t-${s.tone}">${isT()?`<span class="two-l"><b>${s.room}</b><small class="mute">${s.name}</small></span>`:`<span>${s.name}</span>`}<span class="bar"><i style="width:${p}%"></i></span><b>${p}%</b></li>`).join('')}</ul>`;
 const upcoming=()=>`<ul class="up">${myAsg().filter(a=>a.d>=0).sort((p,q)=>p.d-q.d).slice(0,4).map(a=>{const s=S(a.sub);return `<li><button class="row t-${s.tone}" data-act="asg" data-id="${a.id}"><span class="dot"></span><span><b>${esc(a.title)}</b><small class="mute">${s.room} ส่งแล้ว ${subm(a)}/${N}</small></span>${dueChip(a.d)}</button></li>`}).join('')}</ul>`;
 const schoolDays=n=>{const r=[];let d=0;while(r.length<n){const x=addD(d--);if(x.getDay()%6)r.unshift(x)}return r};
@@ -557,12 +726,13 @@ const homeT=()=>{const {c,rate}=todayAgg(),A=myAsg();
  const lateA=A.filter(x=>x.d<0&&cnt(x,'miss')),miss=lateA.reduce((n,x)=>n+cnt(x,'miss'),0);
  const soon=A.filter(x=>x.d>=0&&x.d<=2),soonN=soon.reduce((n,x)=>n+cnt(x,'todo'),0);
  const fol=followUps(),tv=trend(),avg=Math.round(tv.reduce((p,q)=>p+q,0)/tv.length);
- return `<section class="hero"><div><p class="mute">${fmt(today,{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</p><h2 class="display">สวัสดี<br>ครูพิมพ์ชนก</h2><p class="lede">ครูประจำวิชาคณิตศาสตร์และวิทยาการคำนวณ สอน ${MINE.length} ห้อง วันนี้มีนักเรียนที่ต้องติดตาม ${fol.length} คน และงานรอตรวจ ${toG} ชิ้น</p><div class="acts"><button class="btn pri" data-act="go" data-v="att">${ic('check')}เช็คชื่อ</button><button class="btn" data-act="newAsg">${ic('plus')}มอบหมายงาน</button></div></div>
+ return `<section class="hero"><div><p class="mute">${fmt(today,{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</p><h2 class="display">Hello!<br>${esc(first())}</h2><p class="lede">ครูประจำวิชาคณิตศาสตร์และวิทยาการคำนวณ สอน ${MINE.length} ห้อง วันนี้มีนักเรียนที่ต้องติดตาม ${fol.length} คน และงานรอตรวจ ${toG} ชิ้น</p><div class="acts"><button class="btn pri" data-act="go" data-v="att">${ic('check')}เช็คชื่อ</button><button class="btn" data-act="newAsg">${ic('plus')}มอบหมายงาน</button></div></div>
 <button class="orbw" data-act="go" data-v="att">${bigRing(rate,`เข้าเรียนวันนี้ ${MINE.length} ห้อง`)}<ul class="leg">${['p','t','l','a'].map(k=>`<li><span class="sw ${k}"></span>${LB[k]} <b>${c[k]}</b></li>`).join('')}</ul></button></section>
+${ttBoard()}
 <section class="stats">${stat('pink','งานรอตรวจ',toG,`AI ช่วยตรวจร่างได้ ${aiG} ชิ้น`,'ai')}${stat('peach','ค้างส่ง เลยกำหนด',miss,`จาก ${lateA.length} งาน`,'work','late')}${stat('lav','ยังไม่ส่ง ใกล้กำหนด',soonN,`${soon.length} งาน ภายใน 2 วัน`,'work','soon')}${stat('blue','ห้องที่สอน',MINE.length,`นักเรียนรวม ${MINE.length*N} คน`,'classes')}</section>
 <div class="g2"><section class="card"><div class="ch"><h3>อัตราการเข้าเรียนในวิชาของครู 14 วันเรียนล่าสุด</h3><span class="chip mute">เฉลี่ย ${avg}%</span></div><div class="fig"><svg id="trend" role="img" aria-label="กราฟอัตราการเข้าเรียนรายวัน"></svg></div></section>
 <section class="card"><div class="ch"><h3>นักเรียนที่ต้องติดตาม</h3>${fol.some(o=>!st.nt.has(o.key))?`<button class="lnk" data-act="notifyAll">แจ้งเตือนทั้งหมด</button>`:''}</div><ul class="fol">${fol.map(folRow).join('')||`<li>${empty('ทุกคนมาเรียนและส่งงานครบ')}</li>`}</ul></section></div>
-<div class="g3"><section class="card"><div class="ch"><h3>ตารางสอนวันนี้</h3></div>${ttList()}</section><section class="card"><div class="ch"><h3>อัตราการส่งงานรายห้อง</h3></div>${subBars()}</section><section class="card"><div class="ch"><h3>กำหนดส่งที่ใกล้ถึง</h3><button class="lnk" data-act="go" data-v="work">ดูทั้งหมด</button></div>${upcoming()}</section></div>`};
+<div class="g2 even"><section class="card"><div class="ch"><h3>อัตราการส่งงานรายห้อง</h3></div>${subBars()}</section><section class="card"><div class="ch"><h3>กำหนดส่งที่ใกล้ถึง</h3><button class="lnk" data-act="go" data-v="work">ดูทั้งหมด</button></div>${upcoming()}</section></div>`};
 
 const drawTrend=()=>{const s=$('#trend');if(!s)return;const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;const an=st.chartAnim;st.chartAnim=false;
  const v=trend(),n=v.length,L=34,R=18,T=30,B=30,x=i=>L+(W-L-R)*i/(n-1),y=p=>T+(H-T-B)*(100-Math.max(80,p))/20,days=schoolDays(n);
@@ -639,11 +809,12 @@ const mkRes=(a,i)=>{const r=rng(a.id*97+i*13+5);r();
 const ring=p=>{const C=2*Math.PI*48;return `<svg class="rg" viewBox="0 0 120 120" role="img" aria-label="เข้าเรียน ${p}%"><defs><linearGradient id="rgS" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFB6D0"/><stop offset="1" stop-color="#A9D9FF"/></linearGradient></defs><circle cx="60" cy="60" r="48" fill="none" stroke="var(--line)" stroke-width="12"/><circle class="rp" cx="60" cy="60" r="48" fill="none" stroke="url(#rgS)" stroke-width="12" stroke-linecap="round" stroke-dasharray="${(C*p/100).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 60 60)"/><text x="60" y="68" text-anchor="middle" style="font:600 26px var(--num);fill:var(--ink)" data-count="${p}" data-suf="%">${p}%</text></svg>`};
 const noteLi=n=>`<li>${ic(n.ic)}<span>${esc(n.t)}<small class="mute">${esc(n.s)}</small></span></li>`;
 const homeS=()=>{const k=curIdx(),[t,id]=per()[k],s=S(id),A=myAsg(),todo=A.filter(a=>a.st[ME]==='todo'),miss=A.filter(a=>a.st[ME]==='miss');
- return `<section class="hero"><div><p class="mute">${fmt(today,{weekday:'long',day:'numeric',month:'long'})} ม.4/2 เลขที่ 3</p><h2 class="display">สวัสดี<br>ปุณยวีร์</h2><p class="lede">วันนี้มีงานค้าง ${todo.length+miss.length} งาน${miss.length?` เลยกำหนดแล้ว ${miss.length} งาน`:''}</p></div>
+ return `<section class="hero"><div><p class="mute">${fmt(today,{weekday:'long',day:'numeric',month:'long'})} ม.4/2 เลขที่ 3</p><h2 class="display">Hello!<br>${esc(first())}</h2><p class="lede">วันนี้มีงานค้าง ${todo.length+miss.length} งาน${miss.length?` เลยกำหนดแล้ว ${miss.length} งาน`:''}</p></div>
 <section class="ci t-${s.tone}" style="width:min(420px,100%)">${art(id,k+11,.6,true)}<div class="cin">${st.checked===id?`<div class="done1">${ic('ok')}<div><h3>เช็คชื่อแล้ว</h3><p>${s.name} เวลา ${st.checkT} น.</p></div></div>`:`<h3>เช็คชื่อ ${s.name}</h3><p>คาบ ${t} กรอกรหัส 4 หลักที่ครูแสดงในห้อง</p><form class="cform" data-form="checkin"><input class="in" id="ci" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="0000" aria-label="รหัสเช็คชื่อ"><button class="btn pri">เช็คชื่อ</button></form><p class="err" id="cierr"></p><small>ตัวอย่าง: รหัสตอนนี้คือ ${st.code}</small>`}</div></section></section>
+${ttBoard()}
 <section class="stats k3">${stat('pink','งานค้างส่ง',todo.length,'ยังไม่ถึงกำหนด','work','todo')}${stat('peach','เลยกำหนด',miss.length,'ส่งช้าได้ หักคะแนน','work','miss')}${stat('blue','การเข้าเรียน',cum('ม.4/2')[ME],'ภาคเรียนนี้','att','','%')}</section>
 <div class="g2"><section class="card"><div class="ch"><h3>งานที่ต้องทำ</h3><button class="lnk" data-act="go" data-v="work">ดูทั้งหมด</button></div><div class="alist">${[...miss,...todo].sort((p,q)=>p.d-q.d).slice(0,4).map(asgRow).join('')||empty('ไม่มีงานค้าง','ok')}</div></section>
-<section class="card"><div class="ch"><h3>แจ้งเตือนจากครู</h3></div><ul class="notes">${NOTE.s.slice(0,4).map(noteLi).join('')}</ul><h3 class="mt">ตารางเรียนวันนี้</h3>${ttList()}</section></div>`};
+<section class="card"><div class="ch"><h3>แจ้งเตือนจากครู</h3></div><ul class="notes">${NOTE.s.slice(0,4).map(noteLi).join('')}</ul></section></div>`};
 const attS=()=>{const pct=cum('ม.4/2')[ME],rows=STUSUB.map((s,j)=>{const r=rng(j*11+3);r();return [s,Math.min(100,Math.round(pct-4+r()*9))]});
  return `<section class="ph"><div><h2>การเข้าเรียน</h2><p class="mute">ภาคเรียนที่ 2/2569</p></div><button class="btn pri" data-act="leave">${ic('mail')}แจ้งลา</button></section><div class="g2 even"><section class="card"><div class="ringw">${ring(pct)}<div><h3>เข้าเรียน ${pct}% ในภาคเรียนนี้</h3><p class="mute sm">เกณฑ์มีสิทธิ์สอบคือ 80% ขึ้นไป</p></div></div><ul class="bars">${rows.map(([s,p])=>`<li class="t-${s.tone}"><span>${s.name}</span><span class="bar"><i style="width:${p}%"></i></span><b>${p}%</b></li>`).join('')}</ul></section>
 <section class="card"><div class="ch"><h3>ประวัติการขาด ลา และมาสาย</h3></div><ul class="hist">${HIST.map(h=>{const s=S(h.sub);return `<li><span class="ft t-${s.tone}">${ic(h.k==='p'?'mail':s.ic)}</span><span><b>${h.k==='p'?'ใบลา '+esc(h.n):s.name}</b><small class="mute">${fmt(addD(h.d),{weekday:'short',day:'numeric',month:'short'})}</small><span class="chips"><span class="chip ${{l:'warn',t:'blue',a:'bad',p:'pinkc'}[h.k]}">${{l:'ลา',t:'สาย',a:'ขาด',p:'รอครูรับทราบ'}[h.k]}</span>${h.k==='p'?'':`<span class="chip mute">${esc(h.n)}</span>`}</span></span></li>`}).join('')}</ul></section></div>`};
@@ -655,19 +826,22 @@ const modal=h=>{$('#mbox').innerHTML=h;$('#modal').classList.add('on');setTimeou
 const closeM=()=>$('#modal').classList.remove('on');
 const buildNav=()=>{$('#nav').innerHTML='<span class="ind" id="ind"></span>'+NAV[st.role].map(([v,l,i])=>`<button data-act="go" data-v="${v}" aria-label="${l}">${ic(i)}<span>${l}</span></button>`).join('')};
 const moveInd=()=>{const b=$('#nav button.on'),i=$('#ind');if(!i)return;if(!b){i.style.opacity=0;return}i.style.opacity=1;i.style.width=b.offsetWidth+'px';i.style.transform=`translateX(${b.offsetLeft}px)`};
-const STAG=['#view>*','.mas>*','.alist>*','.fol>li','.tt>li','.up>li','.rrow','.queue>li','.files>li','.posts>li','.pchips>*','.bars>li','.hist>li','.notes>li'];
+const STAG=['#view>*','.ttl>li','.mas>*','.alist>*','.fol>li','.tt>li','.up>li','.rrow','.queue>li','.files>li','.posts>li','.pchips>*','.bars>li','.hist>li','.notes>li'];
 const stagger=()=>STAG.forEach(sel=>{let last=null,k=0;document.querySelectorAll(sel).forEach(e=>{if(e.parentNode!==last){last=e.parentNode;k=0}e.style.setProperty('--k',Math.min(k++,14))})});
 const countUp=()=>document.querySelectorAll('#view [data-count]').forEach(el=>{const to=+el.dataset.count,suf=el.dataset.suf||'',t0=performance.now();if(!(to>0))return;const f=t=>{const k=Math.min(1,(t-t0)/1100),e=1-Math.pow(1-k,3);el.textContent=Math.round(to*e)+suf;if(k<1)requestAnimationFrame(f)};el.textContent='0'+suf;requestAnimationFrame(f)});
 const render=()=>{const r=st.role,act=st.v==='sub'?'classes':st.v;
  document.querySelectorAll('#nav button').forEach(b=>{const on=b.dataset.v===act;b.classList.toggle('on',on);on?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current')});moveInd();
- const fn={home:r==='t'?homeT:homeS,classes,sub:subView,att:r==='t'?attT:attS,work:r==='t'?workT:workS,ai:aiView}[st.v];
+ const fn={home:r==='t'?homeT:homeS,classes,sub:subView,att:r==='t'?attT:attS,work:r==='t'?workT:workS,ai:aiView,hist:histView}[st.v];
  const v=$('#view'),anim=st.anim&&!RM.matches;st.anim=false;v.classList.remove('enter');v.innerHTML=fn();$('#bdot').hidden=!st.unread[r];
  if(anim){stagger();void v.offsetWidth;v.classList.add('enter');countUp()}st.chartAnim=anim;
+ ttMount(anim);
  if(trendRO)trendRO.disconnect();const s=$('#trend');if(s){trendRO=new ResizeObserver(drawTrend);trendRO.observe(s)}};
 const nav=()=>{st.anim=true;render()};
 const go=(v,d={})=>{st.v=v;if(d.f){if(isT())st.wf=d.f;else st.ws=d.f}else if(v==='work'&&isT())st.wf='all';nav();$('#main').scrollTop=0};
-const login=r=>{st.role=r;st.v='home';st.sub=null;st.tab='feed';st.attSub=null;$('#login').hidden=true;$('#app').hidden=false;const m=$('#meIni');m.textContent=r==='t'?'พ':'ป';m.className='av t-'+(r==='t'?'pink':'blue');buildNav();nav();$('#main').scrollTop=0;requestAnimationFrame(moveInd)};
-const setRole=r=>{st.lr=r;document.querySelectorAll('#roles button').forEach(b=>b.classList.toggle('on',b.dataset.r===r));$('#em').value=r==='t'?'pimchanok.j@school.ac.th':'punyawee.k@school.ac.th';$('#lerr').textContent=''};
+const enter=u=>{st.user=u;st.role=u.role;st.v='home';st.sub=null;st.tab='feed';st.attSub=null;st.hist=null;st.pd={day:'',files:[],subs:[]};$('#login').hidden=true;$('#app').hidden=false;const m=$('#meIni');m.textContent=ini(u.name.replace(/^ครู/,''))||'?';m.className='av t-'+(u.role==='t'?'pink':'blue');buildNav();nav();$('#main').scrollTop=0;requestAnimationFrame(moveInd);loadDay().then(c=>{if(c)refreshBoard()})};
+const leave=msg=>{st.user=null;st.role=null;st.hist=null;$('#pop').hidden=true;closeM();$('#app').hidden=true;$('#login').hidden=false;setMode('in');if(msg)$('#lerr').textContent=msg};
+const setRole=r=>{st.lr=r;document.querySelectorAll('#roles button').forEach(b=>b.classList.toggle('on',b.dataset.r===r));$('#tcode').hidden=!(st.am==='up'&&r==='t');$('#lerr').textContent=''};
+const setMode=m=>{st.am=m;document.querySelectorAll('#amode button').forEach(b=>b.classList.toggle('on',b.dataset.m===m));$('#upOnly').hidden=m!=='up';$('#fgt').hidden=m==='up';$('#pw').setAttribute('autocomplete',m==='up'?'new-password':'current-password');$('#lbtn').textContent=m==='up'?'สมัครสมาชิก':'เข้าสู่ระบบ';setRole(st.lr)};
 const showPop=(k,h)=>{const p=$('#pop');if(!p.hidden&&p.dataset.k===k){p.hidden=true;return}p.dataset.k=k;p.innerHTML=h;p.hidden=false};
 addEventListener('resize',moveInd);
 
@@ -729,10 +903,14 @@ const ACT={
  tutorNotify:(d,b)=>{st.tutorNotify=!st.tutorNotify;b.className='btn '+(st.tutorNotify?'':'glow');b.innerHTML=tnBtn();toast(st.tutorNotify?'จะแจ้งเตือนเมื่อ AI Tutor เปิดใช้':'ยกเลิกการแจ้งเตือนแล้ว')},
  theme:()=>setTheme(theme==='dark'?'light':'dark'),
  bell:()=>{st.unread[st.role]=false;$('#bdot').hidden=true;showPop('bell',`<div class="ch"><h3>การแจ้งเตือน</h3></div><ul class="notes">${NOTE[st.role].slice(0,6).map(noteLi).join('')}</ul>`)},
- menu:()=>showPop('me',`<div style="display:flex;gap:12px;align-items:center;margin-bottom:16px"><span class="${$('#meIni').className}">${$('#meIni').textContent}</span><div><b>${isT()?T1:'ปุณยวีร์ แก้วประเสริฐ'}</b><small class="mute">${isT()?'ครูประจำวิชาคณิตศาสตร์และวิทยาการคำนวณ':'นักเรียน ม.4/2 เลขที่ 3'}</small></div></div><button class="btn wide" data-act="logout">${ic('out')}ออกจากระบบ</button>`),
- logout:()=>{st.role=null;$('#pop').hidden=true;$('#app').hidden=true;$('#login').hidden=false;setRole(st.lr)},
- role:d=>setRole(d.r),google:()=>login(st.lr),
- forgot:()=>toast('ระบบตัวอย่าง: ติดต่อผู้ดูแลระบบของโรงเรียนเพื่อตั้งรหัสผ่านใหม่')
+ menu:()=>showPop('me',`<div style="display:flex;gap:12px;align-items:center;margin-bottom:16px"><span class="${$('#meIni').className}">${esc($('#meIni').textContent)}</span><div><b>${esc(st.user.name)}</b><small class="mute">${esc(st.user.email)}</small><small class="mute">${isT()?'บัญชีคุณครู':'บัญชีนักเรียน'}</small></div></div><button class="btn wide" data-act="logout">${ic('out')}ออกจากระบบ</button>`),
+ logout:()=>{api('/auth/logout',{method:'POST'}).catch(()=>{});leave()},
+ role:d=>setRole(d.r),amode:d=>setMode(d.m),
+ forgot:()=>toast('ยังรีเซ็ตรหัสผ่านทางอีเมลไม่ได้ ติดต่อผู้ดูแลระบบของโรงเรียน'),
+ period:d=>periodModal(d.k),
+ toHist:()=>{closeM();go('hist')},
+ subToggle:async d=>{const k=d.k,on=!subsOf(k).some(z=>z.userId===st.user.id);try{await api('/subs',{method:on?'POST':'DELETE',body:JSON.stringify({day:dayKey(),period:k})});st.hist=null;await loadDay();periodModal(k);refreshBoard();toast(on?'ลงชื่อสอนแทนแล้ว ชื่อของคุณขึ้นในตารางของคาบนี้':'ยกเลิกการสอนแทนแล้ว')}catch(e){toast(e.message)}},
+ delFile:async d=>{if(!confirm('ลบไฟล์นี้ออกจากประวัติการสอน?'))return;try{await api('/files/'+d.id,{method:'DELETE'});st.hist=null;await loadDay();if($('#modal').classList.contains('on'))periodModal(d.k);refreshBoard();if(st.v==='hist')render();toast('ลบไฟล์แล้ว')}catch(e){toast(e.message)}}
 };
 document.addEventListener('click',e=>{
  if(!e.target.closest('#pop,[data-act=bell],[data-act=menu]'))$('#pop').hidden=true;
@@ -741,7 +919,16 @@ document.addEventListener('click',e=>{
  const b=e.target.closest('[data-act]');if(!b)return;ACT[b.dataset.act]?.(b.dataset,b)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeM();$('#pop').hidden=true}});
 document.addEventListener('submit',e=>{const f=e.target.closest('[data-form]');if(!f)return;e.preventDefault();const k=f.dataset.form;
- if(k==='login'){const em=$('#em').value.trim();if(!/^\S+@\S+\.\S+$/.test(em)){$('#lerr').textContent='กรอกอีเมลให้ถูกต้อง เช่น name@school.ac.th';return}if(!$('#pw').value){$('#lerr').textContent='กรอกรหัสผ่านก่อนเข้าสู่ระบบ';return}login(st.lr)}
+ if(k==='login'){const em=$('#em').value.trim(),pw=$('#pw').value,up=st.am==='up',err=$('#lerr'),btn=$('#lbtn');err.textContent='';
+  if(up&&!$('#nm').value.trim()){err.textContent='กรอกชื่อ-นามสกุล';return}
+  if(!/^\S+@\S+\.\S+$/.test(em)){err.textContent='กรอกอีเมลให้ถูกต้อง เช่น name@school.ac.th';return}
+  if(!pw){err.textContent='กรอกรหัสผ่าน';return}
+  if(up&&pw.length<8){err.textContent='รหัสผ่านต้องยาวอย่างน้อย 8 ตัวอักษร';return}
+  if(up&&st.lr==='t'&&!$('#tc').value.trim()){err.textContent='กรอกรหัสลงทะเบียนครู';return}
+  btn.disabled=true;btn.textContent=up?'กำลังสมัคร...':'กำลังเข้าสู่ระบบ...';
+  api(up?'/auth/register':'/auth/login',{method:'POST',body:JSON.stringify(up?{name:$('#nm').value,email:em,password:pw,role:st.lr,teacherCode:$('#tc').value}:{email:em,password:pw})})
+   .then(d=>{$('#pw').value='';$('#tc').value='';enter(d.user);if(up)toast('สมัครสมาชิกแล้ว ยินดีต้อนรับสู่ ClassNest')})
+   .catch(e=>{err.textContent=e.message}).finally(()=>{btn.disabled=false;btn.textContent=st.am==='up'?'สมัครสมาชิก':'เข้าสู่ระบบ'})}
  if(k==='post'){const t=$('#postTxt').value.trim();if(!t)return;POSTS[st.sub].unshift({w:T1,txt:t,when:'เมื่อสักครู่'});render();toast(`โพสต์แล้ว นักเรียน ${S(st.sub).room} ได้รับแจ้งเตือน`)}
  if(k==='checkin'){const v=$('#ci').value.trim(),id=per()[curIdx()][1];if(v!==st.code){$('#cierr').textContent='รหัสไม่ถูกต้อง ลองดูรหัสบนจอของครูอีกครั้ง';return}st.checked=id;st.checkT=hm(new Date());getAtt(id)[ME]={s:'p',r:''};render();toast('เช็คชื่อแล้ว')}
  if(k==='asg'){const t=$('#naT').value.trim();if(!t){$('#naT').focus();return}const dv=$('#naD').value,d=dv?Math.round((pdate(dv)-today)/864e5):7,fs=[...$('#naF').files].map(f=>f.name),id=Math.max(...ASG.map(a=>a.id))+1,ai=$('#naA').checked,sid=$('#naS').value;
@@ -754,6 +941,7 @@ document.addEventListener('change',e=>{const t=e.target;
  if(t.id==='aiA'){st.ai={a:+t.value,i:null,ph:'idle',step:0,res:null,tok:st.ai.tok+1};nav()}
  if(t.id==='matUp'&&t.files.length){const fs=[...t.files];fs.forEach(f=>mats(st.sub).unshift([f.name,f.type.startsWith('video')?'play':'file',size(f.size),0]));render();toast(`เพิ่ม ${fs.length} ไฟล์แล้ว นักเรียนเห็นในห้องเรียนทันที`)}
  if(t.id==='keyUp'&&t.files[0]){(KF[st.ai.a]=(KF[st.ai.a]||[]).filter(x=>x!=='ยังไม่ได้แนบเฉลย')).push(t.files[0].name);render();toast('แนบเฉลยแล้ว AI จะใช้ไฟล์นี้ตรวจงาน')}
+ if(t.id==='pfU'&&t.files.length)uploadPeriod(t.dataset.k,[...t.files]);
  if(['naF','sbF','lvF'].includes(t.id)){const l=$('#'+t.id+'l');if(l)l.textContent=[...t.files].map(f=>f.name).join(', ')||'ยังไม่ได้เลือกไฟล์'}
 });
 document.addEventListener('input',e=>{const t=e.target;
@@ -765,6 +953,10 @@ document.addEventListener('input',e=>{const t=e.target;
 });
 setInterval(()=>{st.codeT--;if(st.codeT<=0){st.code=String(1000+Math.floor(Math.random()*9000));st.codeT=300;if(isT()&&st.v==='att'&&!$('#modal.on'))render()}const c=$('#cd');if(c)c.textContent=mmss(st.codeT)},1000);
 setTheme(theme);
+setMode('in');
+api('/auth/me').then(d=>{if(d.user)enter(d.user)}).catch(()=>{$('#lerr').textContent='เชื่อมต่อเซิร์ฟเวอร์ไม่ได้ ลองรีเฟรชหน้านี้'}).finally(()=>$('#login').classList.remove('boot'));
+setInterval(ttTick,1000);
+setInterval(()=>{if(st.user&&!document.hidden)loadDay().then(c=>{if(c)refreshBoard()})},45000);
 }
 
 </script>

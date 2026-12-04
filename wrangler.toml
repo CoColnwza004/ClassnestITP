@@ -1,0 +1,12 @@
+name = "classnest"
+pages_build_output_dir = "./public"
+compatibility_date = "2026-11-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "classnest-db"
+database_id = "14172667-4081-4e53-aa8f-98acd64bca5d"
+
+[[kv_namespaces]]
+binding = "FILES"
+id = "196c0ad57d354d83a3d493cf2783c204"

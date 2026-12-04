@@ -705,17 +705,24 @@ async function notify(env, user, req) {
   const body = String(b.body || '').trim().slice(0, 5000);
   const toStudent = b.toStudent !== false;
   const toParent = !!b.toParent;
-  if (!ids.length) return fail(400, 'เลือกนักเรียนอย่างน้อย 1 คน');
+  // mode: send (default), test (only to the teacher's own address), preview (returns the email, sends nothing)
+  const mode = b.mode === 'test' || b.mode === 'preview' ? b.mode : 'send';
+  if (!ids.length && mode === 'send') return fail(400, 'เลือกนักเรียนอย่างน้อย 1 คน');
   if (ids.length > 60) return fail(400, 'ส่งได้ครั้งละไม่เกิน 60 คน');
   if (!subject || !body) return fail(400, 'กรอกหัวข้อและข้อความ');
-  if (!toStudent && !toParent) return fail(400, 'เลือกผู้รับ: นักเรียน ผู้ปกครอง หรือทั้งสอง');
+  if (!toStudent && !toParent && mode === 'send') return fail(400, 'เลือกผู้รับ: นักเรียน ผู้ปกครอง หรือทั้งสอง');
   const s = await getSettings(env);
-  const cfg = await mailConfig(env, s);
-  if (!cfg) return fail(503, 'ผู้ดูแลระบบยังไม่ได้ตั้งค่าอีเมลผู้ส่ง (หน้า ผู้ดูแลระบบ > ตั้งค่า)');
+  const cfg = mode === 'preview' ? null : await mailConfig(env, s);
+  if (!cfg && mode !== 'preview') return fail(503, 'ผู้ดูแลระบบยังไม่ได้ตั้งค่าอีเมลผู้ส่ง (หน้า ผู้ดูแลระบบ > ตั้งค่า)');
 
   const students = (
-    await env.DB.prepare(`SELECT id, name, email, grade, student_no, parent_email FROM users WHERE role = 's' AND active = 1 AND id IN (${ids.map(() => '?').join(',')})`).bind(...ids).all()
+    await env.DB.prepare(`SELECT id, name, email, grade, student_no, parent_email FROM users WHERE role = 's' AND active = 1 AND id IN (${(ids.length ? ids : [0]).map(() => '?').join(',')})`).bind(...(ids.length ? ids : [0])).all()
   ).results;
+  if (mode !== 'send') {
+    // one example student: the first selected, or a sample when none is selected
+    students.splice(1);
+    if (!students.length) students.push({ id: 0, name: 'ณัฐชา ตัวอย่างดี', email: user.email, grade: 4, student_no: '10234', parent_email: user.email });
+  }
   let subj = null;
   let usage = new Map();
   if (b.subjectId) {
@@ -737,16 +744,26 @@ async function notify(env, user, req) {
     const sub = fill(subject, st);
     const txt = fill(body, st);
     const footer = `ส่งโดย ${user.name} ผ่าน ClassNest ITP · ตอบกลับอีเมลนี้เพื่อติดต่อคุณครูโดยตรง`;
-    if (toStudent) {
+    if (toStudent || mode !== 'send') {
       const { html, text } = layout({ title: sub, body: txt, footer });
       msgs.push({ to: st.email, subject: sub, html, text, replyTo: user.email, studentId: st.id, kind, toParent: false, who: st.name });
     }
-    if (toParent) {
-      if (st.parent_email && RE_MAIL.test(st.parent_email)) {
+    if (toParent || mode !== 'send') {
+      if ((st.parent_email && RE_MAIL.test(st.parent_email)) || mode !== 'send') {
         const { html, text } = layout({ title: sub, body: `เรียน ผู้ปกครองของ ${st.name} (ม.${st.grade} ITP)\n\n${txt}`, footer });
-        msgs.push({ to: st.parent_email, subject: `[ผู้ปกครอง] ${sub}`, html, text, replyTo: user.email, studentId: st.id, kind, toParent: true, who: st.name });
+        msgs.push({ to: st.parent_email || '(ยังไม่มีอีเมลผู้ปกครอง)', subject: `[ผู้ปกครอง] ${sub}`, html, text, replyTo: user.email, studentId: st.id, kind, toParent: true, who: st.name });
       } else skipped.push(st.name);
     }
+  }
+  if (mode === 'preview') {
+    const m = msgs.find((x) => x.toParent === !!b.previewParent);
+    return json({ html: m.html, subject: m.subject, to: m.to, student: students[0].name });
+  }
+  if (mode === 'test') {
+    const m = msgs.find((x) => x.toParent === !!b.previewParent);
+    const r = await deliver(env, cfg, [{ ...m, to: user.email, subject: '[ทดสอบ] ' + m.subject, studentId: null, kind: 'test', toParent: false }], user.id);
+    if (!r[0].ok) return fail(502, 'ส่งไม่สำเร็จ: ' + r[0].error);
+    return json({ ok: true, to: user.email });
   }
   if (!msgs.length) return fail(400, 'นักเรียนที่เลือกไม่มีอีเมลผู้ปกครอง');
   const results = await deliver(env, cfg, msgs, user.id);

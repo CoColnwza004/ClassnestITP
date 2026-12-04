@@ -544,6 +544,9 @@ button.wkc:not([aria-disabled]):active{transform:scale(.97)}
 .phs .chip{border:0;cursor:pointer;font-family:inherit}
 .mlprev{margin-top:14px;border:1px dashed var(--line);border-radius:18px;padding:14px 16px;display:grid;gap:6px;font-size:14.5px;line-height:1.65}
 .mlprev p{margin:0}
+.mltest{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}.mltest small{flex-basis:100%}
+.mframe{width:100%;height:min(50vh,460px);border:1px solid var(--line);border-radius:16px;background:#F7F5F6}
+.mhd{display:grid;gap:2px;font-size:13.5px;margin:0 0 10px}.mtabs{display:flex;gap:6px;margin:0 0 10px}
 .mlog{list-style:none;margin:0;padding:0;display:grid}
 .mlog li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
 .mlog li:last-child{border-bottom:0}
@@ -1154,6 +1157,7 @@ const mailTab=()=>{if(!st.ml)mlInit();const M=st.ml,R=st.rv,ready=st.sc&&st.sc.s
 <label class="lb" for="mlBody">ข้อความ</label><textarea id="mlBody" class="in" rows="8" maxlength="5000">${esc(M.body)}</textarea>
 <div class="phs"><span class="mute sm">แตะเพื่อแทรก:</span>${['{ชื่อ}','{ชั้น}','{เลขประจำตัว}','{วิชา}','{ลา}','{ลิมิต}','{ครู}'].map(p=>`<button type="button" class="chip mute" data-act="mlIns" data-p="${p}">${p}</button>`).join('')}</div>
 <div class="mlprev" id="mlPrev">${mlPrev()}</div>${M.res?`<div class="abx ${M.res.failed&&M.res.failed.length?'warn':'ok'}"><span>${ic(M.res.failed&&M.res.failed.length?'alert':'ok')}</span><div><b>${M.res.err?esc(M.res.err):`ส่งสำเร็จ ${M.res.sent} ฉบับ`}</b>${(M.res.failed||[]).length?`<small>ส่งไม่สำเร็จ ${M.res.failed.length} ฉบับ: ${esc(M.res.failed.slice(0,3).map(f=>`${f.who}${f.parent?' (ผู้ปกครอง)':''} ${f.error}`).join(' · '))}</small>`:''}${(M.res.skipped||[]).length?`<small>ไม่มีอีเมลผู้ปกครอง: ${esc(M.res.skipped.join(', '))}</small>`:''}</div></div>`:''}
+<div class="mltest"><button type="button" class="btn" data-act="mlView">${ic('mail')}ดูหน้าตาอีเมลจริง</button><button type="button" class="btn" data-act="mlTest" ${ready?'':'disabled'}>${ic('send')}ส่งทดสอบถึงตัวเอง</button><small class="mute">ฉบับทดสอบส่งถึง ${esc(st.user.email)} เท่านั้น นักเรียนไม่ได้รับ</small></div>
 <div class="macts"><button class="btn pri" id="mlBtn" ${!mlCount()||M.busy||!ready?'disabled':''}>${ic('send')}ส่งอีเมล ${mlCount()} ฉบับ</button></div></form></section></div>`};
 
 const logTab=()=>{const L=st.mlog;if(!L){loadLog();return `<section class="card">${empty('กำลังโหลด...','clock')}</section>`}if(L.err)return `<section class="card">${empty(esc(L.err),'alert')}</section>`;
@@ -1257,6 +1261,11 @@ const pwModal=()=>modal(`<div class="mh"><h3>เปลี่ยนรหัส�
 <p class="err" id="pwErr" style="margin-top:8px"></p><div class="macts"><button type="button" class="btn" data-act="close">ยกเลิก</button><button class="btn pri">เปลี่ยนรหัสผ่าน</button></div></form>`);
 const busy=(b,t)=>{if(!b)return()=>{};const o=b.innerHTML;b.disabled=true;b.textContent=t;return()=>{b.disabled=false;b.innerHTML=o}};
 
+const mlBody=(mode,parent)=>{const M=st.ml;M.subj=($('#mlSub')||{}).value??M.subj;M.body=($('#mlBody')||{}).value??M.body;const id=(st.rv.students||[]).find(x=>M.sel.has(x.id));
+ return JSON.stringify({mode,previewParent:!!parent,studentIds:id?[id.id]:[],kind:M.kind,subjectId:M.sub?+M.sub:null,subject:M.subj,body:M.body})};
+const mlView=(parent)=>{modal(`<div class="mh"><h3>หน้าตาอีเมลที่ผู้รับจะเห็น</h3><button class="x" data-act="close" aria-label="ปิด">${ic('x')}</button></div><div class="mtabs"><button class="fc ${parent?'':'on'}" data-act="mlView" data-p="">ฉบับนักเรียน</button><button class="fc ${parent?'on':''}" data-act="mlView" data-p="1">ฉบับผู้ปกครอง</button></div><div id="mvBox">${empty('กำลังสร้างอีเมล...','clock')}</div>`);
+ api('/notify',{method:'POST',body:mlBody('preview',parent)}).then(r=>{const b=$('#mvBox');if(!b)return;b.innerHTML=`<div class="mhd"><span><span class="mute">ถึง:</span> ${esc(r.to)}</span><span><span class="mute">หัวข้อ:</span> <b>${esc(r.subject)}</b></span><small class="mute">ตัวอย่างใช้ข้อมูลของ ${esc(r.student)}</small></div><iframe class="mframe" sandbox title="ตัวอย่างอีเมล"></iframe><div class="macts"><button class="btn pri" data-act="mlTest" data-p="${parent?1:''}" ${st.sc&&st.sc.settings&&st.sc.settings.mail?'':'disabled'}>${ic('send')}ส่งฉบับนี้ทดสอบถึง ${esc(st.user.email)}</button></div>`;b.querySelector('iframe').srcdoc=r.html})
+  .catch(e=>{const b=$('#mvBox');if(b)b.innerHTML=empty(esc(e.message),'alert')})};
 const ACT={
  go:d=>go(d.v,d),
  sub:d=>{st.sub=d.id;st.tab='feed';$('#q').value='';go('sub')},
@@ -1299,6 +1308,8 @@ const ACT={
  rvDo:async(d,b)=>{const done=busy(b,'กำลังบันทึก...');try{await api('/leaves/decide',{method:'POST',body:JSON.stringify({ids:d.ids.split(',').map(Number),status:d.s})});await loadRv();toast(d.s==='approved'?'อนุมัติใบลาแล้ว':d.s==='rejected'?'ไม่อนุมัติใบลานี้':'เปลี่ยนเป็นรออนุมัติแล้ว')}catch(e){done();toast(e.message)}},
  mlOver:d=>{mlInit({kind:'absence',sub:+d.sub,ids:d.ids.split(',').map(Number)});st.ct='mail';nav();$('#main').scrollTop=0},
  mlG:d=>{st.ml.g=d.g;document.querySelectorAll('[data-act=mlG]').forEach(b=>b.classList.toggle('on',b.dataset.g===d.g));mlSync()},
+ mlView:d=>mlView(!!d.p),
+ mlTest:(d,el)=>{const done=busy(el,'กำลังส่ง...');api('/notify',{method:'POST',body:mlBody('test',!!d.p)}).then(r=>{done();st.mlog=null;toast(`ส่งแล้ว เปิดกล่องจดหมาย ${r.to} ดูได้เลย (ถ้าไม่เห็นให้ดูในสแปม)`)}).catch(e=>{done();toast(e.message)})},
  mlIns:d=>{const t=$('#mlBody');if(!t)return;const a=t.selectionStart??t.value.length,z=t.selectionEnd??a;t.value=t.value.slice(0,a)+d.p+t.value.slice(z);st.ml.body=t.value;t.focus();t.selectionStart=t.selectionEnd=a+d.p.length;mlSync()},
  adm:d=>{closeM();$('#pop').hidden=true;st.at=d.t;if(st.v!=='admin')go('admin');else nav()},
  auF:d=>{st.auF=d.k;render()},

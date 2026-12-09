@@ -1240,7 +1240,7 @@ ${S0.mailFromEnv?`<p class="mute sm">ตั้งค่าไว้ใน Cloudf
 <label class="lb" for="smN">ชื่อผู้ส่งที่ผู้รับเห็น</label><input id="smN" class="in" maxlength="60" value="${esc(S0.fromName||'ClassNest ITP')}">
 <details class="hw"><summary>เซิร์ฟเวอร์อีเมลอื่น (ไม่ใช่ Gmail)</summary><div class="two"><div><label class="lb" for="smH">SMTP host</label><input id="smH" class="in" value="${esc(S0.smtpHost||'smtp.gmail.com')}"></div><div><label class="lb" for="smO">พอร์ต</label><input id="smO" class="in" type="number" value="${S0.smtpPort||465}"></div></div></details>
 <div class="macts"><button class="btn pri">บันทึก</button></div></form>`}
-<form data-form="mtest" class="frm mt"><label class="lb" for="mtTo">ทดสอบส่งถึง</label><div class="asg2"><input id="mtTo" class="in" type="email" value="${esc(st.user.email)}"><button class="btn" ${S0.ready?'':'disabled'}>${ic('send')}ส่งทดสอบ</button></div><p class="err" id="mtErr"></p></form></section></div>`};
+<form data-form="mtest" class="frm mt"><label class="lb" for="mtTo">ทดสอบส่งถึง</label><div class="asg2"><input id="mtTo" class="in" type="email" value="${esc(st.user.email)}"><button class="btn" ${S0.ready?'':'disabled'}>${ic('send')}ส่งทดสอบ</button></div><button type="button" class="btn glow mt" data-act="mtAll" ${S0.ready?'':'disabled'}>${ic('mail')}ส่งตัวอย่างอีเมลทุกแบบ (9 ฉบับ)</button><small class="mute">ทดสอบ · แจ้งลาเกิน · งานค้างส่ง · ข่าวสาร · ผลการลา (ทั้งฉบับนักเรียนและผู้ปกครอง) · สอนแทน · บัญชีใหม่ ส่งถึงอีเมลด้านบนเท่านั้น</small><p class="err" id="mtErr"></p><div id="mtRes"></div></form></section></div>`};
 
 const adminView=()=>{const tab=st.at||'users',T=[['users','ผู้ใช้'],['subj','วิชา'],['tt','ตารางเรียน'],['set','ตั้งค่า']];
  const head=`<section class="ph"><div><h2>ผู้ดูแลระบบ</h2><p class="mute">ลงทะเบียนครูและนักเรียน ITP ม.4–6 จัดวิชาและตารางเรียน ตั้งค่าอีเมล</p></div></section><nav class="tabs">${T.map(([k,l])=>`<button class="${tab===k?'on':''}" data-act="adm" data-t="${k}">${l}</button>`).join('')}</nav>`;
@@ -1309,6 +1309,8 @@ const ACT={
  mlOver:d=>{mlInit({kind:'absence',sub:+d.sub,ids:d.ids.split(',').map(Number)});st.ct='mail';nav();$('#main').scrollTop=0},
  mlG:d=>{st.ml.g=d.g;document.querySelectorAll('[data-act=mlG]').forEach(b=>b.classList.toggle('on',b.dataset.g===d.g));mlSync()},
  mlView:d=>mlView(!!d.p),
+ mtAll:(d,el)=>{const err=$('#mtErr'),box=$('#mtRes'),done=busy(el,'กำลังส่ง 9 ฉบับ...');err.textContent='';box.innerHTML='';
+  api('/admin/mail-test',{method:'POST',body:JSON.stringify({to:$('#mtTo').value,all:true})}).then(r=>{done();st.mlog=null;box.innerHTML=`<div class="abx ${r.failed.length?'warn':'ok'}"><span>${ic(r.failed.length?'alert':'ok')}</span><div><b>ส่งแล้ว ${r.sent}/${r.total} ฉบับ ถึง ${esc(r.to)}</b><small>${r.failed.length?esc(r.failed.join(' · ')):'เปิด Gmail ดูได้เลย หัวข้อขึ้นต้นด้วย [ตัวอย่าง] (ถ้าไม่เห็นให้ดูในสแปม)'}</small></div></div>`}).catch(e=>{done();err.textContent=e.message})},
  mlTest:(d,el)=>{const done=busy(el,'กำลังส่ง...');api('/notify',{method:'POST',body:mlBody('test',!!d.p)}).then(r=>{done();st.mlog=null;toast(`ส่งแล้ว เปิดกล่องจดหมาย ${r.to} ดูได้เลย (ถ้าไม่เห็นให้ดูในสแปม)`)}).catch(e=>{done();toast(e.message)})},
  mlIns:d=>{const t=$('#mlBody');if(!t)return;const a=t.selectionStart??t.value.length,z=t.selectionEnd??a;t.value=t.value.slice(0,a)+d.p+t.value.slice(z);st.ml.body=t.value;t.focus();t.selectionStart=t.selectionEnd=a+d.p.length;mlSync()},
  adm:d=>{closeM();$('#pop').hidden=true;st.at=d.t;if(st.v!=='admin')go('admin');else nav()},

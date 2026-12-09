@@ -1087,10 +1087,39 @@ async function mailTest(env, req, user) {
   const to = b.to ? cleanEmail(b.to) : user.email;
   const cfg = await mailConfig(env);
   if (!cfg) return fail(400, 'กรอกอีเมลผู้ส่งและรหัสผ่านแอปก่อน แล้วกดบันทึก');
+  if (b.all) return mailSamples(env, req, cfg, user, to);
   const { html, text } = layout({ title: 'ทดสอบการส่งอีเมล', body: `ถ้าคุณเห็นข้อความนี้ แปลว่า ClassNest ITP ส่งอีเมลได้แล้ว\n\nทดสอบโดย ${user.name}` });
   const r = await deliver(env, cfg, [{ to, subject: 'ทดสอบอีเมลจาก ClassNest ITP', html, text, kind: 'test' }], user.id);
   if (!r[0].ok) return fail(502, 'ส่งไม่สำเร็จ: ' + r[0].error);
   return json({ ok: true, to });
+}
+
+// One of every kind of email the system sends, all to one address, so staff can see each before it goes to students and parents.
+async function mailSamples(env, req, cfg, user, to) {
+  const origin = new URL(req.url).origin;
+  const st = { name: 'ณัฐชา ตัวอย่างดี', grade: 4, no: '68101' };
+  const footer = `ส่งโดย ${user.name} ผ่าน ClassNest ITP · ตอบกลับอีเมลนี้เพื่อติดต่อคุณครูโดยตรง`;
+  const parent = (t) => `เรียน ผู้ปกครองของ ${st.name} (ม.${st.grade} ITP)\n\n${t}`;
+  const absence = `เรียน ${st.name} (ม.${st.grade})\n\nขณะนี้มีการลาเรียนวิชาฟิสิกส์แล้ว 4 คาบ จากที่ลาได้ไม่เกิน 4 คาบต่อภาคเรียน หากขาดหรือลาเกินกำหนดอาจไม่มีสิทธิ์สอบปลายภาค\n\nกรุณาเข้าเรียนให้สม่ำเสมอ หากมีเหตุจำเป็นโปรดติดต่อครูผู้สอน\n\n${user.name}`;
+  const work = `เรียน ${st.name} (ม.${st.grade})\n\nยังไม่ได้ส่งงาน "แบบฝึกหัดลำดับและอนุกรม" วิชาคณิตศาสตร์เพิ่มเติม ซึ่งครบกำหนดส่งวันศุกร์ที่ผ่านมา\n\nกรุณาส่งภายในวันศุกร์นี้ หากมีปัญหาโปรดติดต่อครูผู้สอน\n\n${user.name}`;
+  const news = `เรียน นักเรียนโครงการ ITP ม.${st.grade}\n\nสัปดาห์หน้าวันพุธจะมีการสอบย่อยวิชาคณิตศาสตร์เพิ่มเติม บทลำดับและอนุกรม ในคาบเรียนปกติ\n\nเตรียมเครื่องคิดเลขและอุปกรณ์มาให้พร้อม\n\n${user.name}`;
+  const leave = `เรียน ${st.name} (ม.${st.grade})\n\nใบลาวันศุกร์ช่วงบ่าย (กิจกรรมโรงเรียน: แข่งขันหุ่นยนต์ระดับจังหวัด) ได้รับการอนุมัติแล้ว ขณะนี้ลาวิชา Programming ไปแล้ว 2 คาบ จาก 5 คาบ\n\n${user.name}`;
+  const L = [
+    ['ทดสอบการส่งอีเมล', layout({ title: 'ทดสอบการส่งอีเมล', body: `ถ้าคุณเห็นข้อความนี้ แปลว่า ClassNest ITP ส่งอีเมลได้แล้ว\n\nทดสอบโดย ${user.name}` })],
+    [`แจ้งการลาเรียนวิชาฟิสิกส์ ของ ${st.name}`, layout({ title: `แจ้งการลาเรียนวิชาฟิสิกส์ ของ ${st.name}`, body: absence, footer })],
+    [`[ผู้ปกครอง] แจ้งการลาเรียนวิชาฟิสิกส์ ของ ${st.name}`, layout({ title: `แจ้งการลาเรียนวิชาฟิสิกส์ ของ ${st.name}`, body: parent(absence), footer })],
+    [`งานค้างส่ง วิชาคณิตศาสตร์เพิ่มเติม: ${st.name}`, layout({ title: `งานค้างส่ง วิชาคณิตศาสตร์เพิ่มเติม`, body: work, footer })],
+    [`[ผู้ปกครอง] งานค้างส่ง วิชาคณิตศาสตร์เพิ่มเติม: ${st.name}`, layout({ title: `งานค้างส่ง วิชาคณิตศาสตร์เพิ่มเติม`, body: parent(work), footer })],
+    ['ข่าวสาร: สอบย่อยคณิตศาสตร์สัปดาห์หน้า', layout({ title: 'สอบย่อยคณิตศาสตร์สัปดาห์หน้า', body: news, footer })],
+    [`ผลการลา: อนุมัติแล้ว (${st.name})`, layout({ title: 'ใบลาได้รับการอนุมัติแล้ว', body: leave, footer })],
+    ['สอนแทน: ฟิสิกส์ ม.6 คาบ 13:00', layout({ title: 'คุณได้รับมอบหมายให้สอนแทน', body: `เรียน ครูผู้สอนแทน\n\n${user.name} ขอให้คุณช่วยเข้าสอนแทนในคาบ\nฟิสิกส์ ม.6 ITP · วันพุธ เวลา 13:00–13:50 น.\n\nเปิด ClassNest เพื่อดูไฟล์การสอนและรายชื่อนักเรียนที่ลาในคาบนี้`, button: { label: 'เปิด ClassNest', href: origin } })],
+    ['บัญชี ClassNest ITP ของคุณ', layout({ title: 'บัญชี ClassNest ITP ของคุณพร้อมใช้งานแล้ว', body: `สวัสดี ${st.name}\n\nผู้ดูแลระบบสร้างบัญชี ClassNest ของโครงการพิเศษ ITP ให้คุณแล้ว\n\nอีเมล: student@example.com\nรหัสผ่านชั่วคราว: (ตัวอย่างเท่านั้น ใช้เข้าระบบไม่ได้)\n\nเข้าสู่ระบบแล้วเปลี่ยนรหัสผ่านได้ที่เมนูบัญชี (รูปโปรไฟล์มุมขวาบน)`, button: { label: 'เข้าสู่ระบบ ClassNest', href: origin } })],
+  ];
+  const msgs = L.map(([subject, { html, text }], i) => ({ to, subject: `[ตัวอย่าง ${i + 1}/${L.length}] ${subject}`, html, text, replyTo: user.email, kind: 'test' }));
+  const r = await deliver(env, cfg, msgs, user.id);
+  const sent = r.filter((x) => x.ok).length;
+  if (!sent) return fail(502, 'ส่งไม่สำเร็จ: ' + r[0].error);
+  return json({ ok: true, to, sent, total: msgs.length, failed: r.map((x, i) => (x.ok ? null : `${L[i][0]}: ${x.error}`)).filter(Boolean) });
 }
 
 /* ---------- router ---------- */

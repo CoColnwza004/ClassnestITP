@@ -1039,6 +1039,7 @@ async function adminSettings(env) {
     smtpHost: envMail ? env.SMTP_HOST : s.smtp_host || 'smtp.gmail.com',
     smtpPort: envMail ? +env.SMTP_PORT || 465 : +s.smtp_port || 465,
     smtpUser: envMail ? env.SMTP_USER : s.smtp_user || '',
+    smtpFrom: envMail ? env.MAIL_FROM || '' : s.smtp_from || '',
     hasPass: envMail || !!s.smtp_pass,
     fromName: (envMail ? env.MAIL_FROM_NAME : s.mail_from_name) || 'ClassNest ITP',
     mailFromEnv: envMail,
@@ -1074,6 +1075,12 @@ async function saveSettings(env, req) {
     const u = String(b.smtpUser || '').trim();
     if (u && !RE_MAIL.test(u)) return fail(400, 'อีเมลผู้ส่งไม่ถูกต้อง');
     u ? set('smtp_user', u) : del('smtp_user');
+  }
+  if ('smtpFrom' in b) {
+    // address shown as the sender when the SMTP login is not itself a mailbox (Brevo, SendGrid, ...)
+    const f = String(b.smtpFrom || '').trim();
+    if (f && !RE_MAIL.test(f)) return fail(400, 'อีเมลที่แสดงเป็นผู้ส่งไม่ถูกต้อง');
+    f ? set('smtp_from', f) : del('smtp_from');
   }
   if ('smtpPass' in b && b.smtpPass) set('smtp_pass', await seal(env, String(b.smtpPass).replace(/\s+/g, '')));
   if (b.clearPass) del('smtp_pass');

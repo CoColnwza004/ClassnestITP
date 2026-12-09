@@ -2,7 +2,7 @@
 
 ห้องเรียนออนไลน์สำหรับนักเรียนและคุณครูโครงการพิเศษ ITP ม.4–6
 
-เว็บ: https://classnestitp.pkkhossupply.workers.dev
+เว็บ: https://classnestitp.classnest.workers.dev
 
 Cloudflare Workers Builds ต่อกับ repo นี้ไว้แล้ว push ขึ้น `main` เมื่อไหร่ เว็บจะ deploy ใหม่เอง
 

@@ -10,8 +10,8 @@ run_worker_first = ["/api/*"]
 [[d1_databases]]
 binding = "DB"
 database_name = "classnest-db"
-database_id = "14172667-4081-4e53-aa8f-98acd64bca5d"
+database_id = "5132110c-e7e0-4bd8-81c9-51af07e7fcfb"
 
 [[kv_namespaces]]
 binding = "FILES"
-id = "196c0ad57d354d83a3d493cf2783c204"
+id = "12f568041bc943698cbac84fe1411ebc"
